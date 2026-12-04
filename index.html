@@ -39,7 +39,6 @@ body.light-mode{
 }
 body.light-mode header{background:color-mix(in srgb,var(--bg) 93%,transparent)}
 body.light-mode .modal-box{background:var(--panel)}
-body.light-mode .notice-content{background:var(--panel2);color:var(--text)}
 body.light-mode .sheet{background:var(--panel)}
 body.light-mode .sideDrawer{background:var(--panel)}
 body.light-mode .tts-panel{background:var(--panel);border-color:var(--line)}
@@ -79,11 +78,16 @@ main{padding:16px 12px 90px}
 .count{color:var(--muted);font-size:11px}
 
 /* 书架搜索 @三水 */
-.search-box{display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:3px 8px}
+.search-box{display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:3px 8px;flex:1}
 .search-box:focus-within{border-color:var(--gold)}
-.search-box input{border:none;background:transparent;color:var(--text);font-size:11.5px;outline:none;width:95px;transition:width .2s}
-.search-box input:focus{width:130px}
+.search-box input{border:none;background:transparent;color:var(--text);font-size:11.5px;outline:none;width:100%;transition:width .2s}
 .search-box input::placeholder{color:var(--muted)}
+
+/* 首位导入书籍卡片 */
+.import-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:3/4;border:1.5px dashed var(--line);border-radius:5px 8px 8px 5px;color:var(--muted);background:color-mix(in srgb,var(--panel2) 60%,transparent);-webkit-user-select:none;user-select:none;cursor:pointer;transition:border-color .15s,color .15s}
+.import-card .plus{font-size:28px;line-height:1;color:var(--gold);font-weight:300}
+.import-card .label{font-size:11px}
+.import-card:active,.import-card:focus{border-color:var(--gold);color:var(--gold);outline:none}
 
 /* 书架四列布局 @三水 */
 .books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
@@ -154,7 +158,7 @@ main{padding:16px 12px 90px}
 .batchbar .bc-count{flex:1;font-size:12px}
 .batchbar button{font-size:12px;padding:6px 10px}
 
-/* 底部区域 & @三水 居中水印 */
+/* 底部区域 & @三水  */
 .backup-section{text-align:center;margin:24px auto 10px}
 .backup-btn{border-color:var(--line);background:var(--panel);color:var(--text);font-size:12px;padding:8px 18px;border-radius:20px}
 .backup-hint{font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:0.4px}
@@ -192,7 +196,7 @@ main{padding:16px 12px 90px}
 .profile-float-btn{
   position:fixed;
   right:18px;
-  bottom:calc(28px + env(safe-area-inset-bottom));
+bottom:calc(28px + env(safe-area-inset-bottom));
   width:52px;
   height:52px;
   border-radius:50%;
@@ -237,7 +241,7 @@ main{padding:16px 12px 90px}
 
 /* ===== 阅读器全屏区域 @三水 ===== */
 .reader{
-  display:none;
+display:none;
   position:fixed;
   inset:0;
   width:100vw;
@@ -266,6 +270,22 @@ main{padding:16px 12px 90px}
 /* 手机端顶部沉浸状态栏 */
 .reader-status-bar{position:fixed;top:0;left:0;right:0;height:calc(20px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:inherit;opacity:.6;z-index:38;pointer-events:none;white-space:nowrap}
 .reader-status-bar span{overflow:hidden;text-overflow:ellipsis}
+
+/* ===== 细线描边 SVG 图标通用 ===== */
+.ico{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:-2px}
+.rt-tools button .ico{width:14px;height:14px}
+.tts-controls .ico{width:16px;height:16px}
+.tts-controls button.main-play .ico{width:20px;height:20px}
+
+/* ===== 电池 B：圆角胶囊 · 数字内嵌 ===== */
+.sb-batt{display:inline-flex;align-items:center;gap:6px}
+.sb-batt .shell{position:relative;width:38px;height:17px;border:1.2px solid currentColor;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-batt .shell:after{content:"";position:absolute;right:-4px;top:5px;width:2.5px;height:7px;background:currentColor;border-radius:0 1.5px 1.5px 0}
+.sb-batt .fill{position:absolute;left:1.5px;top:1.5px;bottom:1.5px;border-radius:7.5px;background:var(--gold);opacity:.3}
+.sb-batt .num{position:relative;font-size:9px;font-variant-numeric:tabular-nums;z-index:1;letter-spacing:.2px}
+.sb-batt.charging .num:after{content:"";margin-left:2px}
+.sb-batt .chg{position:relative;z-index:1;width:8px;height:8px;margin-left:3px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.sb-batt.low .fill{background:#e0685c}
 
 /* 无缝流容器 */
 .article-stream{position:relative;z-index:37;min-height:100dvh}
@@ -358,7 +378,6 @@ main{padding:16px 12px 90px}
 .readerTop.hide{transform:translateY(-100%)}
 .readerTop button{background:transparent;border-color:transparent;padding:6px 8px;border-radius:8px;font-size:15px}
 .readerTop .rt-title{flex:1;text-align:center;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
-
 .readerBottom{position:fixed;left:0;right:0;bottom:0;z-index:42;backdrop-filter:blur(14px);border-top:1px solid rgba(128,128,128,0.14);padding:8px 12px calc(8px + env(safe-area-inset-bottom));transition:transform .25s ease,background .25s}
 .readerBottom.hide{transform:translateY(100%)}
 .bb-row{display:flex;align-items:center;gap:8px}
@@ -369,8 +388,9 @@ main{padding:16px 12px 90px}
 .progress .track i{display:block;height:100%;background:var(--gold,#9b7a43);width:0;border-radius:4px}
 .progress .pct{font-size:10px;color:inherit;opacity:.75;min-width:38px;text-align:right}
 .tools{justify-content:space-around}
-.tools button{flex:1;text-align:center;font-size:11px}
-.tools button b{display:block;font-size:14px;margin-bottom:2px}
+.tools button{flex:1;text-align:center;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tools button b{display:block;font-size:14px;margin-bottom:0}
+.tools button .ico{width:18px;height:18px;margin-bottom:1px}
 
 /* ===== 听书专属收音机浮窗 ===== */
 .tts-panel{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:12px 16px;z-index:45;box-shadow:0 10px 30px #0009;backdrop-filter:blur(16px);display:none;animation:popIn .25s ease}
@@ -415,7 +435,6 @@ input[type=file]{display:none}
 .modal-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:380px;width:100%;padding:18px;box-shadow:0 12px 30px #0009;animation:popIn .25s ease}
 @keyframes popIn{from{transform:scale(0.92);opacity:0}to{transform:scale(1);opacity:1}}
 .modal-box h3{margin:0 0 10px;font:17px Georgia,serif;color:var(--gold);display:flex;align-items:center;gap:6px}
-.notice-content{font-size:12.5px;line-height:1.75;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:50vh;overflow-y:auto;white-space:pre-wrap;margin-bottom:16px}
 .modal-btns{display:flex;justify-content:flex-end;gap:8px}
 .modal-btns button{font-size:12.5px;padding:7px 14px}
 
@@ -438,10 +457,8 @@ input[type=file]{display:none}
 <header>
   <div class="brand">末页 <small>MOYE · PRIVATE LIBRARY</small></div>
   <div class="toolbar">
-    <button class="ghost" id="fullscreenBtn" title="切换全屏">⛶</button>
+    <button class="ghost" id="fullscreenBtn" title="切换全屏"><svg class="ico" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
     <button class="ghost" id="themeBtn">主题</button>
-    <button class="ghost" id="historyBtn">历史</button>
-    <button class="primary" id="importBtn">＋ 导入</button>
   </div>
 </header>
 <main>
@@ -452,37 +469,22 @@ input[type=file]{display:none}
     <div class="sub">ℐ 𝓌𝒶𝓈 𝑜𝓃𝓁𝓎 𝓉ℯ𝓂𝓅𝑜𝓇𝒶𝓇𝓎 𝓉𝑜 𝓎𝑜𝓊</div>
   </div>
   <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-    <button class="ghost" id="mainThemeBtn" style="font-size:11.5px;padding:6px 10px;border-radius:20px">☀️ 白间</button>
-    <button class="ghost" id="noticeBtn" style="border-color:var(--gold);color:var(--gold);font-size:11.5px;padding:6px 12px;border-radius:20px">📢 公告</button>
+    <button class="ghost" id="mainThemeBtn" style="font-size:11.5px;padding:6px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:6px"><svg class="ico" id="mainThemeIco" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span id="mainThemeTxt">白间</span></button>
+<button class="ghost" id="historyBtn" style="font-size:11.5px;padding:6px 12px;border-radius:20px">历史</button>
   </div>
  </div>
  <section class="panel">
   <div class="sectionhead">
-    <div style="display:flex;align-items:center;gap:8px">
-      <h2>我的藏书</h2>
-      <button class="ghost" id="favModeBtn" title="设置特别喜爱的书" style="padding:2px 8px;font-size:13px;border-radius:14px;color:var(--gold);border-color:var(--line);display:flex;align-items:center;gap:2px">⭐ 特别收藏</button>
+    <div class="search-box" style="flex:1">
+      <input type="search" id="bookSearchInput" placeholder="搜书名或作者...">
     </div>
-    <div style="display:flex;align-items:center;gap:8px">
-      <div class="search-box">
-        <input type="search" id="bookSearchInput" placeholder="搜书名或作者...">
-      </div>
-      <span class="count" id="bookCount">0 本</span>
-    </div>
-  </div>
-
-  <!-- 特别收藏多选与取消操作栏 @三水 -->
-  <div class="batchbar" id="favBar" hidden style="background:color-mix(in srgb,var(--gold) 15%,transparent);border-color:var(--gold);flex-wrap:wrap">
-   <button id="favCancel">退出</button>
-   <button id="favClear" style="font-size:11.5px">清空所有心爱</button>
-   <span class="bc-count" id="favCount" style="color:var(--gold);text-align:center">轻点封面可勾选/取消心爱</span>
-   <button class="primary" id="favConfirm">保存设置</button>
+    <span class="count" id="bookCount">0 本</span>
   </div>
 
   <!-- 批量管理栏 -->
   <div class="batchbar" id="batchBar" hidden>
-   <button id="batchCancel">取消</button>
+   <button id="batchFav">收藏</button>
    <span class="bc-count" id="batchCount">已选 0 本</span>
-   <button id="batchAll">全选</button>
    <button class="primary" id="batchDelete">删除</button>
   </div>
 
@@ -490,9 +492,9 @@ input[type=file]{display:none}
  </section>
  
  <div class="backup-section">
-   <button class="backup-btn" id="bottomBackupBtn">💾 备份与导入书库</button>
+   <button class="backup-btn" id="bottomBackupBtn" style="display:inline-flex;align-items:center;gap:8px"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg> 备份与导入书库</button>
    <div class="backup-hint">本地设备独立存储 · 建议定期导出备份</div>
- </div>
+</div>
 </main>
 
 <!-- 主页面底部正中水印 @三水 -->
@@ -500,17 +502,17 @@ input[type=file]{display:none}
 
 <!-- ===== 主页自由拖动悬浮头像圆圈 @三水 ===== -->
 <div class="profile-float-btn" id="profileFloatBtn" title="拖动或轻触打开个人主页">
-  <span id="profileFloatPlaceholder">👤</span>
+  <span id="profileFloatPlaceholder"><svg class="ico" viewBox="0 0 24 24" style="width:23px;height:23px;stroke:var(--gold)"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
   <img id="profileFloatImg" style="display:none">
 </div>
 
 <!-- 批量导入进度弹窗 -->
 <div class="modal-mask" id="importModal">
  <div class="modal-box" style="text-align:center">
-  <h3 style="justify-content:center"><span>📚</span> 正在批量导入书籍...</h3>
+  <h3 style="justify-content:center;display:flex;align-items:center;gap:8px"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> 正在批量导入书籍...</h3>
   <div style="margin:14px 0 6px;font-size:12.5px;color:var(--text)" id="importProgressText">正在处理 (0/0)</div>
   <div style="height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin:10px 0;border:1px solid var(--line)">
-    <div id="importProgressBar" style="height:100%;width:0;background:var(--gold);transition:width .15s"></div>
+<div id="importProgressBar" style="height:100%;width:0;background:var(--gold);transition:width .15s"></div>
   </div>
   <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="importCurrentFile">准备中...</div>
  </div>
@@ -530,7 +532,12 @@ input[type=file]{display:none}
  
  <div class="reader-status-bar" id="readerStatusBar">
    <span id="statusBarTitle" style="max-width:55%">章节</span>
-   <span id="statusBarTimeBattery">00:00 · 100%</span>
+   <span id="statusBarRight" style="display:inline-flex;align-items:center;gap:8px">
+<span id="statusBarTime">12:00 AM</span>
+     <span class="sb-batt" id="statusBarBatt">
+       <span class="shell"><span class="fill" id="battFill"></span><span class="num" id="battNum">100%</span></span>
+     </span>
+   </span>
  </div>
 
  <div class="article-stream" id="articleStream"></div>
@@ -538,7 +545,7 @@ input[type=file]{display:none}
  <div class="readerTop hide" id="readerTop">
   <button id="backBtn">‹</button>
   <div class="rt-title" id="readerBookTitle"></div>
-  <button id="markBtn" title="段评气泡开关" style="color:#9b9a94">☆</button>
+  <button id="markBtn" title="段评气泡开关" style="color:#9b9a94"><svg class="ico" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.38 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.38 8.38 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z"/></svg></button>
  </div>
  <div class="readerBottom hide" id="readerBottom">
   <div class="bb-row">
@@ -548,38 +555,38 @@ input[type=file]{display:none}
     <span class="pct" id="readPct">0%</span>
    </div>
    <button id="nextBtn">下一章</button>
-  </div>
+</div>
   <div class="bb-row tools">
-   <button id="toolDir"><b>☰</b>目录</button>
-   <button id="toolTts"><b>🎧</b>听书</button>
+   <button id="toolDir"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>目录</button>
+   <button id="toolTts"><svg class="ico" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>听书</button>
    <button id="toolFontMin"><b>A-</b>字号</button>
    <button id="toolFontPlus"><b>A+</b>字号</button>
-   <button id="toolTheme"><b>◐</b>背景</button>
-   <button id="toolSetting"><b>⚙</b>设置</button>
-  </div>
+   <button id="toolTheme"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>背景</button>
+   <button id="toolSetting"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>设置</button>
+</div>
  </div>
 
  <!-- 听书收音机控制条 -->
  <div class="tts-panel" id="ttsPanel">
    <div class="tts-row">
-     <div class="tts-title"><span>🎧</span> 正在离线朗读...</div>
+     <div class="tts-title"><svg class="ico" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg> 正在离线朗读...</div>
      <button class="ghost" id="ttsClose" style="padding:4px 8px;font-size:12px">关闭</button>
    </div>
    <div class="tts-row" style="justify-content:center;margin:14px 0">
      <div class="tts-controls">
-       <button id="ttsPrev">⏮</button>
-       <button class="main-play" id="ttsPlayBtn">▶</button>
-       <button id="ttsNext">⏭</button>
+       <button id="ttsPrev"><svg class="ico" viewBox="0 0 24 24"><path d="M11 19l-7-7 7-7M18 19l-7-7 7-7"/></svg></button>
+       <button class="main-play" id="ttsPlayBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor" stroke="none"/></svg></button>
+       <button id="ttsNext"><svg class="ico" viewBox="0 0 24 24"><path d="M13 5l7 7-7 7M6 5l7 7-7 7"/></svg></button>
      </div>
    </div>
    <div class="tts-row" style="margin-bottom:8px">
-     <span style="font-size:11px;color:var(--muted)">🎙️ 音色</span>
-     <select class="tts-voice-select" id="ttsVoiceSelect">
+     <span style="font-size:11px;color:var(--muted)"><svg class="ico" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg> 音色</span>
+<select class="tts-voice-select" id="ttsVoiceSelect">
        <option value="">默认高清语音</option>
      </select>
    </div>
    <div class="tts-row" style="margin-bottom:0">
-     <span style="font-size:11px;color:var(--muted)">⚡ 语速</span>
+     <span style="font-size:11px;color:var(--muted)"><svg class="ico" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg> 语速</span>
      <div class="tts-rates">
        <button data-rate="0.8">0.8x</button>
        <button class="act" data-rate="1.0">1.0x</button>
@@ -603,8 +610,7 @@ input[type=file]{display:none}
   </div>
   
   <div class="cs-quote" id="csQuoteText">“原段落句子”</div>
-
-  <div class="cs-list" id="csList"></div>
+<div class="cs-list" id="csList"></div>
 
   <div class="cs-footer">
     <div class="cs-input-box">
@@ -624,40 +630,14 @@ input[type=file]{display:none}
 <!-- 设置 & 个人主页抽屉 -->
 <div class="drawer" id="drawer"><div class="sheet"><div class="sectionhead"><h3 id="sheetTitle">阅读设置</h3><button id="closeSheet">完成</button></div><div id="sheetBody"></div></div></div>
 
-<!-- 更新公告弹窗 -->
-<div class="modal-mask" id="noticeModal">
- <div class="modal-box">
-  <h3><span>📢</span> 版本更新公告</h3>
-  <div class="notice-content" id="noticeContent"></div>
-  <div class="modal-btns">
-   <button class="ghost" id="noticeNeverBtn" style="color:var(--muted)">不再弹出</button>
-   <button class="primary" id="noticeOkBtn">我知道了</button>
-  </div>
- </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 /* @三水 · 核心逻辑开始 */
-const UPDATE_LOG = `【版本更新内容】
-
-1. 全屏符号 ⛶ 与使用高亮：
-   - 主题左侧全屏按钮改为 ⛶，全屏生效时高亮显示，再次点击取消全屏。
-2. 主题库按钮精简与自定义命名导入：
-   - 主题库仅保留紧凑的导入/导出按钮，导入主题时可自定义名称保存。
-3. 壁纸与遮罩独立保护
-   - 切换主题、切换白/夜间均保留当前壁纸与遮罩浓度。
-
------------------------------------
-制作：三水
-🐧：1411170340`;
-
 const DB='moye_reader_db', STORE='books', SETTINGS_KEY='moye_reader_settings', USER_PROFILE_KEY='moye_user_profile', ACTIVE_THEME_KEY='moye_active_theme_id';
 const CHUNK_SIZE=8000;
 let db=null, memBooks=[], books=[], current=null, chapters=[], saveTimer=null, uiTimer=null;
 let selectMode=false, selected=new Set(), pressTimer=null, longPressed=false;
-let favMode=false, favSelectedIds=new Set();
 let searchQuery = '';
 let settings={
   font:20,
@@ -696,8 +676,8 @@ function syncFullscreenBtnUI(){
   const btn = $('fullscreenBtn');
   if(!btn) return;
   const active = isAnyFullscreen();
-  btn.textContent = '⛶';
-  btn.classList.toggle('fs-active', active);
+  btn.innerHTML = '<svg class="ico" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
+btn.classList.toggle('fs-active', active);
 }
 
 async function toggleFullscreenMode(){
@@ -727,7 +707,7 @@ async function toggleFullscreenMode(){
     if(ext && (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement)){
       try{
         await ext.call(document);
-      }catch(e){}
+}catch(e){}
     }
     pseudoFullscreen = false;
     document.body.classList.remove('pseudo-fullscreen');
@@ -762,7 +742,7 @@ const BUILTIN_THEMES = [
           '--bg': '#111315',
           '--panel': '#1a1d20',
           '--panel2': '#22262a',
-          '--text': '#e8e2d7',
+'--text': '#e8e2d7',
           '--muted': '#9b9a94',
           '--gold': '#c5a66b',
           '--line': '#34383b',
@@ -792,7 +772,7 @@ const BUILTIN_THEMES = [
           '--muted': '#7a7267',
           '--gold': '#9a6d26',
           '--line': '#dcd2be',
-          '--cover-bg': 'linear-gradient(145deg,#f3ece0,#ddd0b8)',
+'--cover-bg': 'linear-gradient(145deg,#f3ece0,#ddd0b8)',
           '--cover-border': '#9a6d26',
           '--cover-text': '#5a3d10'
         },
@@ -826,7 +806,7 @@ const BUILTIN_THEMES = [
           '--muted': '#a89882',
           '--gold': '#d4a65a',
           '--line': '#41362b',
-          '--cover-bg': 'linear-gradient(145deg,#382d22,#1b1611)',
+'--cover-bg': 'linear-gradient(145deg,#382d22,#1b1611)',
           '--cover-border': '#d4a65a',
           '--cover-text': '#e6c285'
         },
@@ -854,7 +834,7 @@ const BUILTIN_THEMES = [
           '--line': '#d1c2a3',
           '--cover-bg': 'linear-gradient(145deg,#efe4ce,#d9c7a3)',
           '--cover-border': '#8f5e1e',
-          '--cover-text': '#4d310c'
+'--cover-text': '#4d310c'
         },
         appCss: '',
         novel: {
@@ -887,7 +867,7 @@ const BUILTIN_THEMES = [
           '--gold': '#7ec493',
           '--line': '#2b3e33',
           '--cover-bg': 'linear-gradient(145deg,#22362a,#111a15)',
-          '--cover-border': '#7ec493',
+'--cover-border': '#7ec493',
           '--cover-text': '#9fd9b0'
         },
         appCss: '',
@@ -921,7 +901,7 @@ const BUILTIN_THEMES = [
           bg: '#f3f8f3',
           text: '#203024',
           ui: 'rgba(225, 236, 226, 0.96)',
-          sheetBg: '#e1ece2',
+sheetBg: '#e1ece2',
           font: 20,
           line: 1.95,
           para: '1.1em',
@@ -958,7 +938,7 @@ const BUILTIN_THEMES = [
           sheetBg: '#22181f',
           font: 20,
           line: 1.98,
-          para: '1.1em',
+para: '1.1em',
           bubbleActBg: 'linear-gradient(135deg, #eba8be, #c26f8b)',
           customCss: `.article-stream .chapter-block h1 { color: #ebb0c4; }`
         }
@@ -992,7 +972,6 @@ const BUILTIN_THEMES = [
     }
   }
 ];
-
 let customThemes = [];
 let activeThemeId = localStorage.getItem(ACTIVE_THEME_KEY) || 'builtin-moye-gold';
 let pendingImportThemeObj = null;
@@ -1027,7 +1006,7 @@ function getVariantForMode(themeObj, mode){
         '--line': '#d6cdbc'
       }, baseVars),
       appCss: themeObj.appCss || '',
-      novel: Object.assign({
+novel: Object.assign({
         bg: '#f7f2e7',
         text: '#2c2824',
         ui: 'rgba(234, 226, 209, 0.96)',
@@ -1070,7 +1049,7 @@ function saveCustomThemes(){
 }
 
 function normalizeVariant(vRaw, fallbackMode){
-  const v = (vRaw && typeof vRaw === 'object') ? vRaw : {};
+const v = (vRaw && typeof vRaw === 'object') ? vRaw : {};
   const allowedVars = ['--bg','--panel','--panel2','--text','--muted','--gold','--line','--cover-bg','--cover-border','--cover-text'];
   const appVars = {};
   if(v.appVars && typeof v.appVars === 'object'){
@@ -1089,7 +1068,7 @@ function normalizeVariant(vRaw, fallbackMode){
       text: typeof nRaw.text === 'string' && nRaw.text.trim() ? nRaw.text.trim() : (fallbackMode==='light'?'#2c2824':'#e8e2d7'),
       ui: typeof nRaw.ui === 'string' && nRaw.ui.trim() ? nRaw.ui.trim() : (fallbackMode==='light'?'rgba(234,226,209,0.96)':'rgba(26,29,32,0.96)'),
       sheetBg: typeof nRaw.sheetBg === 'string' && nRaw.sheetBg.trim() ? nRaw.sheetBg.trim() : (fallbackMode==='light'?'#eae2d1':'#1a1d20'),
-      font: nRaw.font ? Math.min(32, Math.max(14, Number(nRaw.font))) : undefined,
+font: nRaw.font ? Math.min(32, Math.max(14, Number(nRaw.font))) : undefined,
       line: nRaw.line ? Math.min(2.6, Math.max(1.3, Number(nRaw.line))) : undefined,
       para: typeof nRaw.para === 'string' && nRaw.para.trim() ? nRaw.para.trim() : undefined,
       bubbleActBg: typeof nRaw.bubbleActBg === 'string' ? nRaw.bubbleActBg.trim() : '',
@@ -1107,7 +1086,7 @@ function normalizeThemeObject(rawObj, customTitle=''){
   if(rawObj.variants && typeof rawObj.variants === 'object'){
     nightVariant = normalizeVariant(rawObj.variants.night || rawObj.variants.light, 'night');
     lightVariant = normalizeVariant(rawObj.variants.light || rawObj.variants.night, 'light');
-  } else {
+} else {
     const single = normalizeVariant(rawObj, rawObj.mode === 'light' ? 'light' : 'night');
     if(rawObj.mode === 'light'){
       lightVariant = single;
@@ -1136,7 +1115,7 @@ function normalizeThemeObject(rawObj, customTitle=''){
     } else {
       nightVariant = single;
       lightVariant = normalizeVariant({
-        appVars: {
+appVars: {
           '--bg': '#f5f0e6',
           '--panel': '#eae2d1',
           '--panel2': '#dfd6c2',
@@ -1174,7 +1153,7 @@ function normalizeThemeObject(rawObj, customTitle=''){
 
 function applyThemeForCurrentMode(themeObj, showNotice=false){
   if(!themeObj) return;
-  activeThemeId = themeObj.id;
+activeThemeId = themeObj.id;
   try{ localStorage.setItem(ACTIVE_THEME_KEY, activeThemeId); }catch(e){}
 
   const mode = isLightModeActive() ? 'light' : 'night';
@@ -1205,7 +1184,7 @@ function applyThemeForCurrentMode(themeObj, showNotice=false){
 }
 
 function buildExportThemeJson(){
-  const curTheme = getActiveThemeObj();
+const curTheme = getActiveThemeObj();
   const sample = {
     name: curTheme.name,
     desc: curTheme.desc || '包含夜间与白间双套方案 @三水',
@@ -1233,7 +1212,7 @@ function openThemeLibrarySheet(){
         <div class="theme-card-top">
           <div class="theme-name">${esc(t.name)} ${isAct ? '<span style="font-size:10.5px;color:var(--gold)">● 使用中</span>' : ''}</div>
           <div class="theme-swatches">
-            <span class="theme-dot" style="background:${esc(c1)}" title="主背景"></span>
+<span class="theme-dot" style="background:${esc(c1)}" title="主背景"></span>
             <span class="theme-dot" style="background:${esc(c2)}" title="小说底色"></span>
             <span class="theme-dot" style="background:${esc(c3)}" title="强调色"></span>
           </div>
@@ -1251,8 +1230,8 @@ function openThemeLibrarySheet(){
 
   showSheet('主题库', `
     <div style="display:flex;gap:6px;margin-bottom:10px">
-      <button class="primary theme-mini-btn" id="pickThemeFileBtn">📥 导入文件</button>
-      <button class="theme-mini-btn" id="exportCurrentThemeBtn">📤 导出当前</button>
+      <button class="primary theme-mini-btn" id="pickThemeFileBtn" style="display:inline-flex;align-items:center;gap:6px"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg> 导入文件</button>
+<button class="theme-mini-btn" id="exportCurrentThemeBtn" style="display:inline-flex;align-items:center;gap:6px"><svg class="ico" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></svg> 导出当前</button>
     </div>
 
     <div style="margin-bottom:12px">
@@ -1269,7 +1248,7 @@ function openThemeLibrarySheet(){
 
   $('pickThemeFileBtn').onclick = () => { vibrate(15); $('themeFileInput').click(); };
   $('exportCurrentThemeBtn').onclick = () => {
-    const jsonStr = buildExportThemeJson();
+const jsonStr = buildExportThemeJson();
     $('pasteThemeJson').value = jsonStr;
     const blob = new Blob([jsonStr], {type:'application/json'});
     const url = URL.createObjectURL(blob);
@@ -1297,7 +1276,7 @@ function openThemeLibrarySheet(){
       openThemeLibrarySheet();
     }catch(err){
       toast('保存失败：' + err.message);
-    }
+}
   };
 
   document.querySelectorAll('[data-applytheme]').forEach(btn => {
@@ -1337,7 +1316,7 @@ $('themeFileInput').onchange = async e => {
     const txt = await f.text();
     const parsed = JSON.parse(txt);
     const baseName = f.name.replace(/\.json$/i, '');
-    const suggestedName = String(parsed.name || parsed.title || baseName || '导入主题').trim();
+const suggestedName = String(parsed.name || parsed.title || baseName || '导入主题').trim();
     pendingImportThemeObj = parsed;
     if(!$('drawer').classList.contains('show')) openThemeLibrarySheet();
     if($('customThemeNameInput')) $('customThemeNameInput').value = suggestedName;
@@ -1409,23 +1388,21 @@ function openUserProfileSheet(){
   sheetOpenTime = Date.now();
   const totalReadSec = books.reduce((acc, b) => acc + (b.readTime || 0), 0);
   const allComments = getAllHistoryComments();
-
-  let commentsHtml = allComments.length ? allComments.map(c => `
+let commentsHtml = allComments.length ? allComments.map(c => `
     <div class="hist-comment-item" data-hcbid="${c.bookId}" data-hcch="${c.chapterIndex}" data-hcp="${c.paraIndex}">
       <div class="hci-head">
-        <span class="hci-book">📖 ${esc(c.bookTitle)}</span>
+        <span class="hci-book"><svg class="ico" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;vertical-align:-2px"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> ${esc(c.bookTitle)}</span>
         <span>${c.date ? new Date(c.date).toLocaleDateString() : ''}</span>
       </div>
       ${c.text ? `<div class="hci-quote">“${esc(c.text)}”</div>` : ''}
-      <div class="hci-text">💬 ${esc(c.note)}</div>
+      <div class="hci-text"><svg class="ico" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--gold);vertical-align:-2px"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.38 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.38 8.38 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z"/></svg> ${esc(c.note)}</div>
     </div>
   `).join('') : '<div style="text-align:center;padding:24px 0;font-size:12px;color:var(--muted)">还没有在书中发表过段评~</div>';
-
-  showSheet('个人主页', `
+showSheet('个人主页', `
     <div style="text-align:center;padding:10px 0 14px">
       <div class="profile-avatar-wrap" id="changeAvatarWrap">
-        ${userProfile.avatar ? `<img src="${userProfile.avatar}">` : `<div class="profile-avatar-ph">👤</div>`}
-        <div class="profile-avatar-badge">📷</div>
+        ${userProfile.avatar ? `<img src="${userProfile.avatar}">` : `<div class="profile-avatar-ph"><svg class="ico" viewBox="0 0 24 24" style="width:34px;height:34px;stroke:var(--gold)"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>`}
+        <div class="profile-avatar-badge"><svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#171717"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
       </div>
       <div style="font-size:11px;color:var(--muted)">轻触头像可更换照片</div>
     </div>
@@ -1433,7 +1410,7 @@ function openUserProfileSheet(){
     <div class="field">
       <span>昵称</span>
       <input type="text" id="profNickname" value="${esc(userProfile.nickname)}" style="background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--text);text-align:right;font-size:13px;width:150px;outline:none">
-    </div>
+</div>
 
     <div class="field">
       <span>性别</span>
@@ -1450,7 +1427,7 @@ function openUserProfileSheet(){
     </div>
 
     <div style="background:var(--panel2);border-radius:12px;padding:12px 16px;margin:14px 0;display:flex;justify-content:space-around;text-align:center">
-      <div>
+<div>
         <div style="font-size:16px;font-weight:bold;color:var(--gold)">${books.length} 本</div>
         <div style="font-size:10.5px;color:var(--muted);margin-top:3px">书架藏书</div>
       </div>
@@ -1467,8 +1444,8 @@ function openUserProfileSheet(){
     </div>
 
     <div style="margin:16px 0 10px;font-size:13.5px;font-weight:bold;display:flex;align-items:center;gap:6px">
-      <span>💬 我的历史段评</span>
-      <span style="font-size:11px;font-weight:normal;color:var(--muted)">（轻触一键定位原段落）</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--gold)"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.38 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.38 8.38 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z"/></svg>我的历史段评</span>
+<span style="font-size:11px;font-weight:normal;color:var(--muted)">（轻触一键定位原段落）</span>
     </div>
     <div style="max-height:220px;overflow-y:auto;padding-right:2px">
       ${commentsHtml}
@@ -1500,7 +1477,7 @@ function openUserProfileSheet(){
       vibrate(20);
       const bId = el.dataset.hcbid;
       const chIdx = +el.dataset.hcch;
-      const pIdx = +el.dataset.hcp;
+const pIdx = +el.dataset.hcp;
       $('drawer').classList.remove('show');
       
       openBook(bId).then(() => {
@@ -1535,7 +1512,7 @@ $('userAvatarInput').onchange = e => {
 (function initDraggableProfileBtn(){
   const btn = $('profileFloatBtn');
   let startX = 0, startY = 0;
-  let initialLeft = 0, initialTop = 0;
+let initialLeft = 0, initialTop = 0;
   let isDragging = false;
   let hasMoved = false;
 
@@ -1572,7 +1549,7 @@ $('userAvatarInput').onchange = e => {
 
   function onEnd(){
     if(!isDragging) return;
-    isDragging = false;
+isDragging = false;
   }
 
   btn.addEventListener('touchstart', e => {
@@ -1608,7 +1585,7 @@ $('userAvatarInput').onchange = e => {
 /* ---------- 触感震动辅助 ---------- */
 function vibrate(ms=25){
   if(navigator && typeof navigator.vibrate === 'function'){
-    try{ navigator.vibrate(ms); }catch(e){}
+try{ navigator.vibrate(ms); }catch(e){}
   }
 }
 
@@ -1638,13 +1615,28 @@ if('getBattery' in navigator){
 function updateStatusBar(){
   if($('reader').style.display !== 'block') return;
   const now = new Date();
-  const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-  let bStr = '';
+  let h = now.getHours();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12; if(h === 0) h = 12;
+  const timeStr = `${String(h).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} ${ampm}`;
+  $('statusBarTime').textContent = timeStr;
+const batt = $('statusBarBatt');
   if(batteryObj){
     const pct = Math.round(batteryObj.level * 100);
-    bStr = (batteryObj.charging ? '⚡' : '') + pct + '%';
+    batt.style.display = 'inline-flex';
+    $('battFill').style.width = Math.max(4, pct) + '%';
+    $('battNum').textContent = pct + '%';
+    batt.classList.toggle('low', pct <= 20);
+    const chg = batt.querySelector('.chg');
+    if(batteryObj.charging && !chg){
+      const bolt = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      bolt.setAttribute('class','chg'); bolt.setAttribute('viewBox','0 0 24 24');
+      bolt.innerHTML = '<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>';
+      batt.querySelector('.shell').appendChild(bolt);
+    }else if(!batteryObj.charging && chg){ chg.remove(); }
+  }else{
+    batt.style.display = 'none';
   }
-  $('statusBarTimeBattery').textContent = bStr ? `${timeStr} · ${bStr}` : timeStr;
   if(current && chapters.length){
     const idx = currentChapterIndex();
     $('statusBarTitle').textContent = chapters[idx]?.title || current.title;
@@ -1652,50 +1644,31 @@ function updateStatusBar(){
 }
 
 /* ---------- 主页面日间/夜间模式（与当前主题白/夜间联动，不破坏壁纸遮罩） @三水 ---------- */
+const SUN_SVG = '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+const MOON_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+function renderMainThemeBtn(isLight){
+  $('mainThemeIco').outerHTML = (isLight ? MOON_SVG : SUN_SVG).replace('<svg', '<svg id="mainThemeIco"');
+  $('mainThemeTxt').textContent = isLight ? '夜间' : '白间';
+}
 function initMainTheme(){
   const saved = localStorage.getItem('moye_main_theme');
   if(saved === 'light'){
     document.body.classList.add('light-mode');
-    $('mainThemeBtn').textContent = '🌙 夜间';
+    renderMainThemeBtn(true);
   }else{
     document.body.classList.remove('light-mode');
-    $('mainThemeBtn').textContent = '☀️ 白间';
+    renderMainThemeBtn(false);
   }
 }
 $('mainThemeBtn').onclick = () => {
   vibrate(15);
   const isLight = document.body.classList.toggle('light-mode');
   localStorage.setItem('moye_main_theme', isLight ? 'light' : 'night');
-  $('mainThemeBtn').textContent = isLight ? '🌙 夜间' : '☀️ 白间';
+  renderMainThemeBtn(isLight);
   applyThemeForCurrentMode(getActiveThemeObj(), false);
   toast(isLight ? '已切换至白间模式' : '已切换至夜间模式');
 };
 initMainTheme();
-
-/* ---------- 更新公告控制 ---------- */
-const NOTICE_KEY = 'moye_notice_never_show_v5';
-function showNoticeModal(){
-  $('noticeContent').textContent = UPDATE_LOG;
-  $('noticeModal').classList.add('show');
-}
-function hideNoticeModal(){
-  $('noticeModal').classList.remove('show');
-}
-$('noticeBtn').onclick = () => { vibrate(15); showNoticeModal(); };
-$('noticeOkBtn').onclick = () => hideNoticeModal();
-$('noticeNeverBtn').onclick = () => {
-  localStorage.setItem(NOTICE_KEY, '1');
-  hideNoticeModal();
-  toast('已设置不再自动弹出');
-};
-$('noticeModal').onclick = (e) => {
-  if(e.target === $('noticeModal')) hideNoticeModal();
-};
-function checkAutoNotice(){
-  if(localStorage.getItem(NOTICE_KEY) !== '1'){
-    setTimeout(showNoticeModal, 400);
-  }
-}
 
 /* ---------- 阅读计时 ---------- */
 let readTickTimer=null, lastTickAt=0, lastActiveAt=0, unsavedReadSec=0;
@@ -1734,7 +1707,7 @@ function stopReadTimer(){
 }
 function formatReadTime(sec){
   sec=Math.floor(sec||0);
-  if(sec<=0) return '0分钟';
+if(sec<=0) return '0分钟';
   if(sec<60) return sec+'秒';
   const h=Math.floor(sec/3600);
   const m=Math.floor((sec%3600)/60);
@@ -1763,7 +1736,7 @@ function getAllItems(storeName){
     try{
       let r=assetDb.transaction(storeName,'readonly').objectStore(storeName).getAll();
       r.onsuccess=()=>res(r.result||[]);r.onerror=()=>res([]);
-    }catch(e){res([])}
+}catch(e){res([])}
   });
 }
 function saveItem(storeName, item){
@@ -1799,7 +1772,7 @@ function loadSettings(){
         customFontName:o.customFontName||'',
         customBgId:o.customBgId||'',
         bgOpacity:o.bgOpacity!==undefined?o.bgOpacity:0.85,
-        showBubbles:o.showBubbles!==false,
+showBubbles:o.showBubbles!==false,
         ttsRate:o.ttsRate||1.0,
         ttsVoice:o.ttsVoice||'',
         bubbleActBg:o.bubbleActBg||'',
@@ -1830,7 +1803,7 @@ function allBooks(){return new Promise((res)=>{
   if(!db){res(memBooks);return}
   try{
     let r=db.transaction(STORE).objectStore(STORE).getAll();
-    r.onsuccess=()=>res(r.result||[]);r.onerror=()=>res([]);
+r.onsuccess=()=>res(r.result||[]);r.onerror=()=>res([]);
   }catch(e){res([])}
 })}
 function putBook(b){return new Promise((res)=>{
@@ -1883,7 +1856,7 @@ function extractMeta(text){
   const authorMatch = head.match(/(?:作者|作\s*者)[：:\s]+([^\n\r]{2,30})/);
   if(authorMatch) author = authorMatch[1].trim();
   const introMatch = head.match(/(?:简介|内容简介|文案|书籍简介|作品简介)[：:\s]*\n*([\s\S]{10,400}?)(?:\n\n|第[零一二三四五六七八九十百千\d]+章|$)/);
-  if(introMatch) {
+if(introMatch) {
     intro = introMatch[1].trim().replace(/\n\s*\n/g, '\n');
     if(intro.length > 200) intro = intro.slice(0, 200) + '...';
   }
@@ -1910,7 +1883,7 @@ function detectChapters(text){
     }
     if(!found.length) found = [{title:'全文', start:0}];
   } else if(found[0].start > 120){
-    found.unshift({title:'前言 / 正文', start:0});
+found.unshift({title:'前言 / 正文', start:0});
   }
   return found;
 }
@@ -1938,28 +1911,28 @@ function getFilteredBooks(){
   return books.filter(b => (b.title && b.title.toLowerCase().includes(q)) || (b.author && b.author.toLowerCase().includes(q)));
 }
 
-function updateFavBarUI(){
-  const count = favSelectedIds.size;
-  $('favCount').textContent = count > 0 ? `已选 ${count} 本心爱 (再次轻点可取消)` : '轻点书籍添加心爱 (支持多选)';
-}
-
 function renderShelf(){
   const list = getFilteredBooks();
   $('bookCount').textContent = books.length + ' 本' + (searchQuery ? ` (筛选 ${list.length})` : '');
-  $('books').classList.toggle('select-mode', selectMode || favMode);
+$('books').classList.toggle('select-mode', selectMode);
   $('batchBar').hidden = !selectMode;
-  $('favBar').hidden = !favMode;
 
   $('batchCount').textContent = '已选 '+selected.size+' 本';
-  $('batchAll').textContent = selected.size===books.length&&books.length?'取消全选':'全选';
-  if(favMode) updateFavBarUI();
 
-  if(!books.length){
-    $('books').innerHTML = `<div class="empty" style="grid-column:1/-1"><div style="font-size:26px">📖</div><strong>书架还是空的</strong>点击右上角批量导入 TXT 开始阅读。<div style="margin-top:12px"><button class="primary" onclick="$('fileInput').click()">选择 TXT 文件</button></div></div>`;
-    return;
-  }
-  if(!list.length && searchQuery){
-    $('books').innerHTML = `<div class="empty" style="grid-column:1/-1"><strong>未找到匹配书籍</strong>没有包含“${esc(searchQuery)}”的藏书。<div style="margin-top:10px"><button class="ghost" onclick="$('bookSearchInput').value='';searchQuery='';renderShelf()">清空搜索</button></div></div>`;
+  // 仿番茄/夸克风格的导入书籍卡片：无书时排在最左，有书时排在书籍末尾
+  const importCard = `<div class="import-card" id="importCard" role="button" tabindex="0">
+    <span class="plus">＋</span>
+    <span class="label">导入书籍</span>
+  </div>`;
+
+  if(!list.length){
+    if(!books.length){
+      $('books').innerHTML = importCard + `<div class="empty" style="grid-column:1/-1"><div style="color:var(--gold);display:flex;justify-content:center"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px;stroke:var(--gold)"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><strong>书架还是空的</strong>点击「＋ 导入书籍」选择本地 TXT 开始阅读。</div>`;
+      bindImportCard();
+      return;
+    }
+    $('books').innerHTML = importCard + `<div class="empty" style="grid-column:1/-1"><strong>未找到匹配书籍</strong>没有包含“${esc(searchQuery)}”的藏书。<div style="margin-top:10px"><button class="ghost" onclick="$('bookSearchInput').value='';searchQuery='';renderShelf()">清空搜索</button></div></div>`;
+bindImportCard();
     return;
   }
 
@@ -1973,20 +1946,29 @@ function renderShelf(){
       metaText = `${pctStr}`;
     }
 
-    const isFav = favMode ? favSelectedIds.has(b.id) : !!b.isFavorite;
-    const isSelected = favMode ? favSelectedIds.has(b.id) : selected.has(b.id);
+    const isFav = !!b.isFavorite;
+    const isSelected = selected.has(b.id);
     const hasCustomCover = !!b.cover;
 
     return `<div class="book ${isSelected?'sel':''} ${isFav?'is-fav':''}" data-id="${b.id}">
       ${isFav ? `<div class="fav-badge">★心爱</div>` : ''}
-      <div class="check">${favMode ? '★' : '✓'}</div>
+      <div class="check">✓</div>
       <div class="cover ${hasCustomCover?'has-custom-cover':''}">${hasCustomCover?`<img src="${b.cover}">`:`<span>${esc(b.title)}</span>`}</div>
       <div class="booktitle">${esc(b.title)}</div>
       <div class="bookmeta">${esc(metaText)}</div>
     </div>`;
-  }).join('');
+  }).join('') + importCard;
 
-  document.querySelectorAll('.book').forEach(el=>bindBook(el));
+  bindImportCard();
+document.querySelectorAll('.book').forEach(el=>bindBook(el));
+}
+
+function bindImportCard(){
+  const card = $('importCard');
+  if(!card) return;
+  const open = () => { vibrate(15); $('fileInput').click(); };
+  card.onclick = open;
+  card.onkeydown = e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } };
 }
 
 $('bookSearchInput').oninput = (e) => {
@@ -2002,7 +1984,6 @@ function bindBook(el){
     startX=p.clientX; startY=p.clientY; longPressed=false;
     clearTimeout(pressTimer);
     pressTimer=setTimeout(()=>{
-      if(favMode) return;
       longPressed=true;
       vibrate(40);
       enterSelect(id);
@@ -2015,24 +1996,11 @@ function bindBook(el){
   };
   el.addEventListener('touchstart',start,{passive:true});
   el.addEventListener('touchmove',move,{passive:true});
-  el.addEventListener('touchend',cancel);
-  el.addEventListener('contextmenu',e=>{ e.preventDefault(); if(!favMode) enterSelect(id); });
+el.addEventListener('touchend',cancel);
+  el.addEventListener('contextmenu',e=>{ e.preventDefault(); enterSelect(id); });
 
   el.onclick=()=>{
     if(longPressed){longPressed=false;return}
-    if(favMode){
-      vibrate(15);
-      const bObj = books.find(b=>b.id === id);
-      if(favSelectedIds.has(id)){
-        favSelectedIds.delete(id);
-        toast(`已取消《${bObj?.title || '该书'}》的心爱`);
-      } else {
-        favSelectedIds.add(id);
-        toast(`已将《${bObj?.title || '该书'}》加入心爱 ✨`);
-      }
-      renderShelf();
-      return;
-    }
     if(selectMode){
       vibrate(15);
       toggleSelect(id);
@@ -2043,49 +2011,7 @@ function bindBook(el){
   };
 }
 
-/* ⭐ 特别收藏模式交互 */
-$('favModeBtn').onclick = () => {
-  vibrate(15);
-  exitSelect();
-  favMode = true;
-  favSelectedIds.clear();
-  books.filter(b => b.isFavorite).forEach(b => favSelectedIds.add(b.id));
-  renderShelf();
-};
-
-$('favClear').onclick = () => {
-  vibrate(15);
-  favSelectedIds.clear();
-  renderShelf();
-  toast('已清空心爱，轻触“保存设置”即可生效');
-};
-
-$('favCancel').onclick = () => {
-  vibrate(15);
-  favMode = false;
-  favSelectedIds.clear();
-  renderShelf();
-};
-
-$('favConfirm').onclick = async () => {
-  vibrate(25);
-  for(let b of books){
-    b.isFavorite = favSelectedIds.has(b.id);
-    await putBook(b);
-  }
-  const finalCount = favSelectedIds.size;
-  favMode = false;
-  favSelectedIds.clear();
-  renderShelf();
-  if(finalCount === 0){
-    toast('已取消所有特别收藏');
-  } else {
-    toast(`特别收藏已更新，共 ${finalCount} 本小说已点亮发光 ✨`);
-  }
-};
-
 function enterSelect(id){
-  if(favMode) return;
   selectMode=true;selected.add(id);renderShelf();toast('已进入多选');
 }
 function toggleSelect(id){
@@ -2093,14 +2019,31 @@ function toggleSelect(id){
   const el=document.querySelector(`.book[data-id="${CSS.escape(id)}"]`);
   if(el) el.classList.toggle('sel',selected.has(id));
   $('batchCount').textContent='已选 '+selected.size+' 本';
-  $('batchAll').textContent=selected.size===books.length&&books.length?'取消全选':'全选';
 }
 function exitSelect(){selectMode=false;selected.clear();renderShelf()}
-$('batchCancel').onclick=()=>{ vibrate(15); exitSelect(); };
-$('batchAll').onclick=()=>{
-  vibrate(15);
-  if(selected.size===books.length)selected.clear();else books.forEach(b=>selected.add(b.id));
+
+/* 点击页面空白处退出多选状态 */
+document.addEventListener('click',(e)=>{
+  if(!selectMode) return;
+  if(e.target.closest('.book, #batchBar, .batchbar, button, input, .search-box, header, .toolbar, .drawer, .sheet, .modal-mask, .reader, #profileFloatBtn, .profile-float-btn')) return;
+exitSelect();
+});
+
+/* 批量收藏：选中书籍一键加入/取消心爱 */
+$('batchFav').onclick=async()=>{
+  if(!selected.size) return toast('还没有选择书籍');
+  vibrate(20);
+  const allFav = [...selected].every(id => books.find(b=>b.id===id)?.isFavorite);
+  let favCount=0;
+  for(const id of [...selected]){
+    const b = books.find(x=>x.id===id);
+    if(!b) continue;
+    b.isFavorite = !allFav;
+    if(b.isFavorite) favCount++;
+    await putBook(b);
+  }
   renderShelf();
+  toast(allFav ? `已取消选中 ${selected.size} 本的心爱` : `已收藏 ${favCount} 本小说`);
 };
 $('batchDelete').onclick=async()=>{
   if(!selected.size)return toast('还没有选择书籍');
@@ -2114,7 +2057,7 @@ $('batchDelete').onclick=async()=>{
     $('reader').style.display='none'; closeDir();
     $('profileFloatBtn').style.display = 'flex';
     if(readerHistoryPushed){ try{history.back()}catch(e){} }
-  }
+}
   selected.clear();selectMode=false;
   books=await allBooks();renderShelf();toast('已删除');
 };
@@ -2142,7 +2085,7 @@ async function importFilesBatch(fileList){
 
     try{
       let text = await readNovelText(f);
-      if(!text || !text.trim()){ failCount++; continue; }
+if(!text || !text.trim()){ failCount++; continue; }
       let meta = extractMeta(text);
       let b = {
         id: genId(),
@@ -2178,7 +2121,6 @@ async function importFilesBatch(fileList){
   vibrate(35);
 }
 
-$('importBtn').onclick=()=>{ vibrate(15); $('fileInput').click(); };
 $('fileInput').onchange=async e=>{
   const files = e.target.files;
   if(files && files.length){ await importFilesBatch(files); }
@@ -2244,20 +2186,21 @@ function getParaComments(chIdx, pIndex){
 }
 
 function getParaBubbleHtml(pIndex, chIdx){
-  const comments = getParaComments(chIdx, pIndex);
+const comments = getParaComments(chIdx, pIndex);
   const count = comments.length;
   const actStyle = settings.bubbleActBg ? ` style="--bubble-act-bg:${esc(settings.bubbleActBg)}"` : '';
+  const BUBBLE_SVG = '<svg class="bubble-icon" viewBox="0 0 24 24" style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.38 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.38 8.38 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z"/></svg>';
   if(count > 0){
-    return `<span class="para-bubble act"${actStyle} data-p="${pIndex}" data-ch="${chIdx}" title="共 ${count} 条段评"><span class="bubble-icon">💬</span><span class="bubble-count">${count > 99 ? '99+' : count}</span></span>`;
+    return `<span class="para-bubble act"${actStyle} data-p="${pIndex}" data-ch="${chIdx}" title="共 ${count} 条段评">${BUBBLE_SVG}<span class="bubble-count">${count > 99 ? '99+' : count}</span></span>`;
   }
-  return `<span class="para-bubble empty" data-p="${pIndex}" data-ch="${chIdx}" title="添加段评"><span class="bubble-icon">💬</span></span>`;
+  return `<span class="para-bubble empty" data-p="${pIndex}" data-ch="${chIdx}" title="添加段评">${BUBBLE_SVG}</span>`;
 }
 
 function updateParaBubbles(){
   if(!current) return;
   document.querySelectorAll('.chapter-block p[data-p]').forEach(pEl=>{
     const pIndex = +pEl.dataset.p;
-    const chIdx = +pEl.dataset.ch;
+const chIdx = +pEl.dataset.ch;
     let oldBubble = pEl.querySelector('.para-bubble');
     if(oldBubble) oldBubble.remove();
     const temp = document.createElement('div');
@@ -2270,7 +2213,8 @@ function openCommentSheet(chIdx, pIndex){
   if(!current) return;
   vibrate(15);
   const pEl = document.querySelector(`.chapter-block[data-ch="${chIdx}"] p[data-p="${pIndex}"]`);
-  let pText = pEl ? pEl.textContent.replace(/\s*[💬]\s*(\d+|\+)?$/,'').replace(/\s+/g,' ').trim() : '';
+  let pText = '';
+  if(pEl){ const c = pEl.cloneNode(true); c.querySelectorAll('.para-bubble').forEach(n=>n.remove()); pText = c.textContent.replace(/\s+/g,' ').trim(); }
   
   activeCommentContext = { chIdx, pIndex, pText };
   $('csQuoteText').textContent = pText ? `“${pText}”` : '“（本段无文字）”';
@@ -2285,7 +2229,7 @@ function openCommentSheet(chIdx, pIndex){
 
 function closeCommentSheet(){
   $('commentMask').classList.remove('show');
-  $('commentSheet').classList.remove('show');
+$('commentSheet').classList.remove('show');
   activeCommentContext = null;
 }
 
@@ -2302,7 +2246,7 @@ function renderCommentList(){
   if(!comments.length){
     $('csList').innerHTML = `
       <div class="cs-empty">
-        <div class="cs-empty-icon">✍️</div>
+        <div class="cs-empty-icon"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px;stroke:var(--gold)"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
         <div>还没有段评，快来写下本段第一条神评吧~</div>
       </div>
     `;
@@ -2313,7 +2257,7 @@ function renderCommentList(){
     const cid = c.id || ('bm-' + (c.date || Date.now()));
     const authorName = c.author || userProfile.nickname || '我';
     const avatarUrl = c.avatar || (authorName === userProfile.nickname ? userProfile.avatar : '');
-    const timeStr = c.date ? new Date(c.date).toLocaleDateString() : '刚刚';
+const timeStr = c.date ? new Date(c.date).toLocaleDateString() : '刚刚';
     const likes = c.likes || 0;
     const liked = !!c.liked;
 
@@ -2329,8 +2273,8 @@ function renderCommentList(){
               ${authorName === userProfile.nickname ? '<span class="cs-tag">我</span>' : ''}
             </div>
             <button class="cs-like-btn ${liked ? 'liked' : ''}" data-like="${esc(cid)}">
-              <span>${liked ? '❤️' : '👍'}</span>
-              <span>${likes > 0 ? likes : '赞'}</span>
+              <span>${liked ? '<svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M12 21s-7.5-4.6-9.5-9A5.5 5.5 0 0 1 12 6.2 5.5 5.5 0 0 1 21.5 12c-2 4.4-9.5 9-9.5 9z" fill="currentColor" stroke="none"/></svg>' : '<svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V11h5a2 2 0 0 1 2 2.4l-1.3 7A2 2 0 0 1 17.2 22H7"/></svg>'}</span>
+<span>${likes > 0 ? likes : '赞'}</span>
             </button>
           </div>
           <div class="cs-text">${esc(c.note || '')}</div>
@@ -2363,7 +2307,7 @@ function renderCommentList(){
     btn.onclick = (e) => {
       e.stopPropagation();
       if(!confirm('确定删除该条段评吗？')) return;
-      vibrate(20);
+vibrate(20);
       const cid = btn.dataset.delc;
       const idx = current.bookmarks.findIndex(b => (b.id || ('bm-' + (b.date || ''))) === cid);
       if(idx >= 0){
@@ -2402,12 +2346,12 @@ async function handleSendComment(){
   };
 
   current.bookmarks.push(newComment);
-  await putBook(current);
+await putBook(current);
 
   input.value = '';
   renderCommentList();
   updateParaBubbles();
-  toast('发表成功 ✨');
+  toast('发表成功');
 
   setTimeout(() => {
     $('csList').scrollTop = $('csList').scrollHeight;
@@ -2437,7 +2381,7 @@ function buildChapterBlockHtml(chIdx){
   let title = chapters[chIdx].title;
   let head = [...lines];
   if(head.length > 0 && head[0].replace(/\s+/g,'') === title.replace(/\s+/g,'')){
-    head.shift();
+head.shift();
   }
   if(!head.length) head = ['（本章无更多正文内容）'];
 
@@ -2472,7 +2416,7 @@ function appendChapter(chIdx){
 }
 
 function prependChapter(chIdx){
-  if(chIdx < 0 || chIdx >= chapters.length || renderedChapters.has(chIdx)) return;
+if(chIdx < 0 || chIdx >= chapters.length || renderedChapters.has(chIdx)) return;
   const container = $('reader');
   const oldScrollHeight = container.scrollHeight;
   const oldScrollTop = container.scrollTop;
@@ -2499,7 +2443,7 @@ function renderInfiniteInitial(targetIdx, ratio=0){
   const block = $(`ch-block-${targetIdx}`);
   if(block){
     if(targetIdx === 0 && ratio === 0){
-      $('reader').scrollTop = 0;
+$('reader').scrollTop = 0;
     }else{
       $('reader').scrollTop = block.offsetTop + ratio * block.clientHeight;
     }
@@ -2535,7 +2479,7 @@ function checkInfiniteScroll(){
 
   const minCh = Math.min(...renderedChapters);
   const maxCh = Math.max(...renderedChapters);
-  if(scrollHeight - scrollTop - clientHeight < 800){
+if(scrollHeight - scrollTop - clientHeight < 800){
     if(maxCh < chapters.length - 1){
       appendChapter(maxCh + 1);
     }
@@ -2567,14 +2511,12 @@ function updateReadInfo(){
 function updateMarkBtn(){
   const btn = $('markBtn');
   if(settings.showBubbles){
-    btn.textContent = '★';
     btn.style.color = '#c5a66b';
     $('articleStream').classList.remove('hide-bubbles');
   }else{
-    btn.textContent = '☆';
     btn.style.color = '#9b9a94';
     $('articleStream').classList.add('hide-bubbles');
-  }
+}
 }
 
 $('articleStream').addEventListener('click', e => {
@@ -2606,7 +2548,7 @@ $('reader').addEventListener('touchstart', e => {
 $('reader').addEventListener('touchmove', e => {
   const dy = Math.abs(e.touches[0].clientY - touchStartY);
   const dx = Math.abs(e.touches[0].clientX - touchStartX);
-  if(dy > 8 || dx > 8) isTouchMoving = true;
+if(dy > 8 || dx > 8) isTouchMoving = true;
 }, {passive:true});
 
 $('reader').addEventListener('scroll', () => {
@@ -2636,7 +2578,7 @@ $('reader').addEventListener('click', e => {
   if(isTouchMoving) return;
   markReadActive();
   if(e.target.closest('.readerTop,.readerBottom,.sideDrawer,.drawer,.mask2,.para-bubble,#ttsPanel,#commentSheet,#commentMask')) return;
-  const hidden = $('readerTop').classList.contains('hide');
+const hidden = $('readerTop').classList.contains('hide');
   hidden ? showReaderUI() : hideReaderUI();
 });
 
@@ -2699,7 +2641,7 @@ function loadVoicesList(){
 if(synth){
   if(synth.onvoiceschanged !== undefined){
     synth.onvoiceschanged = loadVoicesList;
-  }
+}
   loadVoicesList();
 }
 
@@ -2716,7 +2658,8 @@ function initTTSParagraphs(chIdx){
   ttsIndex = 0;
   const ps = document.querySelectorAll(`.chapter-block[data-ch="${chIdx}"] p[data-p]`);
   ps.forEach(p => {
-    let t = p.textContent.replace(/\s*[💬]\s*(\d+|\+)?$/,'').trim();
+    const c = p.cloneNode(true); c.querySelectorAll('.para-bubble').forEach(n=>n.remove());
+    let t = c.textContent.trim();
     if(t) ttsParas.push({ el: p, text: t, ch: chIdx });
   });
 }
@@ -2734,7 +2677,7 @@ function speakCurrent(){
       setTimeout(() => {
         initTTSParagraphs(curCh + 1);
         speakCurrent();
-      }, 300);
+}, 300);
     }else{
       stopTTS();
       toast('全书已朗读完毕');
@@ -2770,7 +2713,7 @@ function speakCurrent(){
   };
 
   synth.speak(currentUtter);
-  $('ttsPlayBtn').textContent = '⏸';
+  $('ttsPlayBtn').innerHTML = '<svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>';
 }
 
 function startTTS(){
@@ -2789,7 +2732,7 @@ function startTTS(){
 function pauseTTS(){
   ttsActive = false;
   synth.cancel();
-  $('ttsPlayBtn').textContent = '▶';
+  $('ttsPlayBtn').innerHTML = '<svg class="ico" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor" stroke="none"/></svg>';
 }
 
 function stopTTS(){
@@ -2853,7 +2796,6 @@ $('toolTheme').onclick=()=>{vibrate(15);let i=THEME_KEYS.indexOf(settings.theme)
 async function openBook(id){
   current=books.find(b=>b.id===id);if(!current)return;
   selectMode=false;selected.clear();
-  favMode=false;favSelectedIds.clear();
   chapters=current.chapters||[];
   if(!chapters.length) chapters=[{title:'全文',start:0}];
 
@@ -2864,7 +2806,7 @@ async function openBook(id){
   $('readerBookTitle').textContent=current.title;
   applyTheme();
   renderInfiniteInitial(current.activeChapter || 0, current.chapterRatio || 0);
-  startReadTimer();
+startReadTimer();
   requestWakeLock();
   updateStatusBar();
   clearInterval(statusTimer);
@@ -2901,7 +2843,7 @@ function showSheet(title,html){
   $('sheetTitle').textContent=title;$('sheetBody').innerHTML=html;
   $('closeSheet').style.display = (title === '个人主页') ? 'none' : '';
   $('drawer').classList.add('show');
-  clearTimeout(uiTimer);
+clearTimeout(uiTimer);
 }
 $('closeSheet').onclick=()=>{$('drawer').classList.remove('show');if($('reader').style.display==='block')showReaderUI()};
 $('drawer').onclick=e=>{if(e.target===$('drawer')){$('drawer').classList.remove('show');if($('reader').style.display==='block')showReaderUI()}};
@@ -2924,7 +2866,7 @@ $('toolSetting').onclick=async()=>{
   ` : '<div style="margin-top:6px;font-size:11px;color:var(--muted)">壁纸库空，点击上方上传自动存入。</div>';
 
   let fontChipsHtml = allFonts.length ? `
-    <div style="margin-top:8px;font-size:11.5px;color:var(--muted)">字体管理库（轻触应用）：</div>
+<div style="margin-top:8px;font-size:11.5px;color:var(--muted)">字体管理库（轻触应用）：</div>
     <div class="font-chips">
       ${allFonts.map(f=>`
         <span class="font-chip ${settings.customFontName===f.name?'act':''}" data-fid="${f.id}">
@@ -2940,7 +2882,7 @@ $('toolSetting').onclick=async()=>{
 
   let opacityHtml = settings.customBgId ? `
     <div class="field">壁纸遮罩浓度 <input id="bgOpacity" type="range" min="0" max="1" step="0.05" value="${settings.bgOpacity}"><b id="bgOpacityVal">${Math.round(settings.bgOpacity*100)}%</b></div>
-  ` : '';
+` : '';
 
   showSheet('阅读设置',`
  <div class="field">字体大小 <input id="fontRange" type="range" min="14" max="32" value="${settings.font}"><b id="fontVal">${settings.font}px</b></div>
@@ -2955,7 +2897,7 @@ $('toolSetting').onclick=async()=>{
  <div class="field" style="display:block">
    <div style="display:flex;justify-content:space-between;align-items:center">
      <span>背景壁纸库</span>
-     <div style="display:flex">${resetBgBtn}<button id="setBg">＋ 上传</button></div>
+<div style="display:flex">${resetBgBtn}<button id="setBg">＋ 上传</button></div>
    </div>
    ${bgListHtml}
  </div>
@@ -2975,7 +2917,7 @@ $('toolSetting').onclick=async()=>{
 
  $('fontRange').oninput=e=>{settings.font=+e.target.value;$('fontVal').textContent=settings.font+'px';applySettings();saveSettings()};
  $('lineRange').oninput=e=>{settings.line=+e.target.value;$('lineVal').textContent=settings.line;applySettings();saveSettings()};
- document.querySelectorAll('#swatches .swatch').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('#swatches .swatch').forEach(b=>b.onclick=()=>{
    vibrate(15);
    settings.theme=b.dataset.t;applyTheme();saveSettings();
    document.querySelectorAll('#swatches .swatch').forEach(x=>x.classList.remove('on'));
@@ -3007,7 +2949,7 @@ $('toolSetting').onclick=async()=>{
      settings.customFontName='';
      document.documentElement.style.removeProperty('--custom-font');
      saveSettings();
-     $('toolSetting').click();
+$('toolSetting').click();
      toast('已恢复系统字体');
    };
  }
@@ -3048,7 +2990,7 @@ $('toolSetting').onclick=async()=>{
  document.querySelectorAll('[data-fid]').forEach(el=>{
    el.onclick=(e)=>{
      if(e.target.dataset.delf) return;
-     const id = el.dataset.fid;
+const id = el.dataset.fid;
      const target = allFonts.find(f=>f.id===id);
      if(target){
        vibrate(15);
@@ -3082,7 +3024,7 @@ $('toolSetting').onclick=async()=>{
    if(n&&n.trim()){
      current.title=n.trim();$('readerBookTitle').textContent=current.title;
      try{await putBook(current)}catch(e){}
-     books=await allBooks();renderShelf();toast('书名已修改');
+books=await allBooks();renderShelf();toast('书名已修改');
    }
  };
  $('deleteBook').onclick=async()=>{
@@ -3113,8 +3055,7 @@ function applyTheme(){
   const mode = isLightModeActive() ? 'light' : 'night';
   const activeTheme = getActiveThemeObj();
   const variant = activeTheme ? getVariantForMode(activeTheme, mode) : null;
-
-  const fallbackThemes={
+const fallbackThemes={
     paper:{bg:'#f3ead8',text:'#2b2720',ui:'rgba(243,234,216,.94)',sheetBg:'#f3ead8'},
     white:{bg:'#ffffff',text:'#222222',ui:'rgba(255,255,255,.96)',sheetBg:'#ffffff'},
     green:{bg:'#d6e2cc',text:'#2c352a',ui:'rgba(214,226,204,.95)',sheetBg:'#d6e2cc'},
@@ -3139,7 +3080,7 @@ function applyTheme(){
     mask.style.backgroundColor=t.bg;
     mask.style.opacity = '0';
   }
-  r.style.backgroundColor=t.bg;
+r.style.backgroundColor=t.bg;
   r.style.color=t.text;
   $('articleStream').style.color=t.text;
   $('readerTop').style.background=t.ui;$('readerTop').style.color=t.text;
@@ -3161,7 +3102,7 @@ $('historyBtn').onclick=()=>{
   vibrate(15);
   let items=[...books].filter(b=>b.lastRead).sort((a,b)=>b.lastRead-a.lastRead);
   showSheet('阅读历史',items.length?items.map(b=>`<button class="chapteritem" style="width:100%;margin-bottom:6px" data-hist="${b.id}">${esc(b.title)}<small>${new Date(b.lastRead).toLocaleDateString()} · 已读 ${formatReadTime(b.readTime||0)}</small></button>`).join(''):'<p class="hint">暂无阅读历史</p>');
-  document.querySelectorAll('[data-hist]').forEach(el=>el.onclick=()=>{$('drawer').classList.remove('show');openBook(el.dataset.hist)});
+document.querySelectorAll('[data-hist]').forEach(el=>el.onclick=()=>{$('drawer').classList.remove('show');openBook(el.dataset.hist)});
 };
 
 /* 封面上传 */
@@ -3191,7 +3132,7 @@ $('bgInput').onchange=async e=>{
     settings.customBgId = wbItem.id;
     currentBgData = dataUrl;
     if(settings.bgOpacity === undefined) settings.bgOpacity = 0.85;
-    saveSettings();
+saveSettings();
     applyTheme();
     toast('壁纸已生效');
     if($('drawer').classList.contains('show')) $('toolSetting').click();
@@ -3220,7 +3161,7 @@ $('fontInput').onchange=async e=>{
   reader.onload = async (ev) => {
     let fontData = ev.target.result;
     const fontItem = { id: genId(), name: f.name, data: fontData, date: Date.now() };
-    await saveItem('fonts', fontItem);
+await saveItem('fonts', fontItem);
     applyFontToDoc(fontData, f.name);
     settings.customFontName = f.name;
     saveSettings();
@@ -3282,7 +3223,6 @@ openAssetDB().then(()=>{ restoreAssetsOnLoad(); });
 openDB().then(async()=>{
   books=await allBooks();
   renderShelf();
-  checkAutoNotice();
   if(!db)toast('当前设备不支持离线持久存储');
 });
 /* @三水 · 核心逻辑结束 */
