@@ -6,11 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#111315">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="screen-orientation" content="portrait">
 <meta name="x5-orientation" content="portrait">
-<meta name="x5-fullscreen" content="true">
 <meta name="format-detection" content="telephone=no">
 <title>末页</title>
 <style>
@@ -76,10 +74,10 @@ body.light-mode{
   --dialog-bg:#f4efe6;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--app-h:100dvh}
-html,body{overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%;height:var(--app-h);margin:0;padding:0;touch-action:pan-x pan-y}
+html,body{overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%;margin:0;padding:0;touch-action:pan-x pan-y}
 body{background:var(--bg);color:var(--text);font-family:var(--global-font,system-ui,-apple-system,"Noto Sans SC",sans-serif);transition:background .2s,color .2s;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
 button,input,select,textarea{font:inherit}
+.theme-switching,.theme-switching *,.theme-switching *::before,.theme-switching *::after{transition:none!important}
 button{
   cursor:pointer;
   border:1px solid var(--glass-border);
@@ -329,6 +327,43 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 .profile-float-btn:active{cursor:grabbing}
 .profile-float-btn img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .profile-float-btn span{font-size:23px;pointer-events:none}
+#profilePage{display:none;position:fixed;inset:0;z-index:55;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--bg);color:var(--text);touch-action:pan-y}
+#profilePage.show{display:block}
+#profilePage button{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.px-banner{height:calc(104px + env(safe-area-inset-top));background:var(--line) center/cover no-repeat;position:relative}
+#profilePage .px-back{position:absolute;left:12px;top:calc(10px + env(safe-area-inset-top));width:34px;height:34px;padding:0;border:none;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1}
+.px-body{padding:0 16px}
+.px-avatar{width:88px;height:88px;border-radius:50%;margin-top:-34px;position:relative;border:4px solid var(--bg);background:var(--panel2);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
+.px-avatar img,.px-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.px-name{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:22px;font-weight:800}
+.px-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.px-muted{color:var(--muted);font-size:14px}
+.px-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}
+.px-meta span{display:inline-flex;align-items:center;gap:4px}
+.px-sign{margin-top:12px;font-size:14px;line-height:1.6;word-break:break-word}
+#profilePage .px-dashed{margin-top:12px;border:1px dashed var(--muted);background:transparent;color:var(--muted);font-size:13px;padding:5px 14px}
+.px-counts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}
+.px-counts b{color:var(--text);margin-right:4px}
+.px-actions{display:flex;gap:10px;margin-top:14px}
+#profilePage .px-actions button{flex:1;background:transparent;border:1px solid var(--line);color:var(--text);font-weight:700;font-size:14px;padding:10px}
+.px-tabs{display:flex;position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin-top:10px;padding-top:env(safe-area-inset-top)}
+#profilePage .px-tabs button{flex:1;border:none;border-radius:0;background:transparent;color:var(--muted);font-size:14px;padding:0}
+.px-tabs button span{display:inline-block;padding:13px 4px 10px;border-bottom:3px solid transparent}
+.px-tabs button.on{color:var(--text)!important;font-weight:800}
+.px-tabs button.on span{border-bottom-color:var(--text)}
+.px-post{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.px-ava{width:40px;height:40px;flex:0 0 40px;border-radius:50%;overflow:hidden;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.px-main{flex:1;min-width:0}
+.px-head{display:flex;align-items:baseline;gap:5px;white-space:nowrap;overflow:hidden;font-size:14px}
+.px-head b{overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.px-head span{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.px-text{font-size:14.5px;line-height:1.55;margin-top:3px;white-space:pre-wrap;word-break:break-word}
+.px-quote{margin-top:8px;border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:13px;line-height:1.6;word-break:break-word}
+.px-quote small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}
+.px-row{display:flex;gap:34px;margin-top:8px;color:var(--muted);font-size:12.5px}
+.px-row button{display:inline-flex;align-items:center;gap:5px;border:none;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:2px 0;color:inherit;font-size:12.5px}
+.px-row button.liked{color:#f91880}
+.px-empty{text-align:center;color:var(--muted);font-size:13px;padding:42px 20px}
 .profile-avatar-wrap{position:relative;width:80px;height:80px;margin:0 auto 12px;cursor:pointer}
 .profile-avatar-wrap img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid var(--gold);box-shadow:0 4px 12px rgba(0,0,0,0.25)}
 .profile-avatar-ph{width:100%;height:100%;border-radius:50%;background:var(--panel2);border:2.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:34px}
@@ -354,7 +389,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
   top:0;
   left:0;
   width:100vw;
-  height:var(--app-h, 100dvh);
+  bottom:0;
   z-index:35;
   overflow-y:auto;
   overflow-x:hidden;
@@ -365,14 +400,14 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
   background-size:cover!important;
   background-position:center center!important;
   background-repeat:no-repeat!important;
-  background-attachment:fixed!important;
+  overflow-anchor:none;
 }
 .reader-mask{
   position:fixed;
   top:0;
   left:0;
   width:100vw;
-  height:var(--app-h, 100dvh);
+  bottom:0;
   pointer-events:none;
   z-index:36;
   transition:background-color .25s,opacity .25s;
@@ -425,6 +460,13 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
   font-size:var(--dialog-font-size,15px);
 }
 .reader.dialog-mode{background-color:var(--dialog-bg, var(--reader-bg, #16181a));color:var(--dialog-text, var(--text))}
+.dialog-side{flex:0 0 44px;width:44px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.dialog-name{width:44px;height:14px;line-height:14px;font-size:10.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--dialog-muted, var(--muted))}
+.dialog-item.named .dialog-message-wrap{margin-top:16px}
+.dialog-item.left .dialog-message-wrap{margin-right:34px}
+.dialog-item.right .dialog-message-wrap{margin-left:34px}
+.dialog-end{display:flex;justify-content:center;gap:12px;padding:22px 0 4px}
+.dialog-end button{font-size:12px;padding:7px 18px;color:var(--dialog-text, var(--text))}
 .reader.dialog-mode #articleStream{display:none!important}
 .reader.dialog-mode #dialogStream{display:block}
 .dialog-chapter-title{
@@ -446,6 +488,16 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
   width:100%;
   box-sizing:border-box;
 }
+.dialog-item.left,.dialog-item.right{align-items:flex-start;gap:8px}
+.dialog-avatar{width:36px;height:36px;flex:0 0 36px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--panel2) 85%,transparent);color:var(--dialog-muted, var(--muted));border:1px solid rgba(128,128,128,0.18);box-sizing:border-box}
+.dialog-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.dialog-avatar svg{width:20px;height:20px}
+.reader.avatar-square .dialog-avatar{border-radius:7px}
+.dialog-avatar b{font-size:15px;font-weight:600;color:var(--dialog-text, var(--text))}
+.cast-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.cast-row input.theme-name-input{flex:1;min-width:0;margin:0}
+.sheet .cast-row button.cast-avatar{width:36px;height:36px;flex:0 0 36px;padding:0!important;overflow:hidden;border-radius:50%}
+.cast-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .dialog-item.left{justify-content:flex-start}
 .dialog-item.right{justify-content:flex-end}
 .dialog-item.narration{
@@ -467,7 +519,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 /* 气泡盒模型与段评徽标完全解耦：无论段评开启或关闭，气泡尺寸、位置、内边距零变化 */
 .dialog-message-wrap{
   position:relative;
-  max-width:min(var(--dialog-bubble-max-w,76%), calc(100% - 14px));
+  max-width:min(var(--dialog-bubble-max-w,76%), calc(100% - 86px));
   min-width:0;
   display:inline-block;
   flex-shrink:0;
@@ -496,11 +548,11 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
   color:var(--dialog-right-text);
   border-color:var(--dialog-right-border, rgba(128,128,128,0.14));
 }
-/* 对话模式段评铁律：无论是左气泡还是右气泡，段评徽标一律固定在气泡右下角，且安全留在屏幕内不遮挡文字 */
+/* 对话模式段评：左气泡放在右下外侧，右气泡放在左下外侧，不压气泡和头像 */
 .dialog-review{
   position:absolute;
-  right:-4px;
-  bottom:-8px;
+  left:calc(100% + 4px);
+  bottom:0;
   z-index:2;
   display:inline-flex;
   align-items:center;
@@ -508,10 +560,14 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
   line-height:1;
   pointer-events:auto;
 }
+.dialog-item.right .dialog-review{left:auto;right:calc(100% + 4px)}
+.dialog-item.narration{margin-bottom:calc(var(--dialog-item-gap,12px) + 20px)}
 .dialog-item.narration .dialog-review{
   position:absolute;
-  right:4px;
-  bottom:-7px;
+  left:auto;
+  right:0;
+  top:calc(100% + 3px);
+  bottom:auto;
   display:inline-flex;
   margin:0;
 }
@@ -521,7 +577,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 .dialog-hint{text-align:center;color:var(--dialog-muted, var(--muted));font-size:11px;padding:18px 0 6px;opacity:.82}
 .dialog-mode-btn.active{color:var(--gold)!important}
 @keyframes dialogFadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.chapter-block{padding:calc(32px + env(safe-area-inset-top)) 18px 40px;font-family:var(--custom-font, Georgia, "Noto Serif SC", serif);font-size:var(--font);line-height:var(--lineheight);letter-spacing:.02em;white-space:pre-wrap;overflow-wrap:anywhere;contain:content}
+.chapter-block{padding:calc(32px + env(safe-area-inset-top)) 18px 40px;font-family:var(--custom-font, Georgia, "Noto Serif SC", serif);font-size:var(--font);line-height:var(--lineheight);letter-spacing:.02em;white-space:pre-wrap;overflow-wrap:anywhere;contain:layout style}
 .chapter-block h1{font-size:1.25em;text-align:center;font-weight:600;margin:0 0 1.6em;letter-spacing:.03em}
 .chapter-block p{margin:0 0 var(--para);text-indent:2em;position:relative;transition:background .2s,border-radius .2s}
 .chapter-block p.tts-active,.dialog-item.tts-active .dialog-bubble,.dialog-item.narration.tts-active{background:rgba(197,166,107,.25)!important;border-radius:6px}
@@ -636,6 +692,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 .drawer.show{display:flex}
 .sheet{background:var(--panel);border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-height:84vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;transform:translateZ(0);border-top:1px solid var(--line)}
 .sheet h3{margin:0 0 14px;font-size:16px}
+.sheet button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .sheet button:not(.primary):not(.theme-mini-btn):not(.cs-send-btn){padding:4px 9px;font-size:11px;line-height:1.25;border-radius:999px}
 .sheet #closeSheet{padding:4px 11px;font-size:11.5px}
 .field{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
@@ -659,6 +716,18 @@ input[type=file]{display:none}
 .font-chip{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:11.5px}
 .font-chip.act{border-color:var(--gold);color:var(--gold);font-weight:bold}
 .font-chip .del-fbtn{color:var(--muted);margin-left:3px;font-weight:normal}
+/* 段评面板：推特样式 */
+.comment-sheet{border-radius:16px 16px 0 0;box-shadow:0 -1px 0 var(--line);height:72vh}
+.comment-sheet .cs-header{border-bottom:1px solid var(--line)}
+.comment-sheet .cs-title{font-size:17px;font-weight:800}
+.comment-sheet .cs-count-badge{background:transparent;color:var(--muted);padding:0;font-size:13px;font-weight:400}
+.comment-sheet .cs-close{background:transparent;border:none;box-shadow:none}
+.comment-sheet .cs-quote{border:1px solid var(--line);border-radius:14px;background:transparent;opacity:1}
+.comment-sheet .cs-list{padding:0;gap:0}
+.comment-sheet .cs-item{border-bottom:1px solid var(--line);cursor:default;flex-shrink:0}
+.comment-sheet .cs-footer{border-top:1px solid var(--line)}
+.comment-sheet .cs-input-box{background:var(--panel2);border-color:transparent;padding:8px 14px;min-width:0}
+.comment-sheet .cs-send-btn{background:var(--text)!important;color:var(--bg)!important;border:none!important;font-weight:800;box-shadow:none!important;border-radius:999px;padding:8px 18px}
 </style>
 <style id="dynamic-theme-style"></style>
 <style id="dynamic-theme-custom-style"></style>
@@ -709,6 +778,8 @@ input[type=file]{display:none}
   <span id="profileFloatPlaceholder"><svg class="ico" viewBox="0 0 24 24" style="width:23px;height:23px;stroke:var(--gold)"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
   <img id="profileFloatImg" style="display:none">
 </div>
+<div id="profilePage" aria-label="个人主页"></div>
+<input id="bannerInput" type="file" accept="image/*">
 <div class="modal-mask" id="importModal">
  <div class="modal-box" style="text-align:center">
   <h3 style="justify-content:center;display:flex;align-items:center;gap:8px"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> 正在批量导入书籍...</h3>
@@ -727,6 +798,7 @@ input[type=file]{display:none}
 <input id="coverInput" type="file" accept="image/*">
 <input id="fontInput" type="file" accept=".ttf,.otf,.woff,.woff2">
 <input id="userAvatarInput" type="file" accept="image/*">
+<input id="dialogAvatarInput" type="file" accept="image/*">
 <div class="reader" id="reader">
  <div class="reader-mask" id="readerMask"></div>
  <div class="reader-status-bar" id="readerStatusBar">
@@ -797,7 +869,7 @@ input[type=file]{display:none}
   <div class="cs-drag-bar"></div>
   <div class="cs-header">
     <div class="cs-title">
-      <span>段落评论</span>
+      <span>段评</span>
       <span class="cs-count-badge" id="csCountBadge">0</span>
     </div>
     <button class="cs-close" id="csCloseBtn">✕</button>
@@ -806,9 +878,9 @@ input[type=file]{display:none}
   <div class="cs-list" id="csList"></div>
   <div class="cs-footer">
     <div class="cs-input-box">
-      <input type="text" id="csInput" placeholder="写下你的精彩想法..." maxlength="400">
+      <input type="text" id="csInput" placeholder="发布你的段评" maxlength="400">
     </div>
-    <button class="cs-send-btn" id="csSendBtn">发表</button>
+    <button class="cs-send-btn" id="csSendBtn">发布</button>
   </div>
 </div>
 <div class="mask2" id="mask2"></div>
@@ -847,7 +919,8 @@ let settings={
   dialogSidePad:18,
   dialogItemGap:12,
   dialogRadius:15,
-  dialogCustomCss:''
+  dialogCustomCss:'',
+  dialogAvatarShape:'circle'
 };
 
 /* 主页面独立壁纸与雾罩配置（仅作用于主页面，与阅读页普通/对话壁纸互不干扰） */
@@ -878,12 +951,8 @@ function migrateLegacyDialogTheme(){
 }
 const $=id=>document.getElementById(id);
 
-/* 手机端视口高度锁定与防横屏适配 */
+/* 手机端防横屏适配 */
 (function initMobileViewportLock(){
-  const root = document.documentElement;
-  let lockedHeight = 0;
-  let resizeTimer = null;
-
   function lockPortrait(){
     try{
       if(screen.orientation && typeof screen.orientation.lock === 'function'){
@@ -892,40 +961,12 @@ const $=id=>document.getElementById(id);
     }catch(e){}
   }
 
-  function syncAppHeight(force){
-    const rawH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    if(force || !lockedHeight || Math.abs(rawH - lockedHeight) > 120){
-      lockedHeight = Math.round(rawH);
-    }else if(rawH > lockedHeight){
-      lockedHeight = Math.round(rawH);
-    }
-    root.style.setProperty('--app-h', lockedHeight + 'px');
-    if(window.scrollY !== 0){
-      try{ window.scrollTo(0, 0); }catch(e){}
-    }
-  }
-
-  syncAppHeight(true);
   lockPortrait();
 
-  window.addEventListener('orientationchange', () => {
-    lockedHeight = 0;
-    lockPortrait();
-    setTimeout(() => syncAppHeight(true), 260);
-  }, {passive:true});
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => syncAppHeight(false), 120);
-  }, {passive:true});
-  if(window.visualViewport){
-    window.visualViewport.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => syncAppHeight(false), 120);
-    }, {passive:true});
-  }
+  window.addEventListener('orientationchange', lockPortrait, {passive:true});
 
   document.addEventListener('touchmove', (e) => {
-    if(!e.target.closest('#reader, main, .sheet, .sideDrawer, .cs-list, .cs-quote, .theme-json-box')){
+    if(!e.target.closest('#reader, #profilePage, main, .sheet, .sideDrawer, .cs-list, .cs-quote, .theme-json-box')){
       e.preventDefault();
     }
   }, {passive:false});
@@ -933,7 +974,6 @@ const $=id=>document.getElementById(id);
   document.addEventListener('visibilitychange', () => {
     if(document.visibilityState === 'visible'){
       lockPortrait();
-      syncAppHeight(true);
     }
   });
 })();
@@ -971,13 +1011,14 @@ function applyHomeWallpaperAndMask(){
 
   if(hasHomeWp){
     wpEl.style.display = 'block';
-    wpEl.style.backgroundImage = `url(${currentHomeBgData})`;
+    if(wpEl._src !== currentHomeBgData){ wpEl.style.backgroundImage = `url(${currentHomeBgData})`; wpEl._src = currentHomeBgData; }
     fogEl.style.display = 'block';
     fogEl.style.backgroundColor = maskColor;
     fogEl.style.opacity = String(userOpacity);
   }else{
     wpEl.style.display = 'none';
     wpEl.style.backgroundImage = 'none';
+    wpEl._src = '';
     fogEl.style.display = 'none';
     fogEl.style.opacity = '0';
   }
@@ -996,11 +1037,12 @@ function applyReaderWallpaperAndMask(){
   const userOpacity = Math.max(0, Math.min(1, Number(settings.readerBgOpacity ?? 0.85)));
 
   if(hasReaderWp){
-    r.style.backgroundImage = `url(${currentReaderBgData})`;
+    if(r._src !== currentReaderBgData){ r.style.backgroundImage = `url(${currentReaderBgData})`; r._src = currentReaderBgData; }
     mask.style.backgroundColor = maskColor;
     mask.style.opacity = String(userOpacity);
   }else{
     r.style.backgroundImage = 'none';
+    r._src = '';
     mask.style.backgroundColor = maskColor;
     mask.style.opacity = '0';
   }
@@ -1009,7 +1051,26 @@ function applyReaderWallpaperAndMask(){
 /* ============================================================================
  * 二、全局主题统一系统（唯一入口在主页面“主题”按钮，同步主页面/普通阅读/对话阅读配色）
  * ============================================================================ */
+function monoVariant(light){
+  const bg=light?'#ffffff':'#000000', panel=light?'#f7f9f9':'#16181c', panel2=light?'#eff3f4':'#202327';
+  const text=light?'#0f1419':'#e7e9ea', muted=light?'#536471':'#71767b', line=light?'#eff3f4':'#2f3336';
+  return {
+    global:{'--bg':bg,'--panel':panel,'--panel2':panel2,'--text':text,'--muted':muted,'--gold':text,'--line':line,
+      '--glass-bg':light?'rgba(255,255,255,0.7)':'rgba(255,255,255,0.06)','--glass-border':light?'#cfd9de':'#536471'},
+    home:{'--cover-bg':light?'linear-gradient(145deg,#f7f9f9,#dfe5e8)':'linear-gradient(145deg,#202327,#0b0c0d)','--cover-border':muted,'--cover-text':text,'--cover-author':muted},
+    reader:{bg,text,ui:light?'rgba(255,255,255,0.94)':'rgba(0,0,0,0.92)',sbGlass:light?'rgba(255,255,255,0.8)':'rgba(0,0,0,0.7)',sheetBg:light?'#ffffff':'#000000',bubbleActBg:text,customCss:''},
+    dialog:{bg,text,muted,narration:muted,leftBubble:panel2,leftText:text,leftBorder:'transparent',rightBubble:text,rightText:bg,rightBorder:'transparent',customCss:''},
+    appCss:`button.primary{background:${text}!important;color:${bg}!important;border-color:${text}!important;box-shadow:none!important}.para-bubble.act{color:${bg}!important;box-shadow:none!important}`
+  };
+}
 const BUILTIN_THEMES = [
+  {
+    id: 'builtin-mono',
+    name: '纯粹黑白',
+    desc: '夜间纯黑 / 白间纯白 · 默认主题',
+    builtin: true,
+    variants: { night: monoVariant(false), light: monoVariant(true) }
+  },
   {
     id: 'builtin-moye-gold',
     name: '末页暗金',
@@ -1369,7 +1430,14 @@ const BUILTIN_THEMES = [
 ];
 
 let customThemes = [];
-let activeThemeId = localStorage.getItem(ACTIVE_THEME_KEY) || 'builtin-moye-gold';
+/* 默认主题改为黑白：原先停留在旧默认主题的切换一次，自己选过别的主题则保留 */
+try{
+  if(!localStorage.getItem('moye_mono_default_v1')){
+    if(localStorage.getItem(ACTIVE_THEME_KEY) === 'builtin-moye-gold') localStorage.setItem(ACTIVE_THEME_KEY, 'builtin-mono');
+    localStorage.setItem('moye_mono_default_v1', '1');
+  }
+}catch(e){}
+let activeThemeId = localStorage.getItem(ACTIVE_THEME_KEY) || 'builtin-mono';
 let previewThemeObj = null;
 let pendingImportThemeObj = null;
 // 仅保留 'light' 与 'night' 两种昼夜状态，彻底移除“跟随系统”
@@ -1529,7 +1597,7 @@ function normalizeThemeObject(rawObj, customTitle=''){
 }
 
 /* 主题应用核心：同时换肤主页面、普通阅读、对话阅读，且绝不改动各自的壁纸和遮罩浓度 */
-function applyThemeForCurrentMode(themeObj, showNotice=false, preserveUserSettings=false, isPreview=false){
+function applyThemeForCurrentMode(themeObj, showNotice=false, preserveUserSettings=false, isPreview=false, skipShelf=false){
   if(!themeObj) return;
   if(isPreview){
     previewThemeObj = themeObj;
@@ -1557,7 +1625,7 @@ function applyThemeForCurrentMode(themeObj, showNotice=false, preserveUserSettin
   applyHomeWallpaperAndMask();
   applyReaderWallpaperAndMask();
   applyTheme();
-  renderShelf();
+  if(!skipShelf) renderShelf();
   if(showNotice){
     toast(isPreview ? `正在预览「${themeObj.name}」` : `已启用「${themeObj.name}」(${mode === 'light' ? '白间' : '夜间'})`);
   }
@@ -1600,11 +1668,16 @@ function setColorSchemeMode(mode, showNotice=false){
     localStorage.setItem(COLOR_SCHEME_KEY, colorSchemeMode);
     localStorage.setItem('moye_main_theme', colorSchemeMode);
   }catch(e){}
+  const root = document.documentElement;
+  root.classList.add('theme-switching');
   document.body.classList.toggle('light-mode', colorSchemeMode === 'light');
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if(metaTheme) metaTheme.setAttribute('content', colorSchemeMode === 'light' ? '#faf7f2' : '#111315');
+  const bgNow = getVariantForMode(getEffectiveThemeObj(), colorSchemeMode)?.global?.['--bg'];
+  if(metaTheme) metaTheme.setAttribute('content', bgNow || (colorSchemeMode === 'light' ? '#faf7f2' : '#111315'));
   renderMainThemeBtn();
-  applyThemeForCurrentMode(getEffectiveThemeObj(), false, true, !!previewThemeObj);
+  /* 只换颜色变量，不重建书架 */
+  applyThemeForCurrentMode(getEffectiveThemeObj(), false, true, !!previewThemeObj, true);
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
   if(showNotice){
     toast(colorSchemeMode === 'light' ? '已切换至白间模式' : '已切换至夜间模式');
   }
@@ -1930,111 +2003,193 @@ function getAllHistoryComments(){
   list.sort((a,b) => (b.date || 0) - (a.date || 0));
   return list;
 }
-let sheetOpenTime = 0;
+const PX_ICON={
+  pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  cake:'<circle cx="12" cy="9" r="6"/><path d="M12 15v3M10 21l2-3 2 3"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+  chat:'<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L8 22v-3.5a8.4 8.4 0 1 1 13-7z"/>',
+  heart:'<path d="M12 20s-7.500-4.600-9-9A5 5 0 0 1 12 7a5 5 0 0 1 9 4c-1.500 4.400-9 9-9 9z"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'
+};
+function pxIcon(k){ return `<svg class="ico" viewBox="0 0 24 24">${PX_ICON[k]}</svg>`; }
+function pxAvatar(src,name){ return `<div class="px-ava">${src?`<img src="${esc(src)}" alt="">`:esc(Array.from(name||'我')[0])}</div>`; }
+function commentKey(c){ return c.id || ('bm-' + (c.date || '')); }
+let profileTab='posts';
+function ensureProfileFields(){
+  let changed=false;
+  if(!userProfile.handle){ userProfile.handle='reader'+Math.floor(10000+Math.random()*89999); changed=true; }
+  if(!userProfile.joined){ userProfile.joined=Math.min(Date.now(),...books.map(b=>b.created||Date.now())); changed=true; }
+  if(changed) saveUserProfile();
+}
 function openUserProfileSheet(){
   vibrate(15);
-  sheetOpenTime = Date.now();
-  const totalReadSec = books.reduce((acc, b) => acc + (b.readTime || 0), 0);
-  const allComments = getAllHistoryComments();
-  let commentsHtml = allComments.length ? allComments.map(c => `
-    <div class="hist-comment-item" data-hcbid="${c.bookId}" data-hcch="${c.chapterIndex}" data-hcp="${c.paraIndex}">
-      <div class="hci-head">
-        <span class="hci-book"><svg class="ico" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;vertical-align:-2px"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> ${esc(c.bookTitle)}</span>
-        <span>${c.date ? new Date(c.date).toLocaleDateString() : ''}</span>
+  ensureProfileFields();
+  renderProfilePage();
+  $('profilePage').scrollTop=0;
+  $('profilePage').classList.add('show');
+}
+function closeProfilePage(){ $('profilePage').classList.remove('show'); }
+function renderProfilePage(){
+  const totalReadSec=books.reduce((acc,b)=>acc+(b.readTime||0),0);
+  const posts=[];
+  books.forEach(b=>(b.bookmarks||[]).forEach(bm=>posts.push({book:b,bm})));
+  posts.sort((a,b)=>(b.bm.date||0)-(a.bm.date||0));
+  const shown=profileTab==='likes'?posts.filter(x=>x.bm.liked):posts;
+  const u=userProfile, joined=new Date(u.joined);
+  const birth=u.birthday?u.birthday.split('-'):null;
+  const postsHtml=shown.length?shown.map(({book,bm})=>{
+    const mine=!bm.author||bm.author===u.nickname;
+    const author=bm.author||u.nickname;
+    return `<div class="px-post" data-book="${esc(book.id)}" data-cid="${esc(commentKey(bm))}">
+      ${pxAvatar(mine?u.avatar:bm.avatar,author)}
+      <div class="px-main">
+        <div class="px-head"><b>${esc(author)}</b><span>${mine?'@'+esc(u.handle)+' · ':''}${bm.date?new Date(bm.date).toLocaleDateString():''}</span></div>
+        <div class="px-text">${esc(bm.note||'')}</div>
+        <div class="px-quote"><small>《${esc(book.title)}》 · 第${(bm.chapterIndex||0)+1}章</small>${esc(bm.text||'（原段落）')}</div>
+        <div class="px-row">
+          <button data-act="go">${pxIcon('chat')}定位原文</button>
+          <button data-act="like" class="${bm.liked?'liked':''}">${pxIcon('heart')}${bm.likes||''}</button>
+          <button data-act="del">${pxIcon('trash')}</button>
+        </div>
       </div>
-      ${c.text ? `<div class="hci-quote">“${esc(c.text)}”</div>` : ''}
-      <div class="hci-text">${esc(c.note)}</div>
-    </div>
-  `).join('') : '<div style="text-align:center;padding:24px 0;font-size:12px;color:var(--muted)">还没有在书中发表过段评~</div>';
-  showSheet('个人主页', `
-    <div style="text-align:center;padding:10px 0 14px">
-      <div class="profile-avatar-wrap" id="changeAvatarWrap">
-        ${userProfile.avatar ? `<img src="${userProfile.avatar}">` : `<div class="profile-avatar-ph"><svg class="ico" viewBox="0 0 24 24" style="width:34px;height:34px;stroke:var(--gold)"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>`}
-        <div class="profile-avatar-badge"><svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#171717"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+    </div>`;
+  }).join(''):`<div class="px-empty">${profileTab==='likes'?'还没有赞过的段评':'还没有在书中发表过段评'}</div>`;
+  $('profilePage').innerHTML=`
+    <div class="px-banner" id="pxBanner" ${u.banner?`style="background-image:url(${esc(u.banner)})"`:''}><button class="px-back" id="pxBack" aria-label="返回">‹</button></div>
+    <div class="px-body">
+      <div class="px-avatar" id="pxAvatarBtn">${u.avatar?`<img src="${esc(u.avatar)}" alt="">`:esc(Array.from(u.nickname)[0])}</div>
+      <div class="px-name">${esc(u.nickname)}<span class="px-badge">✓ 认证书友</span></div>
+      <div class="px-muted">@${esc(u.handle)}</div>
+      <div class="px-meta px-muted">
+        ${u.location?`<span>${pxIcon('pin')}${esc(u.location)}</span>`:''}
+        ${birth?`<span>${pxIcon('cake')}生于 ${+birth[0]}年${+birth[1]}月${+birth[2]}日</span>`:''}
+        <span>${pxIcon('cal')}加入于 ${joined.getFullYear()}年${joined.getMonth()+1}月</span>
       </div>
-      <div style="font-size:11px;color:var(--muted)">轻触头像可更换照片</div>
-    </div>
-    <div class="field">
-      <span>昵称</span>
-      <input type="text" id="profNickname" value="${esc(userProfile.nickname)}" style="background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--text);text-align:right;font-size:13px;width:150px;outline:none">
-    </div>
-    <div class="field">
-      <span>性别</span>
-      <select id="profGender" style="background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:3px 10px;font-size:12px;outline:none">
-        <option value="secret" ${userProfile.gender==='secret'?'selected':''}>保密</option>
-        <option value="male" ${userProfile.gender==='male'?'selected':''}>男</option>
-        <option value="female" ${userProfile.gender==='female'?'selected':''}>女</option>
-      </select>
-    </div>
-    <div class="field" style="display:block;padding:10px 0">
-      <div style="margin-bottom:6px">个性签名</div>
-      <input type="text" id="profSign" value="${esc(userProfile.sign)}" placeholder="写一句属于你的个性签名..." style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;color:var(--text);font-size:12px;outline:none">
-    </div>
-    <div style="background:var(--panel2);border-radius:12px;padding:12px 16px;margin:14px 0;display:flex;justify-content:space-around;text-align:center">
-      <div>
-        <div style="font-size:16px;font-weight:bold;color:var(--gold)">${books.length} 本</div>
-        <div style="font-size:10.5px;color:var(--muted);margin-top:3px">书架藏书</div>
+      ${u.sign?`<div class="px-sign">${esc(u.sign)}</div>`:'<button class="px-dashed" id="pxAddSign">＋ 个性签名</button>'}
+      <div class="px-counts px-muted">
+        <span><b>${books.length}</b>本书架藏书</span>
+        <span><b>${formatReadTime(totalReadSec)}</b>累计阅读</span>
+        <span><b>${posts.length}</b>段评</span>
       </div>
-      <div style="width:1px;background:var(--line)"></div>
-      <div>
-        <div style="font-size:16px;font-weight:bold;color:var(--gold)">${formatReadTime(totalReadSec)}</div>
-        <div style="font-size:10.5px;color:var(--muted);margin-top:3px">累计阅读</div>
-      </div>
-      <div style="width:1px;background:var(--line)"></div>
-      <div>
-        <div style="font-size:16px;font-weight:bold;color:var(--gold)">${allComments.length} 条</div>
-        <div style="font-size:10.5px;color:var(--muted);margin-top:3px">历史段评</div>
-      </div>
+      <div class="px-actions"><button id="pxShare">分享</button><button id="pxEdit">编辑个人资料</button></div>
     </div>
-    <div style="margin:16px 0 10px;font-size:13.5px;font-weight:bold;display:flex;align-items:center;gap:6px">
-      <span>我的历史段评</span>
-      <span style="font-size:11px;font-weight:normal;color:var(--muted)">（轻触一键定位原段落）</span>
+    <div class="px-tabs">
+      <button data-tab="posts" class="${profileTab==='posts'?'on':''}"><span>我的段评</span></button>
+      <button data-tab="likes" class="${profileTab==='likes'?'on':''}"><span>赞过</span></button>
     </div>
-    <div style="max-height:220px;overflow-y:auto;padding-right:2px">
-      ${commentsHtml}
-    </div>
-    <div style="margin-top:18px">
-      <button class="primary" id="saveProfBtn" style="width:100%">保存个人信息</button>
-    </div>
+    <div>${postsHtml}</div>
+    <div style="height:calc(40px + env(safe-area-inset-bottom))"></div>`;
+  $('pxBack').onclick=()=>{ vibrate(15); closeProfilePage(); };
+  $('pxBanner').onclick=e=>{ if(!e.target.closest('#pxBack')) $('bannerInput').click(); };
+  $('pxAvatarBtn').onclick=()=>$('userAvatarInput').click();
+  $('pxEdit').onclick=openProfileEditor;
+  if($('pxAddSign')) $('pxAddSign').onclick=openProfileEditor;
+  $('pxShare').onclick=async()=>{
+    const text=`${u.nickname}（@${u.handle}）：书架藏书 ${books.length} 本，累计阅读 ${formatReadTime(totalReadSec)}，段评 ${posts.length} 条`;
+    try{
+      if(navigator.share) await navigator.share({text});
+      else{ await navigator.clipboard.writeText(text); toast('已复制到剪贴板'); }
+    }catch(e){ if(e?.name!=='AbortError') toast('当前环境无法分享'); }
+  };
+  $('profilePage').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+    profileTab=b.dataset.tab;
+    const y=$('profilePage').scrollTop;
+    renderProfilePage();
+    $('profilePage').scrollTop=y;
+  });
+  $('profilePage').querySelectorAll('.px-post').forEach(el=>el.onclick=async e=>{
+    const book=books.find(b=>b.id===el.dataset.book);
+    const bm=book?.bookmarks?.find(x=>commentKey(x)===el.dataset.cid);
+    if(!bm) return;
+    const act=e.target.closest('[data-act]')?.dataset.act;
+    if(act==='like'||act==='del'){
+      if(act==='like'){ bm.liked=!bm.liked; bm.likes=Math.max(0,(bm.likes||0)+(bm.liked?1:-1)); }
+      else{
+        if(!confirm('确定删除该条段评吗？')) return;
+        book.bookmarks.splice(book.bookmarks.indexOf(bm),1);
+      }
+      await putBook(book);
+      const y=$('profilePage').scrollTop;
+      renderProfilePage();
+      $('profilePage').scrollTop=y;
+      return;
+    }
+    jumpToComment(book.id,bm.chapterIndex||0,bm.paraIndex||0);
+  });
+}
+function jumpToComment(bId,chIdx,pIdx){
+  vibrate(20);
+  closeProfilePage();
+  openBook(bId).then(()=>{
+    if(dialogMode){
+      jumpDialogToPosition({ ch: chIdx, pIndex: pIdx, segmentIndex: 0 });
+    }else{
+      renderInfiniteInitial(chIdx, 0);
+      setTimeout(()=>{
+        const targetP=document.querySelector(`.chapter-block[data-ch="${chIdx}"] p[data-p="${pIdx}"]`);
+        if(targetP){
+          targetP.scrollIntoView({block:'center', behavior:'smooth'});
+          targetP.classList.add('tts-active');
+          setTimeout(()=>targetP.classList.remove('tts-active'), 1800);
+        }
+      }, 260);
+    }
+  });
+}
+function openProfileEditor(){
+  const u=userProfile;
+  const input='class="theme-name-input" style="width:170px;margin:0"';
+  showSheet('编辑个人资料',`
+    <div class="field">昵称 <input type="text" id="profNickname" ${input} value="${esc(u.nickname)}" maxlength="20"></div>
+    <div class="field">用户名 @ <input type="text" id="profHandle" ${input} value="${esc(u.handle)}" maxlength="24"></div>
+    <div class="field">所在地 <input type="text" id="profLocation" ${input} value="${esc(u.location||'')}" placeholder="选填" maxlength="24"></div>
+    <div class="field">生日 <input type="date" id="profBirthday" ${input} value="${esc(u.birthday||'')}"></div>
+    <div class="field">性别 <select id="profGender" ${input}>
+        <option value="secret" ${u.gender==='secret'?'selected':''}>保密</option>
+        <option value="male" ${u.gender==='male'?'selected':''}>男</option>
+        <option value="female" ${u.gender==='female'?'selected':''}>女</option>
+    </select></div>
+    <div class="field">个性签名 <input type="text" id="profSign" ${input} value="${esc(u.sign||'')}" placeholder="选填" maxlength="100"></div>
+    <div class="field">背景横幅 <div style="display:flex;gap:6px">${u.banner?'<button id="profClearBanner">移除</button>':''}<button id="profSetBanner">导入</button></div></div>
+    <button class="primary" id="saveProfBtn" style="width:100%;margin-top:16px">保存</button>
   `);
-  $('changeAvatarWrap').onclick = () => { vibrate(15); $('userAvatarInput').click(); };
-  $('saveProfBtn').onclick = () => {
+  $('profSetBanner').onclick=()=>$('bannerInput').click();
+  if($('profClearBanner')) $('profClearBanner').onclick=()=>{ userProfile.banner=''; saveUserProfile(); renderProfilePage(); openProfileEditor(); };
+  $('saveProfBtn').onclick=()=>{
     vibrate(15);
-    const n = $('profNickname').value.trim();
-    if(n) userProfile.nickname = n;
-    userProfile.gender = $('profGender').value;
-    userProfile.sign = $('profSign').value.trim();
+    const n=$('profNickname').value.trim();
+    if(n && n!==userProfile.nickname){
+      /* 改昵称时同步自己以前发过的段评署名 */
+      const old=userProfile.nickname;
+      books.forEach(b=>{
+        let hit=false;
+        (b.bookmarks||[]).forEach(bm=>{ if(bm.author===old){ bm.author=n; hit=true; } });
+        if(hit) putBook(b).catch(()=>{});
+      });
+      userProfile.nickname=n;
+    }
+    userProfile.handle=$('profHandle').value.trim().replace(/^@+/,'')||userProfile.handle;
+    userProfile.location=$('profLocation').value.trim();
+    userProfile.birthday=$('profBirthday').value;
+    userProfile.gender=$('profGender').value;
+    userProfile.sign=$('profSign').value.trim();
     saveUserProfile();
+    renderProfilePage();
     $('drawer').classList.remove('show');
     toast('个人信息已保存');
   };
-  document.querySelectorAll('[data-hcbid]').forEach(el => {
-    el.onclick = (e) => {
-      e.stopPropagation();
-      if(Date.now() - sheetOpenTime < 280) return;
-      vibrate(20);
-      const bId = el.dataset.hcbid;
-      const chIdx = +el.dataset.hcch;
-      const pIdx = +el.dataset.hcp;
-      $('drawer').classList.remove('show');
-      openBook(bId).then(() => {
-        if(dialogMode){
-          jumpDialogToPosition({ ch: chIdx, pIndex: pIdx, segmentIndex: 0 });
-        }else{
-          renderInfiniteInitial(chIdx, 0);
-          setTimeout(() => {
-            const targetP = document.querySelector(`.chapter-block[data-ch="${chIdx}"] p[data-p="${pIdx}"]`);
-            if(targetP){
-              targetP.scrollIntoView({block:'center', behavior:'smooth'});
-              targetP.classList.add('tts-active');
-              setTimeout(() => targetP.classList.remove('tts-active'), 1800);
-            }
-          }, 260);
-        }
-      });
-    };
-  });
 }
+$('bannerInput').onchange=e=>{
+  const f=e.target.files[0]; e.target.value='';
+  if(!f) return;
+  compressWallpaper(f,dataUrl=>{
+    if(!dataUrl) return toast('图片解析失败');
+    userProfile.banner=dataUrl;
+    saveUserProfile();
+    renderProfilePage();
+    if($('drawer').classList.contains('show')) openProfileEditor();
+  });
+};
 $('userAvatarInput').onchange = e => {
   const f = e.target.files[0];
   e.target.value = '';
@@ -2043,7 +2198,7 @@ $('userAvatarInput').onchange = e => {
     if(!dataUrl) return toast('头像处理失败');
     userProfile.avatar = dataUrl;
     saveUserProfile();
-    openUserProfileSheet();
+    renderProfilePage();
     toast('头像更换成功');
   });
 };
@@ -2227,12 +2382,15 @@ function openAssetDB(){
     r.onblocked=()=>{ console.warn('资产数据库升级正在等待其他标签页释放连接'); };
   });
 }
+/* 壁纸和字体体积大，读过一次就缓存在内存里，增删时再失效 */
+const assetCache={};
 function getAllItems(storeName){
+  if(assetCache[storeName]) return Promise.resolve(assetCache[storeName].slice());
   return new Promise(res=>{
     if(!assetDb)return res([]);
     try{
       let r=assetDb.transaction(storeName,'readonly').objectStore(storeName).getAll();
-      r.onsuccess=()=>res(r.result||[]);r.onerror=()=>res([]);
+      r.onsuccess=()=>{assetCache[storeName]=r.result||[];res(assetCache[storeName].slice())};r.onerror=()=>res([]);
     }catch(e){res([])}
   });
 }
@@ -2240,7 +2398,7 @@ function saveItem(storeName, item){
   return new Promise(res=>{
     if(!assetDb)return res(false);
     let settled=false;
-    const finish=ok=>{ if(!settled){settled=true;res(ok)} };
+    const finish=ok=>{ delete assetCache[storeName]; if(!settled){settled=true;res(ok)} };
     try{
       const tx=assetDb.transaction(storeName,'readwrite');
       tx.objectStore(storeName).put(item);
@@ -2254,7 +2412,7 @@ function deleteItem(storeName, id){
   return new Promise(res=>{
     if(!assetDb)return res(false);
     let settled=false;
-    const finish=ok=>{ if(!settled){settled=true;res(ok)} };
+    const finish=ok=>{ delete assetCache[storeName]; if(!settled){settled=true;res(ok)} };
     try{
       const tx=assetDb.transaction(storeName,'readwrite');
       tx.objectStore(storeName).delete(id);
@@ -2287,7 +2445,8 @@ function loadSettings(){
         dialogSidePad: Math.min(32, Math.max(14, Number(o.dialogSidePad) || 18)),
         dialogItemGap: Math.min(24, Math.max(6, Number(o.dialogItemGap) || 12)),
         dialogRadius: Math.min(24, Math.max(6, Number(o.dialogRadius) || 15)),
-        dialogCustomCss: o.dialogCustomCss || ''
+        dialogCustomCss: o.dialogCustomCss || '',
+        dialogAvatarShape: o.dialogAvatarShape === 'square' ? 'square' : 'circle'
       };
     }
   }catch(e){}
@@ -2603,7 +2762,7 @@ $('batchDelete').onclick=async()=>{
     current=null; chapters=[];
     $('reader').style.display='none'; closeDir();
     $('profileFloatBtn').style.display = 'flex';
-    if(readerHistoryPushed){ try{history.back()}catch(e){} }
+    if(readerHistoryPushed){ readerHistoryPushed=false; try{history.back()}catch(e){} }
   }
   selected.clear();selectMode=false;
   books=await allBooks();renderShelf();toast('已删除');
@@ -2851,8 +3010,9 @@ function openCommentSheet(chIdx, pIndex, sourceText=''){
   if(pEl){ const c = pEl.cloneNode(true); c.querySelectorAll('.para-bubble').forEach(n=>n.remove()); pText = c.textContent.replace(/\s+/g,' ').trim(); }
   if(!pText){const raw=getChapterParagraphs(chIdx)[pIndex]||'';pText=raw.replace(/\s+/g,' ').trim();}
   activeCommentContext = { chIdx, pIndex, pText };
-  $('csQuoteText').textContent = pText ? `“${pText}”` : '“（本段无文字）”';
+  $('csQuoteText').textContent = pText || '（本段无文字）';
   $('csInput').value = '';
+  ensureProfileFields();
   renderCommentList();
   $('commentMask').classList.add('show');
   $('commentSheet').classList.add('show');
@@ -2884,30 +3044,18 @@ function renderCommentList(){
   $('csList').innerHTML = comments.map(c => {
     const cid = c.id || ('bm-' + (c.date || Date.now()));
     const authorName = c.author || userProfile.nickname || '我';
-    const avatarUrl = c.avatar || (authorName === userProfile.nickname ? userProfile.avatar : '');
+    const mine = authorName === userProfile.nickname;
+    const avatarUrl = mine ? userProfile.avatar : c.avatar;
     const timeStr = c.date ? new Date(c.date).toLocaleDateString() : '刚刚';
-    const likes = c.likes || 0;
-    const liked = !!c.liked;
     return `
-      <div class="cs-item" data-cid="${esc(cid)}">
-        <div class="cs-avatar" style="${!avatarUrl ? 'background:linear-gradient(135deg,#c5a66b,#8f7543)' : ''}">
-          ${avatarUrl ? `<img src="${avatarUrl}">` : esc(authorName.slice(0, 1))}
-        </div>
-        <div class="cs-content">
-          <div class="cs-top">
-            <div class="cs-name">
-              <span>${esc(authorName)}</span>
-              ${authorName === userProfile.nickname ? '<span class="cs-tag">我</span>' : ''}
-            </div>
-            <button class="cs-like-btn ${liked ? 'liked' : ''}" data-like="${esc(cid)}">
-              <span>${liked ? '<svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M12 21s-7.5-4.6-9.5-9A5.5 5.5 0 0 1 12 6.2 5.5 5.5 0 0 1 21.5 12c-2 4.4-9.5 9-9.5 9z" fill="currentColor" stroke="none"/></svg>' : '<svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V11h5a2 2 0 0 1 2 2.4l-1.3 7A2 2 0 0 1 17.2 22H7"/></svg>'}</span>
-              <span>${likes > 0 ? likes : '赞'}</span>
-            </button>
-          </div>
-          <div class="cs-text">${esc(c.note || '')}</div>
-          <div class="cs-bottom">
-            <span>${esc(timeStr)}</span>
-            <button class="cs-del-btn" data-delc="${esc(cid)}">删除</button>
+      <div class="px-post cs-item" data-cid="${esc(cid)}">
+        ${pxAvatar(avatarUrl, authorName)}
+        <div class="px-main">
+          <div class="px-head"><b>${esc(authorName)}</b><span>${mine && userProfile.handle ? '@' + esc(userProfile.handle) + ' · ' : ''}${esc(timeStr)}</span></div>
+          <div class="px-text">${esc(c.note || '')}</div>
+          <div class="px-row">
+            <button data-like="${esc(cid)}" class="${c.liked ? 'liked' : ''}" aria-label="赞">${pxIcon('heart')}${c.likes || ''}</button>
+            <button data-delc="${esc(cid)}">${pxIcon('trash')}删除</button>
           </div>
         </div>
       </div>
@@ -3017,16 +3165,188 @@ function splitDialogParagraph(raw){
   if(!out.length)out.push({type:'narration',text:raw});
   return out;
 }
+/* 指定右侧人物：根据引号前后的叙述判断说话人，判断不出时一律放左边 */
+const SPEECH_RE=/说|道|问|答|喊|叫|笑|骂|吼|叹|嘀咕|喃喃|开口|回应|解释|补充|低声|轻声|哼|嚷|接话|嘟囔|呢喃|喝|劝|催|声/;
+const OBJECT_RE=/(对着|对|向着|向|看着|看了看|看了眼|看向|望着|望向|盯着|瞪着|朝着|朝|冲着|冲|跟着|跟|和|与|给|把|被|问|叫|拉着|扶着|打断|想起|想到|听到|听见|看见|见到)$/;
+const LEAD_RE=/^(只见|只听|却见|然而|但是|可是|不过|于是|随后|然后|接着|忽然|突然|这时候|这时|此时|而|但|却|就连|就见)+/;
+const MANNER_RE=/(笑着|笑|冷冷|淡淡|低声|轻声|小声|大声|沉声|缓缓|连忙|急忙|忙|又|才|便|就|也|还|却|只|苦笑|微笑|点头|摇头|皱眉|叹气|开口|接着|然后|随即|忍不住|认真|地|着|了|一|声)/g;
+function getRightSpeakerNames(){
+  return String(current?.rightSpeaker||'').split(/[,，、\/|\s]+/).filter(Boolean);
+}
+function isSubjectIn(clause,names){
+  return names.some(name=>{
+    for(let i=clause.indexOf(name);i>=0;i=clause.indexOf(name,i+1)){
+      const head=clause.slice(0,i), tail=clause.slice(i+name.length);
+      if(OBJECT_RE.test(head))continue;
+      if(/^的(?!声音|嗓音|语气|声|话)/.test(tail))continue;
+      if(!head.replace(LEAD_RE,'')||SPEECH_RE.test(tail.slice(0,5)))return true;
+    }
+    return false;
+  });
+}
+/* 返回 'me'（指定人物）/ 'other'（别人）/ ''（这段叙述看不出来） */
+function speakerOfTag(text,names,isAfter){
+  const sentences=String(text||'').split(/[。！？!?；;…]+/).map(x=>x.trim()).filter(Boolean);
+  const sentence=isAfter?sentences[0]:sentences[sentences.length-1];
+  if(!sentence)return '';
+  const clauses=sentence.split(/[，,：:—]+/).map(x=>x.trim()).filter(Boolean);
+  if(isAfter){
+    const first=clauses[0]||'';
+    if(!SPEECH_RE.test(first))return '';
+    return isSubjectIn(first,names)?'me':'other';
+  }
+  for(let i=clauses.length-1;i>=0;i--){
+    const c=clauses[i];
+    if(isSubjectIn(c,names))return 'me';
+    if(/^(对方|那人|那个|这人|众人|老者|老人|少女|少年|男人|女人|母亲|父亲|妈妈|爸爸)/.test(c))return 'other';
+    const m=c.replace(LEAD_RE,'').match(/^(.*?)(说道|问道|喊道|答道|说|道|问|喊|答)$/);
+    if(m){
+      const subject=m[1].replace(MANNER_RE,'');
+      if(subject.length>=2&&subject.length<=4&&!/^[他她]/.test(subject))return 'other';
+    }
+  }
+  return SPEECH_RE.test(sentence)||/[：:]$/.test(String(text).trim())?'other':'';
+}
+function resolveRightSides(paragraphs,names){
+  let history=[], pending='';
+  return paragraphs.map(segs=>{
+    const hasQuote=segs.some(s=>s.type==='dialogue');
+    const narration=segs.filter(s=>s.type==='narration').map(s=>s.text).join('');
+    if(!hasQuote){
+      pending=/[：:]$/.test(narration)?speakerOfTag(narration,names,false):'';
+      history=[];
+      return [];
+    }
+    const found=segs.map((seg,i)=>{
+      if(seg.type!=='dialogue')return '';
+      const before=segs[i-1]?.type==='narration'?segs[i-1].text:'';
+      const after=segs[i+1]?.type==='narration'?segs[i+1].text:'';
+      if(/[：:]$/.test(before))return speakerOfTag(before,names,false)||'other';
+      return (!/[：:]$/.test(after)&&speakerOfTag(after,names,true))||speakerOfTag(before,names,false);
+    });
+    let shared=found.find(Boolean)||pending;
+    if(!shared){
+      const quote=segs.filter(s=>s.type==='dialogue').map(s=>s.text).join('');
+      if(!narration){
+        const prev=history[history.length-1], prev2=history[history.length-2];
+        const callsName=names.some(n=>quote.includes(n));
+        if(!callsName&&prev==='other'&&prev2==='me')shared='me';
+        else shared='other';
+      }else if(isSubjectIn(narration.split(/[，,。]/)[0],names)){
+        shared='me';
+      }else shared='other';
+    }
+    pending='';
+    history.push(shared);
+    let last=shared;
+    return segs.map((seg,i)=>{
+      if(seg.type!=='dialogue')return '';
+      last=found[i]||last;
+      return last==='me'?'right':'left';
+    });
+  });
+}
+/* 自动识别说话人名字（按姓氏、称呼和“某某：”格式推断，认不出就不显示） */
+const SURNAMES='李王张刘陈杨黄赵吴周徐孙朱胡郭何高林郑谢罗梁宋唐许韩冯邓曹彭曾肖萧田董袁潘蒋蔡余杜叶程苏魏吕丁任沈姚卢姜崔钟谭陆汪范金石廖贾夏韦傅方白邹孟熊秦邱江尹薛阎段雷侯龙史陶黎贺顾毛郝龚邵万钱严武戴莫孔汤温康施洪季柳苗楚裴齐祁岳骆柯俞穆尚喻柏祝阮蓝庄晏瞿慕乔宁凌霍虞云洛纪舒靳翟';
+const TITLES='母亲|父亲|妈妈|爸爸|爷爷|奶奶|哥哥|姐姐|弟弟|妹妹|老者|老人|少女|少年|中年人|男人|女人|女孩|男孩|师父|师傅|师兄|师姐|师妹|师弟|掌柜|老板|经理|医生|老师|护士|司机|警察|丫鬟|管家|皇帝|皇上|太后|皇后|夫人|小姐|公子|大人|王爷';
+const NOT_NAMES=/^(方才|高兴|马上|白了|任何|周围|周身|严肃|严厉|余光|温柔|温和|苏醒|万分|许久|许多|何必|何况|何事|何人|曾经|江湖|云淡|高声|白眼|方向|莫名|莫非|洪亮|柳眉|陆续|宁愿|宁静|尚且|尚未|齐声|齐齐|钱包|黄昏|叶子|林子|王府|金光|石头|小心|小声|老实)/;
+const NAME_RE=new RegExp('^((?:欧阳|上官|司马|诸葛|东方|独孤|令狐|皇甫|慕容|南宫|长孙|宇文|司徒|夏侯|轩辕|公孙)[\\u4e00-\\u9fa5]{1,2}?|'+TITLES+'|['+SURNAMES+'](?:总|哥|姐|叔|婶|爷|伯|姨|老师|医生|经理|大人|公子|姑娘|夫人|小姐|师兄|师姐|掌柜|队长|主任)|[阿小老][\\u4e00-\\u9fa5]|['+SURNAMES+'][^的了着是不个这那么们他她我你在把被向对和与跟说道问笑看，。！？：]{1,2}?)(?=说|道|问|笑|答|喊|叫|看|望|点|摇|皱|叹|愣|怔|沉|冷|淡|轻|低|忙|连|也|又|却|便|就|才|只|正|已|转|抬|站|走|推|伸|拿|听|想|开|忽|突|一|的|微|苦|怒|急|缓|顿|没|不|立|赶|回|接|解|补|挑|眨|咬|瞪|盯|拍|放|坐|起|喝|吼|嚷|哼|嘀|喃|应|劝|催|见|挥|摆|握|靠|停|默|$)');
+function collectNames(chIdx,extra){
+  const set=new Set(extra);
+  for(let c=Math.max(0,chIdx-2);c<=chIdx;c++){
+    getChapterParagraphs(c).forEach(raw=>{
+      splitDialogParagraph(raw).forEach(seg=>{
+        if(seg.type!=='narration')return;
+        const script=seg.text.match(/^([\u4e00-\u9fa5]{2,4})[：:]$/);
+        if(script&&!/[说道问喊答笑的了着]/.test(script[1]))set.add(script[1]);
+        seg.text.split(/[，,。！？!?；;：:…—\s]+/).forEach(clause=>{
+          const m=clause.replace(LEAD_RE,'').match(NAME_RE);
+          if(m&&!NOT_NAMES.test(m[1]))set.add(m[1]);
+        });
+      });
+    });
+  }
+  if(/(^|[，。！？：\s])我(笑着|低声|轻声)?(说|问|道|答|喊)/.test(getChapterParagraphs(chIdx).join('\n')))set.add('我');
+  return [...set].sort((a,b)=>b.length-a.length);
+}
+function nameInTag(text,names,isAfter){
+  const sentences=String(text||'').split(/[。！？!?；;…]+/).map(x=>x.trim()).filter(Boolean);
+  const sentence=isAfter?sentences[0]:sentences[sentences.length-1];
+  if(!sentence)return '';
+  const clauses=sentence.split(/[，,：:—]+/).map(x=>x.trim()).filter(Boolean);
+  if(isAfter&&!SPEECH_RE.test(clauses[0]||''))return '';
+  const list=isAfter?clauses.slice(0,1):clauses.reverse();
+  for(const clause of list){
+    const hit=names.find(n=>isSubjectIn(clause,[n]));
+    if(hit)return hit;
+  }
+  return '';
+}
+function resolveSpeakerNames(paragraphs,names){
+  let history=[], pending='';
+  return paragraphs.map(segs=>{
+    const narration=segs.filter(s=>s.type==='narration').map(s=>s.text).join('');
+    if(!segs.some(s=>s.type==='dialogue')){
+      pending=/[：:]$/.test(narration)?nameInTag(narration,names,false):'';
+      history=[];
+      return [];
+    }
+    const found=segs.map((seg,i)=>{
+      if(seg.type!=='dialogue')return '';
+      const before=segs[i-1]?.type==='narration'?segs[i-1].text:'';
+      const after=segs[i+1]?.type==='narration'?segs[i+1].text:'';
+      if(/[：:]$/.test(before))return nameInTag(before,names,false);
+      return (!/[：:]$/.test(after)&&nameInTag(after,names,true))||nameInTag(before,names,false);
+    });
+    let shared=found.find(Boolean)||pending;
+    if(!shared&&!narration){
+      const prev=history[history.length-1], prev2=history[history.length-2];
+      if(prev&&prev2&&prev!==prev2&&!segs.some(s=>s.text.includes(prev2)))shared=prev2;
+    }
+    pending='';
+    history.push(shared);
+    let last=shared;
+    return segs.map((seg,i)=>{
+      if(seg.type!=='dialogue')return '';
+      last=found[i]||last;
+      return last;
+    });
+  });
+}
+/* 只剩“某某说：”这类纯提示语时，名字已在头像上方显示，不再单独占一行旁白 */
+function isBareNameTag(text,name){
+  if(!name||!text.startsWith(name))return false;
+  return /^(说道|问道|答道|喊道|笑道|说|道|问)?[：:。，,]?$/.test(text.slice(name.length));
+}
 function buildDialogEntries(chIdx){
   const entries=[];
   let dialogueTurn = 0;
-  getChapterParagraphs(chIdx).forEach((raw,pIndex)=>{
-    splitDialogParagraph(raw).forEach((seg,segmentIndex)=>{
-      const side = seg.type === 'dialogue' ? (dialogueTurn++ % 2 === 0 ? 'left' : 'right') : 'narration';
-      entries.push({...seg, side, ch:chIdx, pIndex, segmentIndex});
+  const paragraphs = getChapterParagraphs(chIdx).map(splitDialogParagraph);
+  const names = getRightSpeakerNames();
+  const named = names.length ? resolveRightSides(paragraphs, names) : null;
+  const speakers = resolveSpeakerNames(paragraphs, collectNames(chIdx, [...names, ...getCastNames()]));
+  paragraphs.forEach((segs,pIndex)=>{
+    segs.forEach((seg,segmentIndex)=>{
+      const side = seg.type !== 'dialogue' ? 'narration' : named ? named[pIndex][segmentIndex] : (dialogueTurn++ % 2 === 0 ? 'left' : 'right');
+      let name = '';
+      if(seg.type === 'dialogue'){
+        name = speakers[pIndex][segmentIndex] || '';
+        if(named){
+          if(side === 'right') name = names.includes(name) ? name : names[0];
+          else if(names.includes(name)) name = '';
+        }
+      }
+      entries.push({...seg, side, name, ch:chIdx, pIndex, segmentIndex});
     });
   });
-  return entries;
+  return entries.filter((e,i)=>{
+    if(e.type !== 'narration') return true;
+    const prev = entries[i-1], next = entries[i+1];
+    if(next?.type === 'dialogue' && /[：:，,]$/.test(e.text) && isBareNameTag(e.text, next.name)){
+      return next.pIndex !== e.pIndex && getParaComments(chIdx, e.pIndex).length > 0;
+    }
+    return !(prev?.type === 'dialogue' && prev.pIndex === e.pIndex && isBareNameTag(e.text, prev.name));
+  });
 }
 function renderDialogEntry(entry){
   const review=`<span class="dialog-review">${getParaBubbleHtml(entry.pIndex,entry.ch)}</span>`;
@@ -3034,9 +3354,90 @@ function renderDialogEntry(entry){
     return `<div class="dialog-item narration" data-dialog-ch="${entry.ch}" data-dialog-p="${entry.pIndex}" data-dialog-seg="${entry.segmentIndex}">${esc(entry.text)}${review}</div>`;
   }
   const sideCls = entry.side === 'right' ? 'right' : 'left';
-  return `<div class="dialog-item ${sideCls}" data-dialog-ch="${entry.ch}" data-dialog-p="${entry.pIndex}" data-dialog-seg="${entry.segmentIndex}"><div class="dialog-message-wrap"><div class="dialog-bubble">${esc(entry.text)}</div>${review}</div></div>`;
+  const nameHtml=entry.name?`<span class="dialog-name">${esc(entry.name)}</span>`:'';
+  const avatar=`<div class="dialog-side">${nameHtml}<div class="dialog-avatar" aria-hidden="true">${getDialogAvatarHtml(sideCls,entry.name)}</div></div>`;
+  const message=`<div class="dialog-message-wrap"><div class="dialog-bubble">${esc(entry.text)}</div>${review}</div>`;
+  return `<div class="dialog-item ${sideCls}${entry.name?' named':''}" data-dialog-ch="${entry.ch}" data-dialog-p="${entry.pIndex}" data-dialog-seg="${entry.segmentIndex}">${sideCls==='right'?message+avatar:avatar+message}</div>`;
 }
-
+function splitNames(v){ return String(v||'').split(/[,，、\/|\s]+/).filter(Boolean); }
+function getCastNames(){ return (current?.dialogCast||[]).flatMap(c=>splitNames(c.names)); }
+/* 没导入头像时显示姓氏 */
+function surnameOf(name){
+  if(/^(欧阳|上官|司马|诸葛|东方|独孤|令狐|皇甫|慕容|南宫|长孙|宇文|司徒|夏侯|轩辕|公孙)/.test(name)) return name.slice(0,2);
+  if(/^[阿小老][\u4e00-\u9fa5]$/.test(name)) return name[1];
+  return Array.from(name)[0];
+}
+function getDialogAvatarHtml(side,name){
+  const cast=name&&(current?.dialogCast||[]).find(c=>splitNames(c.names).includes(name));
+  let src='';
+  if(side==='right') src=(!getRightSpeakerNames().length&&cast?.avatar)||current?.dialogAvatarRight||cast?.avatar||'';
+  else src=cast?.avatar||'';
+  if(src) return `<img src="${esc(src)}" alt="">`;
+  if(name) return `<b>${esc(surnameOf(name))}</b>`;
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
+}
+function refreshDialogAvatars(){
+  document.querySelectorAll('#dialogStream .dialog-item.left,#dialogStream .dialog-item.right').forEach(item=>{
+    const el=item.querySelector('.dialog-avatar');
+    if(el) el.innerHTML=getDialogAvatarHtml(item.classList.contains('right')?'right':'left',item.querySelector('.dialog-name')?.textContent||'');
+  });
+}
+function rebuildDialogView(){
+  if(dialogMode){ captureDialogPosition(); jumpDialogToPosition(current.dialogPosition); }
+}
+function renderCastList(){
+  const box=$('castList');
+  if(!box||!current) return;
+  const list=current.dialogCast||[];
+  box.innerHTML=list.map((c,i)=>`
+    <div class="cast-row">
+      <button class="cast-avatar" data-cast-img="${i}" title="导入头像">${c.avatar?`<img src="${esc(c.avatar)}" alt="">`:(splitNames(c.names)[0]?esc(surnameOf(splitNames(c.names)[0])):'＋')}</button>
+      <input type="text" class="theme-name-input" data-cast-name="${i}" value="${esc(c.names)}" placeholder="角色名，多个称呼用逗号">
+      <button data-cast-del="${i}">删除</button>
+    </div>`).join('');
+  const save=()=>putBook(current).catch(()=>{});
+  box.querySelectorAll('[data-cast-img]').forEach(b=>b.onclick=()=>{ pendingAvatarTarget=current.dialogCast[+b.dataset.castImg]; $('dialogAvatarInput').click(); });
+  box.querySelectorAll('[data-cast-name]').forEach(inp=>inp.onchange=()=>{
+    current.dialogCast[+inp.dataset.castName].names=inp.value.trim();
+    save(); rebuildDialogView(); renderCastList();
+  });
+  box.querySelectorAll('[data-cast-del]').forEach(b=>b.onclick=()=>{
+    current.dialogCast.splice(+b.dataset.castDel,1);
+    save(); rebuildDialogView(); renderCastList();
+  });
+}
+/* 头像居中裁成正方形并压缩 */
+function compressAvatar(file, cb){
+  const img=new Image(); const url=URL.createObjectURL(file);
+  img.onload=()=>{
+    try{
+      const side=Math.min(img.width,img.height), size=Math.min(128,side);
+      const c=document.createElement('canvas'); c.width=size; c.height=size;
+      const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,size,size);
+      g.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,size,size);
+      cb(c.toDataURL('image/jpeg',0.85));
+    }catch(e){ cb(null) }
+    URL.revokeObjectURL(url);
+  };
+  img.onerror=()=>{ URL.revokeObjectURL(url); cb(null) };
+  img.src=url;
+}
+/* 头像按书保存：'right' 为右侧人物，对象为群像角色 */
+let pendingAvatarTarget='right';
+$('dialogAvatarInput').onchange=e=>{
+  const f=e.target.files[0];
+  e.target.value='';
+  if(!f||!current) return;
+  const book=current, target=pendingAvatarTarget;
+  compressAvatar(f,async dataUrl=>{
+    if(!dataUrl) return toast('头像处理失败');
+    if(target==='right') book.dialogAvatarRight=dataUrl; else target.avatar=dataUrl;
+    if(await putBook(book)===false) return toast('头像保存失败，存储空间不足');
+    refreshDialogAvatars();
+    if(target==='right') $('toolSetting').click(); else renderCastList();
+    toast('头像已设置（仅本书）');
+  });
+};
 function captureNormalPosition(){
   if(!current || dialogMode) return;
   const container = $('reader');
@@ -3121,18 +3522,29 @@ function captureDialogPosition(){
   updateStatusBar();
 }
 
+function dialogFooterHtml(){
+  if(dialogCursor < dialogEntries.length) return '<div class="dialog-hint" id="dialogHint">点击左右两侧继续 · 点击中间沉浸阅读</div>';
+  const next = dialogChapter < chapters.length - 1;
+  return `<div id="dialogHint"><div class="dialog-hint">${next?'本章完':'已经读到全书末尾啦'}</div><div class="dialog-end"><button data-dialog-act="replay">重播本章</button>${next?'<button data-dialog-act="next">下一章</button>':''}</div></div>`;
+}
+/* 每章单独记录已展开的条数 */
+function saveDialogReveal(){
+  if(!current) return;
+  if(!current.dialogReveal) current.dialogReveal = {};
+  current.dialogReveal[dialogChapter] = dialogCursor;
+}
 function renderDialogHistory(){
-  let html='',lastChapter=-1;
-  dialogEntries.slice(0,dialogCursor).forEach(entry=>{
-    if(entry.ch!==lastChapter){
-      html+=`<div class="dialog-chapter-title">${esc(chapters[entry.ch]?.title||'正文')}</div>`;
-      lastChapter=entry.ch;
-    }
-    html+=renderDialogEntry(entry);
-  });
-  if(lastChapter<0)html+=`<div class="dialog-chapter-title">${esc(chapters[dialogChapter]?.title||'正文')}</div>`;
-  $('dialogStream').innerHTML=html+`<div class="dialog-hint" id="dialogHint">点击左右两侧继续 · 点击中间沉浸阅读</div>`;
+  const title=`<div class="dialog-chapter-title">${esc(chapters[dialogChapter]?.title||'正文')}</div>`;
+  $('dialogStream').innerHTML=title+dialogEntries.slice(0,dialogCursor).map(renderDialogEntry).join('')+dialogFooterHtml();
   $('dialogStream').classList.toggle('hide-bubbles',!settings.showBubbles);
+  saveDialogReveal();
+}
+function replayDialogChapter(){
+  dialogCursor = Math.min(1, dialogEntries.length);
+  renderDialogHistory();
+  $('reader').scrollTop = 0;
+  captureDialogPosition();
+  persistDialogState();
 }
 
 function updateDialogReviewBubbles(){
@@ -3159,45 +3571,42 @@ function persistDialogState(){
   }, 160);
 }
 
+function countUpTo(entries,p,seg){
+  return entries.filter(x => x.pIndex < p || (x.pIndex === p && x.segmentIndex <= seg)).length;
+}
 function jumpDialogToPosition(pos){
   if(!current || !chapters.length) return;
-  const safeCh = Math.max(0, Math.min(chapters.length - 1, Number(pos?.revealedCh ?? pos?.ch) || 0));
-  const targetAnchorCh = Math.max(0, Math.min(chapters.length - 1, Number(pos?.ch) || safeCh));
+  const ch = Math.max(0, Math.min(chapters.length - 1, Number(pos?.ch) || 0));
   const targetP = Math.max(0, Number(pos?.pIndex) || 0);
   const targetSeg = Math.max(0, Number(pos?.segmentIndex) || 0);
-  const revP = Math.max(0, Number(pos?.revealedPIndex ?? targetP) || 0);
-  const revSeg = Math.max(0, Number(pos?.revealedSegIndex ?? targetSeg) || 0);
+  const restoring = pos?.revealedCh !== undefined;
 
-  dialogEntries = [];
-  dialogCursor = 0;
-  for(let ci = 0; ci <= safeCh; ci++){
-    const chapterEntries = buildDialogEntries(ci);
-    dialogEntries.push(...chapterEntries);
-    if(ci < safeCh){
-      dialogCursor += chapterEntries.length;
-    }else{
-      const exactIdx = chapterEntries.findIndex(x => x.pIndex === revP && x.segmentIndex === revSeg);
-      if(exactIdx >= 0){
-        dialogCursor += exactIdx + 1;
-      }else{
-        const nearCount = chapterEntries.filter(x => x.pIndex <= revP).length;
-        dialogCursor += Math.max(1, Math.min(chapterEntries.length, nearCount));
-      }
+  /* 旧版连续对话进度转换为按章节记录 */
+  if(!current.dialogReveal){
+    current.dialogReveal = {};
+    const old = current.dialogPosition;
+    if(old && old.revealedCh !== undefined){
+      for(let c = 0; c < old.revealedCh; c++) current.dialogReveal[c] = 1e9;
+      current.dialogReveal[old.revealedCh] = Math.max(1, countUpTo(buildDialogEntries(old.revealedCh), old.revealedPIndex || 0, old.revealedSegIndex || 0));
     }
   }
-  dialogChapter = safeCh;
+
+  dialogChapter = ch;
+  dialogEntries = buildDialogEntries(ch);
+  let count = Number(current.dialogReveal[ch]) || 0;
+  if(!restoring && targetP > 0){
+    count = Math.max(count, dialogEntries.filter(x => x.pIndex < targetP).length + 1);
+  }
+  dialogCursor = Math.max(1, Math.min(dialogEntries.length, count));
   renderDialogHistory();
 
+  const finished = dialogCursor >= dialogEntries.length;
+  const useAnchor = restoring || targetP > 0;
   requestAnimationFrame(() => {
-    const exactEl = document.querySelector(`#dialogStream .dialog-item[data-dialog-ch="${targetAnchorCh}"][data-dialog-p="${targetP}"][data-dialog-seg="${targetSeg}"]`)
-      || document.querySelector(`#dialogStream .dialog-item[data-dialog-ch="${targetAnchorCh}"][data-dialog-p="${targetP}"]`);
-    if(exactEl){
-      $('reader').scrollTop = Math.max(0, exactEl.offsetTop - 72);
-    }else if(typeof pos?.scrollTop === 'number' && pos.scrollTop > 0){
-      $('reader').scrollTop = Math.min($('reader').scrollHeight, pos.scrollTop);
-    }else{
-      $('reader').scrollTop = $('reader').scrollHeight;
-    }
+    const base = `#dialogStream .dialog-item[data-dialog-p="${targetP}"]`;
+    const anchor = useAnchor && (document.querySelector(`${base}[data-dialog-seg="${targetSeg}"]`) || document.querySelector(base));
+    if(anchor) $('reader').scrollTop = Math.max(0, anchor.offsetTop - 72);
+    else $('reader').scrollTop = finished ? 0 : $('reader').scrollHeight;
     captureDialogPosition();
   });
 }
@@ -3254,29 +3663,17 @@ function exitDialogMode(){
 
 function advanceDialog(){
   if(!dialogMode||!current)return;
-  if(dialogCursor<dialogEntries.length){
-    const entry=dialogEntries[dialogCursor++],hint=$('dialogHint');
-    if(hint)hint.remove();
-    $('dialogStream').insertAdjacentHTML('beforeend',renderDialogEntry(entry));
-    const h=document.createElement('div');
-    h.className='dialog-hint';
-    h.id='dialogHint';
-    h.textContent='点击左右两侧继续 · 点击中间沉浸阅读';
-    $('dialogStream').appendChild(h);
-    $('reader').scrollTop=$('reader').scrollHeight;
-    captureDialogPosition();
-    persistDialogState();
+  if(dialogCursor>=dialogEntries.length){
+    toast(dialogChapter<chapters.length-1?'本章已结束，请手动点下一章':'已经读到全书末尾啦');
     return;
   }
-  if(dialogChapter<chapters.length-1){
-    dialogChapter++;
-    const nextEntries = buildDialogEntries(dialogChapter);
-    dialogEntries.push(...nextEntries);
-    $('dialogStream').insertAdjacentHTML('beforeend',`<div class="dialog-chapter-title">${esc(chapters[dialogChapter].title)}</div>`);
-    advanceDialog();
-  }else{
-    toast('已经读到全书末尾啦');
-  }
+  const entry=dialogEntries[dialogCursor++];
+  $('dialogHint')?.remove();
+  $('dialogStream').insertAdjacentHTML('beforeend',renderDialogEntry(entry)+dialogFooterHtml());
+  saveDialogReveal();
+  $('reader').scrollTop=$('reader').scrollHeight;
+  captureDialogPosition();
+  persistDialogState();
 }
 
 /* 对话模式跟随全局统一主题与昼夜模式 */
@@ -3306,6 +3703,7 @@ function applyDialogTheme(){
     '--dialog-radius': (settings.dialogRadius || 15) + 'px'
   };
   Object.entries(vars).forEach(([k,val])=>root.style.setProperty(k,val));
+  root.classList.toggle('avatar-square', settings.dialogAvatarShape === 'square');
 
   let style = $('dialogCustomStyle');
   if(!style){
@@ -3448,7 +3846,6 @@ function checkInfiniteScroll(){
         markChapterRead(chIdx);
         updateReadInfo();
         updateStatusBar();
-        pruneFarChapters(chIdx);
       }
       current.chapterRatio = Math.max(0, Math.min(1, (centerY - top) / Math.max(1, b.clientHeight)));
       break;
@@ -3456,14 +3853,30 @@ function checkInfiniteScroll(){
   }
   const minCh = Math.min(...renderedChapters);
   const maxCh = Math.max(...renderedChapters);
-  if(scrollHeight - scrollTop - clientHeight < 800 && maxCh < chapters.length - 1){
+  if(scrollHeight - scrollTop - clientHeight < clientHeight * 3 && maxCh < chapters.length - 1){
     appendChapter(maxCh + 1);
   }
-  if(scrollTop < 300 && !isPrepending && minCh > 0){
+  /* 滑动途中只在快撞到顶部时才插入上一章，其余等停稳后处理，避免打断惯性滑动造成闪屏 */
+  if(scrollTop < 80 && !isPrepending && minCh > 0){
     isPrepending = true;
     prependChapter(minCh - 1);
     setTimeout(() => { isPrepending = false; }, 120);
   }
+}
+let readerTouching = false, settleTimer = null;
+function scheduleScrollSettle(){
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(onScrollSettled, 180);
+}
+function onScrollSettled(){
+  if(!current || dialogMode || readerTouching || $('reader').style.display !== 'block' || !renderedChapters.size) return;
+  const container = $('reader');
+  const active = currentChapterIndex();
+  const minCh = Math.min(...renderedChapters);
+  if(minCh > 0 && container.scrollTop < container.clientHeight * 2 && (minCh - 1 >= active - 2 || container.scrollTop < 300)){
+    prependChapter(minCh - 1);
+  }
+  pruneFarChapters(active);
 }
 function currentChapterIndex(){
   if(!current) return 0;
@@ -3497,6 +3910,13 @@ $('articleStream').addEventListener('click', e => {
   openCommentSheet(+bubble.dataset.ch, +bubble.dataset.p);
 });
 $('dialogStream').addEventListener('click',e=>{
+  const act=e.target.closest('[data-dialog-act]');
+  if(act){
+    e.stopPropagation();
+    if(act.dataset.dialogAct==='replay'){ markReadActive(); vibrate(15); replayDialogChapter(); }
+    else $('nextBtn').click();
+    return;
+  }
   const bubble=e.target.closest('.para-bubble');
   if(!bubble)return;
   e.preventDefault();
@@ -3523,6 +3943,8 @@ $('progressTrack').addEventListener('click', e => {
 let touchStartY = 0, touchStartX = 0, isTouchMoving = false, scrollRaf = null;
 $('reader').addEventListener('touchstart', e => {
   markReadActive();
+  readerTouching = true;
+  clearTimeout(settleTimer);
   touchStartY = e.touches[0].clientY;
   touchStartX = e.touches[0].clientX;
   isTouchMoving = false;
@@ -3532,9 +3954,14 @@ $('reader').addEventListener('touchmove', e => {
   const dx = Math.abs(e.touches[0].clientX - touchStartX);
   if(dy > 8 || dx > 8) isTouchMoving = true;
 }, {passive:true});
+['touchend','touchcancel'].forEach(type => $('reader').addEventListener(type, e => {
+  readerTouching = e.touches.length > 0;
+  if(!readerTouching) scheduleScrollSettle();
+}, {passive:true}));
 $('reader').addEventListener('scroll', () => {
   if(!current) return;
   markReadActive();
+  scheduleScrollSettle();
   if(!scrollRaf){
     scrollRaf = requestAnimationFrame(() => {
       if(dialogMode) captureDialogPosition();
@@ -3565,7 +3992,7 @@ $('reader').addEventListener('click', e => {
   if($('reader').style.display !== 'block') return;
   if(isTouchMoving) return;
   markReadActive();
-  if(e.target.closest('.readerTop,.readerBottom,.sideDrawer,.drawer,.mask2,.para-bubble,#ttsPanel,#commentSheet,#commentMask')) return;
+  if(e.target.closest('.dialog-end,[data-dialog-act],.readerTop,.readerBottom,.sideDrawer,.drawer,.mask2,.para-bubble,#ttsPanel,#commentSheet,#commentMask')) return;
 
   if(dialogMode){
     if(e.target.closest('.para-bubble')) return;
@@ -3665,7 +4092,7 @@ function initTTSParagraphs(chIdx){
     const items = document.querySelectorAll('#dialogStream .dialog-item');
     items.forEach(item => {
       const c = item.cloneNode(true);
-      c.querySelectorAll('.para-bubble,.dialog-review').forEach(n => n.remove());
+      c.querySelectorAll('.para-bubble,.dialog-review,.dialog-name').forEach(n => n.remove());
       const t = c.textContent.trim();
       if(t) ttsParas.push({ el: item, text: t, ch: Number(item.dataset.dialogCh) || chIdx });
     });
@@ -3905,12 +4332,12 @@ function closeReader(){
       allBooks().then(list=>{books=list;renderShelf()});
     });
   }
-  if(readerHistoryPushed){ try{history.back()}catch(e){} }
+  if(readerHistoryPushed){ readerHistoryPushed=false; try{history.back()}catch(e){} }
 }
 
 function showSheet(title,html){
   $('sheetTitle').textContent=title;$('sheetBody').innerHTML=html;
-  $('closeSheet').style.display = (title === '个人主页') ? 'none' : '';
+  $('closeSheet').style.display = '';
   $('drawer').classList.add('show');
   clearTimeout(uiTimer);
 }
@@ -3940,6 +4367,30 @@ $('drawer').onclick=e=>{
  * - 已删除防误触保护与减少动画效果
  * - 阅读背景壁纸与遮罩仅在普通阅读 & 对话阅读之间互通，与主页面壁纸彻底隔离
  * ============================================================================ */
+/* 设置面板里只显示小缩略图，避免每次打开都解码整张大壁纸 */
+const thumbCache=new Map();
+function fillWallpaperThumbs(list){
+  list.forEach(w=>{
+    const el=document.querySelector(`img[data-thumb="${w.id}"]`);
+    if(!el) return;
+    if(thumbCache.has(w.id)){ el.src=thumbCache.get(w.id); return; }
+    const img=new Image();
+    img.onload=()=>{
+      let url=w.data;
+      try{
+        const k=Math.min(1,180/img.width);
+        const c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        url=c.toDataURL('image/jpeg',0.7);
+      }catch(e){}
+      thumbCache.set(w.id,url);
+      const now=document.querySelector(`img[data-thumb="${w.id}"]`);
+      if(now) now.src=url;
+    };
+    img.src=w.data;
+  });
+}
 $('toolSetting').onclick=async()=>{
   vibrate(15);
   const [allWallpapers, allFonts] = await Promise.all([
@@ -3953,7 +4404,7 @@ $('toolSetting').onclick=async()=>{
     <div class="gallery-list">
       ${allWallpapers.map(w=>`
         <div class="gallery-item ${activeReaderWpId===w.id?'act':''}" data-wbid="${w.id}">
-          <img src="${w.data}">
+          <img data-thumb="${w.id}" alt="">
           <button class="del-btn" data-delwb="${w.id}">✕</button>
         </div>
       `).join('')}
@@ -3987,6 +4438,13 @@ $('toolSetting').onclick=async()=>{
  <div class="field">左右屏幕边距 <input id="dPadRange" type="range" min="14" max="32" step="2" value="${settings.dialogSidePad||18}"><b id="dPadVal">${settings.dialogSidePad||18}px</b></div>
  <div class="field">气泡上下间距 <input id="dGapRange" type="range" min="6" max="24" step="1" value="${settings.dialogItemGap||12}"><b id="dGapVal">${settings.dialogItemGap||12}px</b></div>
  <div class="field">气泡圆角弧度 <input id="dRadiusRange" type="range" min="6" max="24" step="1" value="${settings.dialogRadius||15}"><b id="dRadiusVal">${settings.dialogRadius||15}px</b></div>
+ <div class="field">头像形状 <div style="display:flex;gap:6px"><button data-avatar-shape="circle" class="${settings.dialogAvatarShape!=='square'?'primary':''}">圆形</button><button data-avatar-shape="square" class="${settings.dialogAvatarShape==='square'?'primary':''}">方形</button></div></div>
+ <div class="field">右侧头像（本书） <div style="display:flex;gap:6px">${current.dialogAvatarRight?'<button id="clearRightAvatar">移除</button>':''}<button id="setRightAvatar">${current.dialogAvatarRight?'更换':'＋ 导入'}</button></div></div>
+ <div class="field">右侧人物（本书） <input id="dRightName" type="text" class="theme-name-input" style="width:150px;margin:0" value="${esc(current.rightSpeaker||'')}" placeholder="填名字，留空则交替"></div>
+ <div class="field" style="display:block">
+   <div style="display:flex;justify-content:space-between;align-items:center"><span>左侧群像角色（本书）</span><button id="addCast">＋ 添加角色</button></div>
+   <div id="castList"></div>
+ </div>
  <div class="field" style="display:block">
    <div style="display:flex;justify-content:space-between;align-items:center">
      <span>阅读背景壁纸库（普通 & 对话共用）</span>
@@ -4006,6 +4464,7 @@ $('toolSetting').onclick=async()=>{
  <div class="field">书籍管理 <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button id="renameBook">修改书名</button><button id="editAuthorBtn">修改作者</button><button id="deleteBook">删除本书</button></div></div>
  <p class="hint">普通模式与对话模式各自独立记忆进度；本书累计阅读：<b>${formatReadTime(current.readTime||0)}</b>${current.intro?'<br><br><b>简介：</b><br>'+esc(current.intro):''}</p>`);
 
+ fillWallpaperThumbs(allWallpapers);
  $('fontRange').oninput=e=>{settings.font=+e.target.value;$('fontVal').textContent=settings.font+'px';applySettings();saveSettings()};
  $('lineRange').oninput=e=>{settings.line=+e.target.value;$('lineVal').textContent=settings.line;applySettings();saveSettings()};
 
@@ -4014,6 +4473,39 @@ $('toolSetting').onclick=async()=>{
  $('dPadRange').oninput=e=>{settings.dialogSidePad=+e.target.value;$('dPadVal').textContent=settings.dialogSidePad+'px';applyDialogTheme();saveSettings()};
  $('dGapRange').oninput=e=>{settings.dialogItemGap=+e.target.value;$('dGapVal').textContent=settings.dialogItemGap+'px';applyDialogTheme();saveSettings()};
  $('dRadiusRange').oninput=e=>{settings.dialogRadius=+e.target.value;$('dRadiusVal').textContent=settings.dialogRadius+'px';applyDialogTheme();saveSettings()};
+
+ $('setRightAvatar').onclick=()=>{ pendingAvatarTarget='right'; $('dialogAvatarInput').click(); };
+ if($('clearRightAvatar')) $('clearRightAvatar').onclick=()=>{
+   delete current.dialogAvatarRight;
+   putBook(current).catch(()=>{});
+   refreshDialogAvatars();
+   $('toolSetting').click();
+ };
+ $('addCast').onclick=()=>{
+   (current.dialogCast||(current.dialogCast=[])).push({names:'',avatar:''});
+   putBook(current).catch(()=>{});
+   renderCastList();
+ };
+ renderCastList();
+ document.querySelectorAll('[data-avatar-shape]').forEach(btn=>{
+   btn.onclick=()=>{
+     vibrate(15);
+     settings.dialogAvatarShape=btn.dataset.avatarShape;
+     applyDialogTheme();
+     saveSettings();
+     document.querySelectorAll('[data-avatar-shape]').forEach(b=>b.classList.toggle('primary',b===btn));
+   };
+ });
+ $('dRightName').onchange=e=>{
+   if(!current) return;
+   current.rightSpeaker=e.target.value.trim();
+   if(dialogMode){
+     captureDialogPosition();
+     jumpDialogToPosition(current.dialogPosition);
+   }
+   putBook(current).catch(()=>{});
+   toast(current.rightSpeaker?`「${current.rightSpeaker}」的话将显示在右侧`:'已恢复左右交替');
+ };
 
  if($('bgOpacity')){
    $('bgOpacity').oninput=e=>{
@@ -4133,7 +4625,7 @@ $('toolSetting').onclick=async()=>{
   $('reader').style.display='none';
   $('profileFloatBtn').style.display='flex';
   $('mainWatermark').style.display='block';
-  if(readerHistoryPushed){ try{history.back()}catch(e){} }
+  if(readerHistoryPushed){ readerHistoryPushed=false; try{history.back()}catch(e){} }
   toast('已删除');
  };
 };
