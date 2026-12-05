@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#111315">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>if(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))document.documentElement.classList.add('standalone')</script>
 <meta name="screen-orientation" content="portrait">
 <meta name="x5-orientation" content="portrait">
 <meta name="format-detection" content="telephone=no">
@@ -75,6 +77,8 @@ body.light-mode{
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%;margin:0;padding:0;touch-action:pan-x pan-y}
+/* iOS 26 桌面应用：页面不足一屏高时系统会少给状态栏那么高的可视区域，需让根元素至少一屏高 */
+html.standalone{position:static;inset:auto;height:100%;min-height:min(100lvh,calc(100% + env(safe-area-inset-top)))}
 body{background:var(--bg);color:var(--text);font-family:var(--global-font,system-ui,-apple-system,"Noto Sans SC",sans-serif);transition:background .2s,color .2s;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
 button,input,select,textarea{font:inherit}
 .theme-switching,.theme-switching *,.theme-switching *::before,.theme-switching *::after{transition:none!important}
@@ -336,10 +340,16 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 .px-avatar{width:88px;height:88px;border-radius:50%;margin-top:-34px;position:relative;border:4px solid var(--bg);background:var(--panel2);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
 .px-avatar img,.px-ava img{width:100%;height:100%;object-fit:cover;display:block}
 .px-name{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:22px;font-weight:800}
-.px-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.px-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border:1.5px solid color-mix(in srgb,var(--text) 20%,transparent);border-radius:999px;padding:4px 13px 4px 11px}
 .px-muted{color:var(--muted);font-size:14px}
-.px-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}
-.px-meta span{display:inline-flex;align-items:center;gap:4px}
+.px-meta{display:flex;flex-wrap:nowrap;white-space:nowrap;gap:10px;margin-top:12px;font-size:12px}
+.px-meta span{display:inline-flex;align-items:center;gap:3px;flex:none}
+.px-meta span.px-loc{flex:0 1 auto;min-width:0}
+.px-loc em{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.px-meta .ico{width:13px;height:13px;flex:none}
+@media (max-width:360px){.px-meta{font-size:10px;gap:6px}.px-meta .ico{width:11px;height:11px}}
+.px-person{width:55%;height:55%;fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round}
+.px-verified{width:17px;height:17px;flex:none}
 .px-sign{margin-top:12px;font-size:14px;line-height:1.6;word-break:break-word}
 #profilePage .px-dashed{margin-top:12px;border:1px dashed var(--muted);background:transparent;color:var(--muted);font-size:13px;padding:5px 14px}
 .px-counts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}
@@ -363,6 +373,15 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 .px-row{display:flex;gap:34px;margin-top:8px;color:var(--muted);font-size:12.5px}
 .px-row button{display:inline-flex;align-items:center;gap:5px;border:none;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:2px 0;color:inherit;font-size:12.5px}
 .px-row button.liked{color:#f91880}
+.px-foot{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.px-rank{width:18px;text-align:center;font-size:15px;color:var(--muted)}
+.px-cover{width:44px;height:60px;flex:0 0 44px;border-radius:6px;overflow:hidden;background:var(--panel2);display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;line-height:1.3}
+.px-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.px-cover span{padding:3px}
+.px-foot-title{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.px-foot-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.px-foot-bar{height:3px;border-radius:2px;background:var(--line);margin-top:7px;overflow:hidden}
+.px-foot-bar i{display:block;height:100%;background:var(--text)}
 .px-empty{text-align:center;color:var(--muted);font-size:13px;padding:42px 20px}
 .profile-avatar-wrap{position:relative;width:80px;height:80px;margin:0 auto 12px;cursor:pointer}
 .profile-avatar-wrap img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid var(--gold);box-shadow:0 4px 12px rgba(0,0,0,0.25)}
@@ -683,8 +702,10 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 .sideDrawer.show{transform:translateX(0)}
 .sideDrawer h3{margin:0 0 14px;font:17px Georgia,serif}
 .sideDrawer .sd-close{float:right;border-radius:999px;padding:5px 11px}
-.chapterlist{display:grid;gap:6px}
+.chapterlist{display:grid;gap:0}
 .chapteritem{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:13px;transition:opacity .15s,color .15s}
+.sideDrawer .chapteritem{border:none;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:13px 4px}
+.sideDrawer .sd-close{border:none;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .chapteritem.read{color:var(--muted);opacity:.55;background:color-mix(in srgb,var(--panel) 85%,transparent)}
 .chapteritem.cur{border-color:var(--gold);color:var(--gold);opacity:1;font-weight:600;background:var(--panel2)}
 .chapteritem small{color:var(--muted);display:block;margin-top:2px;font-size:10.5px}
@@ -692,6 +713,10 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 .drawer.show{display:flex}
 .sheet{background:var(--panel);border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-height:84vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;transform:translateZ(0);border-top:1px solid var(--line)}
 .sheet h3{margin:0 0 14px;font-size:16px}
+.drawer.full .sheet{height:100%;max-height:none;border-radius:0;border:none;padding-top:0;transform:none}
+.drawer.full .sheet>.sectionhead{position:sticky;top:0;z-index:3;background:inherit;justify-content:flex-start;gap:14px;margin:0 -16px 8px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+.drawer.full .sheet>.sectionhead h3{margin:0;font-size:18px;font-weight:800}
+.drawer.full .sheet #closeSheet{order:-1;width:34px;height:34px;padding:0;border:none;border-radius:50%;box-shadow:none;background:var(--panel2);font-size:22px;line-height:1}
 .sheet button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .sheet button:not(.primary):not(.theme-mini-btn):not(.cs-send-btn){padding:4px 9px;font-size:11px;line-height:1.25;border-radius:999px}
 .sheet #closeSheet{padding:4px 11px;font-size:11.5px}
@@ -744,9 +769,9 @@ input[type=file]{display:none}
 <main>
  <div class="topline">
   <div>
-    <div class="eyebrow">YOUR PRIVATE LIBRARY</div>
+    <div class="eyebrow">A LIBRARY ONLY FOR YOU</div>
     <div class="heading">私人书库</div>
-    <div class="sub">ℐ 𝓌𝒶𝓈 𝑜𝓃𝓁𝓎 𝓉ℯ𝓂𝓅𝑜𝓇𝒶𝓇𝓎 𝓉𝑜 𝓎𝑜𝓊</div>
+    <div class="sub">𝓐𝓵𝓵 𝓸𝓯 𝓽𝓱𝓮𝓼𝓮 𝓪𝓻𝓮 𝓶𝓪𝓭𝓮 𝓫𝔂 𝓢𝓪𝓷𝓢𝓱𝓾𝓲</div>
   </div>
   <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
     <button class="ghost" id="mainThemeBtn" style="font-size:11.5px;padding:6px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px"><svg class="ico" id="mainThemeIco" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span id="mainThemeTxt">白间</span></button>
@@ -1474,10 +1499,27 @@ function loadCustomThemes(){
   }catch(e){}
 }
 function saveCustomThemes(){
-  try{ localStorage.setItem('moye_custom_themes_v1', JSON.stringify(customThemes)); }catch(e){}
+  try{ localStorage.setItem('moye_custom_themes_v1', JSON.stringify(customThemes)); return true; }
+  catch(e){ setTimeout(()=>toast('美化保存失败：内容过大，请缩小里面的图片'), 800); return false; }
 }
 
 /* 模块化主题解析器：支持 global / home / reader / dialog 四大模块，兼容旧版 JSON */
+/* CSS 可写成一个字符串，也可写成按行排列的数组 */
+function cssText(v){ return Array.isArray(v) ? v.filter(x=>typeof x==='string').join('\n') : (typeof v==='string' ? v : ''); }
+function cssAreas(obj){
+  const out={};
+  if(obj && typeof obj==='object' && !Array.isArray(obj)){
+    Object.entries(obj).forEach(([k,v])=>{ const t=cssText(v).trim(); if(t) out[k]=t; });
+  }
+  return out;
+}
+/* 读取美化文件：允许 // 与 /* 注释和多余的逗号（引号内的内容原样保留） */
+function parseThemeText(text){
+  const src=String(text).replace(/^\uFEFF/,'');
+  const noComment=src.replace(/("(?:\\.|[^"\\])*")|\/\/[^\n\r]*|\/\*[\s\S]*?\*\//g,(m,str)=>str||'');
+  const clean=noComment.replace(/("(?:\\.|[^"\\])*")|,(?=\s*[}\]])/g,(m,str)=>str||'');
+  return JSON.parse(clean);
+}
 function normalizeVariant(vRaw, fallbackMode){
   const v = (vRaw && typeof vRaw === 'object') ? vRaw : {};
   const isLight = fallbackMode === 'light';
@@ -1523,7 +1565,7 @@ function normalizeVariant(vRaw, fallbackMode){
   const dRaw = (v.dialog && typeof v.dialog === 'object') ? v.dialog : {};
 
   const extraCssParts = [];
-  if(typeof v.appCss === 'string' && v.appCss.trim()) extraCssParts.push(v.appCss);
+  if(cssText(v.appCss).trim()) extraCssParts.push(cssText(v.appCss));
   if(typeof v.extraCss === 'string' && v.extraCss.trim()) extraCssParts.push(v.extraCss);
   if(typeof srcGlobal.customCss === 'string' && srcGlobal.customCss.trim()) extraCssParts.push(srcGlobal.customCss);
   if(typeof srcHome.customCss === 'string' && srcHome.customCss.trim()) extraCssParts.push(srcHome.customCss);
@@ -1544,6 +1586,7 @@ function normalizeVariant(vRaw, fallbackMode){
     home: homeVars,
     appVars: Object.assign({}, globalVars, homeVars),
     appCss: extraCssParts.join('\n'),
+    css: cssAreas(v.css),
     reader: {
       bg: readerBg,
       text: readerText,
@@ -1551,7 +1594,7 @@ function normalizeVariant(vRaw, fallbackMode){
       sbGlass: typeof nRaw.sbGlass === 'string' && nRaw.sbGlass.trim() ? nRaw.sbGlass.trim() : (isLight ? 'rgba(252,250,245,0.75)' : 'rgba(22,24,26,0.72)'),
       sheetBg: typeof nRaw.sheetBg === 'string' && nRaw.sheetBg.trim() ? nRaw.sheetBg.trim() : (globalVars['--panel'] || (isLight ? '#f1ebe0' : '#1a1d20')),
       bubbleActBg: typeof nRaw.bubbleActBg === 'string' ? nRaw.bubbleActBg.trim() : '',
-      customCss: typeof nRaw.customCss === 'string' ? nRaw.customCss : ''
+      customCss: cssText(nRaw.customCss)
     },
     dialog: {
       bg: typeof dRaw.bg === 'string' && dRaw.bg.trim() ? dRaw.bg.trim() : readerBg,
@@ -1564,7 +1607,7 @@ function normalizeVariant(vRaw, fallbackMode){
       rightBorder: typeof dRaw.rightBorder === 'string' && dRaw.rightBorder.trim() ? dRaw.rightBorder.trim() : (isLight ? 'rgba(154,109,38,0.22)' : 'rgba(197,166,107,0.28)'),
       narration: typeof dRaw.narration === 'string' && dRaw.narration.trim() ? dRaw.narration.trim() : (globalVars['--muted'] || (isLight ? '#756b5e' : '#a69e90')),
       muted: typeof dRaw.muted === 'string' && dRaw.muted.trim() ? dRaw.muted.trim() : (globalVars['--muted'] || (isLight ? '#8c8275' : '#8f8c84')),
-      customCss: typeof dRaw.customCss === 'string' ? dRaw.customCss : ''
+      customCss: cssText(dRaw.customCss)
     }
   };
 }
@@ -1587,6 +1630,14 @@ function normalizeThemeObject(rawObj, customTitle=''){
       lightVariant = normalizeVariant({}, 'light');
     }
   }
+  /* 最外层的 css 对白间和夜间都生效 */
+  const shared = cssAreas(rawObj.css);
+  [nightVariant, lightVariant].forEach(variant => {
+    Object.entries(shared).forEach(([k, t]) => {
+      const own = variant.css?.[k];
+      (variant.css || (variant.css = {}))[k] = own && own !== t ? t + '\n' + own : t;
+    });
+  });
   return {
     id: 'theme-' + genId(),
     name: chosenName,
@@ -1612,7 +1663,7 @@ function applyThemeForCurrentMode(themeObj, showNotice=false, preserveUserSettin
   if(v){
     const mergedVars = Object.assign({}, v.global || {}, v.home || {});
     const varLines = Object.entries(mergedVars).map(([k,val])=>`${k}:${val};`).join('');
-    $('dynamic-theme-style').textContent = `:root,body.light-mode{${varLines}}\n${v.appCss || ''}`;
+    $('dynamic-theme-style').textContent = `:root,body.light-mode{${varLines}}\n${v.appCss || ''}\n${Object.values(v.css || {}).join('\n')}`;
 
     if(v.reader){
       settings.bubbleActBg = v.reader.bubbleActBg || '';
@@ -1720,15 +1771,14 @@ function openThemeLibrarySheet(){
         </div>
         <div class="theme-desc">${esc(t.desc)}</div>
         <div class="theme-actions">
-          <button class="ghost" data-prevtheme="${esc(t.id)}">${isPrev ? '取消预览' : '预览'}</button>
           <button class="${isAct ? '' : 'primary'}" data-applytheme="${esc(t.id)}">${isAct ? '重新应用' : '启用主题'}</button>
+          ${!t.builtin ? `<button class="ghost" data-renametheme="${esc(t.id)}">改名</button>` : ''}
           ${!t.builtin ? `<button class="ghost" data-deltheme="${esc(t.id)}" style="color:#e06c75">删除</button>` : ''}
         </div>
       </div>
     `;
   }).join('');
 
-  const defaultCustomName = pendingImportThemeObj?.name || '';
   showSheet('全局主题库', `
     <div style="display:flex;gap:6px;margin:2px 0 10px;flex-wrap:wrap">
       <button class="primary theme-mini-btn" id="pickThemeFileBtn" style="display:inline-flex;align-items:center;gap:5px"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg> 导入 JSON</button>
@@ -1751,10 +1801,8 @@ function openThemeLibrarySheet(){
       <b id="homeFogVal">${Math.round((homeWpCfg.fogOpacity ?? 0.72)*100)}%</b>
     </div>
     <div style="margin:10px 0 12px">
-      <input type="text" class="theme-name-input" id="customThemeNameInput" value="${esc(defaultCustomName)}" placeholder="主题名称（同步主页面 / 普通阅读 / 对话阅读配色）" maxlength="30">
-      <textarea class="theme-json-box" id="pasteThemeJson" placeholder="粘贴全局主题 JSON，或点上方「导入 JSON」后预览/保存..."></textarea>
+      <textarea class="theme-json-box" id="pasteThemeJson" placeholder="粘贴全局主题 JSON，或点上方「导入 JSON」后保存..."></textarea>
       <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:6px">
-        <button class="theme-mini-btn" id="previewPastedThemeBtn">预览效果</button>
         <button class="primary theme-mini-btn" id="importPastedThemeBtn">保存并启用</button>
       </div>
     </div>
@@ -1857,26 +1905,12 @@ function openThemeLibrarySheet(){
     URL.revokeObjectURL(url);
     toast('已导出全局主题 JSON');
   };
-  $('previewPastedThemeBtn').onclick = () => {
-    const customTitle = $('customThemeNameInput').value.trim();
-    const raw = $('pasteThemeJson').value.trim();
-    try{
-      const sourceObj = raw ? JSON.parse(raw) : pendingImportThemeObj;
-      if(!sourceObj) return toast('请先选择 JSON 文件或粘贴 JSON');
-      const item = normalizeThemeObject(sourceObj, customTitle || '临时预览主题');
-      applyThemeForCurrentMode(item, true, true, true);
-      openThemeLibrarySheet();
-    }catch(err){
-      toast('预览失败：' + err.message);
-    }
-  };
   $('importPastedThemeBtn').onclick = () => {
-    const customTitle = $('customThemeNameInput').value.trim();
     const raw = $('pasteThemeJson').value.trim();
     try{
-      const sourceObj = raw ? JSON.parse(raw) : pendingImportThemeObj;
+      const sourceObj = raw ? parseThemeText(raw) : pendingImportThemeObj;
       if(!sourceObj) return toast('请先选择 JSON 文件或粘贴 JSON');
-      const item = normalizeThemeObject(sourceObj, customTitle);
+      const item = normalizeThemeObject(sourceObj);
       customThemes.unshift(item);
       pendingImportThemeObj = null;
       previewThemeObj = null;
@@ -1887,19 +1921,16 @@ function openThemeLibrarySheet(){
       toast('保存失败：' + err.message);
     }
   };
-  document.querySelectorAll('[data-prevtheme]').forEach(btn => {
+  document.querySelectorAll('[data-renametheme]').forEach(btn => {
     btn.onclick = () => {
-      vibrate(15);
-      const tid = btn.dataset.prevtheme;
-      if(previewThemeObj && previewThemeObj.id === tid){
-        previewThemeObj = null;
-        applyThemeForCurrentMode(getActiveThemeObj(), false, true, false);
-        toast('已退出预览');
-      }else{
-        const found = getAllThemes().find(x => x.id === tid);
-        if(found) applyThemeForCurrentMode(found, true, true, true);
-      }
+      const theme = customThemes.find(x => x.id === btn.dataset.renametheme);
+      if(!theme) return;
+      const name = (prompt('修改美化名称', theme.name) || '').trim().slice(0, 30);
+      if(!name) return;
+      theme.name = name;
+      saveCustomThemes();
       openThemeLibrarySheet();
+      toast('名称已修改');
     };
   });
   document.querySelectorAll('[data-applytheme]').forEach(btn => {
@@ -1936,14 +1967,14 @@ $('themeFileInput').onchange = async e => {
   if(!f) return;
   try{
     const txt = await f.text();
-    const parsed = JSON.parse(txt);
+    const parsed = parseThemeText(txt);
     const baseName = f.name.replace(/\.json$/i, '');
     const suggestedName = String(parsed.name || parsed.title || baseName || '导入主题').trim();
+    if(!parsed.name) parsed.name = suggestedName;
     pendingImportThemeObj = parsed;
     if(!$('drawer').classList.contains('show')) openThemeLibrarySheet();
-    if($('customThemeNameInput')) $('customThemeNameInput').value = suggestedName;
-    if($('pasteThemeJson')) $('pasteThemeJson').value = JSON.stringify(parsed, null, 2);
-    toast('已载入 JSON，可点“预览效果”或“保存并启用”');
+    if($('pasteThemeJson')) $('pasteThemeJson').value = txt;
+    toast('已载入 JSON，点“保存并启用”即可');
   }catch(err){
     toast('主题文件解析失败：' + err.message);
   }
@@ -1951,11 +1982,18 @@ $('themeFileInput').onchange = async e => {
 
 /* 用户个人资料系统 */
 let userProfile = {
-  nickname: '书友_' + Math.floor(1000 + Math.random()*9000),
+  nickname: 'user',
   avatar: '',
-  sign: '',
-  gender: 'secret'
+  sign: ''
 };
+/* 旧的默认昵称“书友_数字”改为 user；记下旧名，以前发的段评仍算自己的 */
+function migrateNickname(){
+  if(!/^书友_\d+$/.test(userProfile.nickname||'')) return;
+  userProfile.oldNames=[...(userProfile.oldNames||[]), userProfile.nickname];
+  userProfile.nickname='user';
+  saveUserProfile();
+}
+function isMyComment(author){ return !author || author===userProfile.nickname || (userProfile.oldNames||[]).includes(author); }
 function loadUserProfile(){
   try{
     const raw = localStorage.getItem(USER_PROFILE_KEY);
@@ -1966,6 +2004,7 @@ function loadUserProfile(){
       saveUserProfile();
     }
   }catch(e){}
+  migrateNickname();
   renderProfileFloatBtn();
 }
 function saveUserProfile(){
@@ -2011,14 +2050,30 @@ const PX_ICON={
   heart:'<path d="M12 20s-7.500-4.600-9-9A5 5 0 0 1 12 7a5 5 0 0 1 9 4c-1.500 4.400-9 9-9 9z"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'
 };
-function pxIcon(k){ return `<svg class="ico" viewBox="0 0 24 24">${PX_ICON[k]}</svg>`; }
-function pxAvatar(src,name){ return `<div class="px-ava">${src?`<img src="${esc(src)}" alt="">`:esc(Array.from(name||'我')[0])}</div>`; }
+function pxIcon(k){ return `<svg class="ico ico-${k}" viewBox="0 0 24 24">${PX_ICON[k]}</svg>`; }
+const PERSON_SVG='<svg class="px-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
+const VERIFIED_SVG='<svg class="px-verified" viewBox="0 0 24 24" aria-hidden="true"><g fill="#4a99e9"><circle cx="12" cy="12" r="8"/>'+[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${(12+6.8*Math.cos(i*Math.PI/4)).toFixed(2)}" cy="${(12+6.8*Math.sin(i*Math.PI/4)).toFixed(2)}" r="4"/>`).join('')+'</g><path d="M7.8 12.3l2.9 2.9 5.5-5.8" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function pxAvatar(src){ return `<div class="px-ava">${src?`<img src="${esc(src)}" alt="">`:PERSON_SVG}</div>`; }
 function commentKey(c){ return c.id || ('bm-' + (c.date || '')); }
 let profileTab='posts';
+/* 阅读足迹：按累计阅读时长排列读过的书 */
+function footprintHtml(){
+  const list=books.filter(b=>(b.readTime||0)>0||b.lastRead>0).sort((a,b)=>(b.readTime||0)-(a.readTime||0));
+  if(!list.length) return '<div class="px-empty">还没有阅读足迹</div>';
+  return list.map((b,i)=>`<div class="px-foot" data-open="${esc(b.id)}">
+    <b class="px-rank">${i+1}</b>
+    <div class="px-cover">${b.cover?`<img src="${esc(b.cover)}" alt="">`:`<span>${esc(Array.from(b.title).slice(0,4).join(''))}</span>`}</div>
+    <div class="px-main">
+      <div class="px-foot-title">${esc(b.title)}</div>
+      <div class="px-foot-sub">读了 ${formatReadTime(b.readTime||0)} · 进度 ${Math.round((b.progress||0)*100)}% · 段评 ${(b.bookmarks||[]).length}</div>
+      <div class="px-foot-bar"><i style="width:${Math.round((b.progress||0)*100)}%"></i></div>
+    </div>
+  </div>`).join('');
+}
 function ensureProfileFields(){
   let changed=false;
   if(!userProfile.handle){ userProfile.handle='reader'+Math.floor(10000+Math.random()*89999); changed=true; }
-  if(!userProfile.joined){ userProfile.joined=Math.min(Date.now(),...books.map(b=>b.created||Date.now())); changed=true; }
+  if(!userProfile.joined){ userProfile.joined=Date.now(); changed=true; }
   if(changed) saveUserProfile();
 }
 function openUserProfileSheet(){
@@ -2034,14 +2089,14 @@ function renderProfilePage(){
   const posts=[];
   books.forEach(b=>(b.bookmarks||[]).forEach(bm=>posts.push({book:b,bm})));
   posts.sort((a,b)=>(b.bm.date||0)-(a.bm.date||0));
-  const shown=profileTab==='likes'?posts.filter(x=>x.bm.liked):posts;
+  const shown=posts;
   const u=userProfile, joined=new Date(u.joined);
   const birth=u.birthday?u.birthday.split('-'):null;
   const postsHtml=shown.length?shown.map(({book,bm})=>{
-    const mine=!bm.author||bm.author===u.nickname;
-    const author=bm.author||u.nickname;
+    const mine=isMyComment(bm.author);
+    const author=mine?u.nickname:bm.author;
     return `<div class="px-post" data-book="${esc(book.id)}" data-cid="${esc(commentKey(bm))}">
-      ${pxAvatar(mine?u.avatar:bm.avatar,author)}
+      ${pxAvatar(mine?u.avatar:bm.avatar)}
       <div class="px-main">
         <div class="px-head"><b>${esc(author)}</b><span>${mine?'@'+esc(u.handle)+' · ':''}${bm.date?new Date(bm.date).toLocaleDateString():''}</span></div>
         <div class="px-text">${esc(bm.note||'')}</div>
@@ -2053,17 +2108,17 @@ function renderProfilePage(){
         </div>
       </div>
     </div>`;
-  }).join(''):`<div class="px-empty">${profileTab==='likes'?'还没有赞过的段评':'还没有在书中发表过段评'}</div>`;
+  }).join(''):'<div class="px-empty">还没有在书中发表过段评</div>';
   $('profilePage').innerHTML=`
     <div class="px-banner" id="pxBanner" ${u.banner?`style="background-image:url(${esc(u.banner)})"`:''}><button class="px-back" id="pxBack" aria-label="返回">‹</button></div>
     <div class="px-body">
-      <div class="px-avatar" id="pxAvatarBtn">${u.avatar?`<img src="${esc(u.avatar)}" alt="">`:esc(Array.from(u.nickname)[0])}</div>
-      <div class="px-name">${esc(u.nickname)}<span class="px-badge">✓ 认证书友</span></div>
+      <div class="px-avatar" id="pxAvatarBtn">${u.avatar?`<img src="${esc(u.avatar)}" alt="">`:PERSON_SVG}</div>
+      <div class="px-name">${esc(u.nickname)}<span class="px-badge">${VERIFIED_SVG}通过认证</span></div>
       <div class="px-muted">@${esc(u.handle)}</div>
       <div class="px-meta px-muted">
-        ${u.location?`<span>${pxIcon('pin')}${esc(u.location)}</span>`:''}
-        ${birth?`<span>${pxIcon('cake')}生于 ${+birth[0]}年${+birth[1]}月${+birth[2]}日</span>`:''}
-        <span>${pxIcon('cal')}加入于 ${joined.getFullYear()}年${joined.getMonth()+1}月</span>
+        ${u.location?`<span class="px-loc">${pxIcon('pin')}<em>${esc(u.location)}</em></span>`:''}
+        ${birth?`<span>${pxIcon('cake')}生于${+birth[0]}年${+birth[1]}月${+birth[2]}日</span>`:''}
+        <span>${pxIcon('cal')}加入于${joined.getFullYear()}年${joined.getMonth()+1}月</span>
       </div>
       ${u.sign?`<div class="px-sign">${esc(u.sign)}</div>`:'<button class="px-dashed" id="pxAddSign">＋ 个性签名</button>'}
       <div class="px-counts px-muted">
@@ -2075,9 +2130,9 @@ function renderProfilePage(){
     </div>
     <div class="px-tabs">
       <button data-tab="posts" class="${profileTab==='posts'?'on':''}"><span>我的段评</span></button>
-      <button data-tab="likes" class="${profileTab==='likes'?'on':''}"><span>赞过</span></button>
+      <button data-tab="footprint" class="${profileTab==='footprint'?'on':''}"><span>阅读足迹</span></button>
     </div>
-    <div>${postsHtml}</div>
+    <div class="px-feed">${profileTab==='footprint'?footprintHtml():postsHtml}</div>
     <div style="height:calc(40px + env(safe-area-inset-bottom))"></div>`;
   $('pxBack').onclick=()=>{ vibrate(15); closeProfilePage(); };
   $('pxBanner').onclick=e=>{ if(!e.target.closest('#pxBack')) $('bannerInput').click(); };
@@ -2097,6 +2152,7 @@ function renderProfilePage(){
     renderProfilePage();
     $('profilePage').scrollTop=y;
   });
+  $('profilePage').querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>{ vibrate(15); closeProfilePage(); openBook(el.dataset.open); });
   $('profilePage').querySelectorAll('.px-post').forEach(el=>el.onclick=async e=>{
     const book=books.find(b=>b.id===el.dataset.book);
     const bm=book?.bookmarks?.find(x=>commentKey(x)===el.dataset.cid);
@@ -2144,11 +2200,6 @@ function openProfileEditor(){
     <div class="field">用户名 @ <input type="text" id="profHandle" ${input} value="${esc(u.handle)}" maxlength="24"></div>
     <div class="field">所在地 <input type="text" id="profLocation" ${input} value="${esc(u.location||'')}" placeholder="选填" maxlength="24"></div>
     <div class="field">生日 <input type="date" id="profBirthday" ${input} value="${esc(u.birthday||'')}"></div>
-    <div class="field">性别 <select id="profGender" ${input}>
-        <option value="secret" ${u.gender==='secret'?'selected':''}>保密</option>
-        <option value="male" ${u.gender==='male'?'selected':''}>男</option>
-        <option value="female" ${u.gender==='female'?'selected':''}>女</option>
-    </select></div>
     <div class="field">个性签名 <input type="text" id="profSign" ${input} value="${esc(u.sign||'')}" placeholder="选填" maxlength="100"></div>
     <div class="field">背景横幅 <div style="display:flex;gap:6px">${u.banner?'<button id="profClearBanner">移除</button>':''}<button id="profSetBanner">导入</button></div></div>
     <button class="primary" id="saveProfBtn" style="width:100%;margin-top:16px">保存</button>
@@ -2171,7 +2222,6 @@ function openProfileEditor(){
     userProfile.handle=$('profHandle').value.trim().replace(/^@+/,'')||userProfile.handle;
     userProfile.location=$('profLocation').value.trim();
     userProfile.birthday=$('profBirthday').value;
-    userProfile.gender=$('profGender').value;
     userProfile.sign=$('profSign').value.trim();
     saveUserProfile();
     renderProfilePage();
@@ -2837,7 +2887,7 @@ $('bottomBackupBtn').onclick=()=>{
   vibrate(15);
   showSheet('数据备份与迁移', `
     <div style="padding:8px 0;line-height:1.6;font-size:12.5px;color:var(--muted)">
-      完整导出全部藏书、普通与对话双模式独立阅读位置、段评标签、全局主题、主页面与阅读页两套壁纸遮罩及字体资源，支持旧版备份兼容恢复！
+      完整导出：全部藏书与封面、两种模式的阅读进度、段评与点赞、每本书的角色和头像、个人资料（头像与横幅）、阅读设置、导入的美化、主页面与阅读页壁纸、字体。支持旧版备份兼容恢复。
     </div>
     <div style="display:flex;gap:8px;margin-top:12px">
       <button class="primary" id="doExportBtn" style="flex:1">导出完整备份</button>
@@ -2857,7 +2907,7 @@ $('bottomBackupBtn').onclick=()=>{
       ]);
       const backup = {
         format:'moye-reader-backup',
-        version:4,
+        version:5,
         exportedAt:new Date().toISOString(),
         books:all,
         settings,
@@ -2931,6 +2981,7 @@ $('backupInput').onchange=async(e)=>{
       if(payload.userProfile && typeof payload.userProfile==='object'){
         userProfile = Object.assign({}, userProfile, payload.userProfile);
         saveUserProfile();
+        migrateNickname();
       }
       if(Array.isArray(payload.customThemes)){
         const normalizedList = payload.customThemes.map(t => t.variants ? t : normalizeThemeObject(t, t.name));
@@ -3043,13 +3094,13 @@ function renderCommentList(){
   }
   $('csList').innerHTML = comments.map(c => {
     const cid = c.id || ('bm-' + (c.date || Date.now()));
-    const authorName = c.author || userProfile.nickname || '我';
-    const mine = authorName === userProfile.nickname;
+    const mine = isMyComment(c.author);
+    const authorName = mine ? (userProfile.nickname || '我') : c.author;
     const avatarUrl = mine ? userProfile.avatar : c.avatar;
     const timeStr = c.date ? new Date(c.date).toLocaleDateString() : '刚刚';
     return `
       <div class="px-post cs-item" data-cid="${esc(cid)}">
-        ${pxAvatar(avatarUrl, authorName)}
+        ${pxAvatar(avatarUrl)}
         <div class="px-main">
           <div class="px-head"><b>${esc(authorName)}</b><span>${mine && userProfile.handle ? '@' + esc(userProfile.handle) + ' · ' : ''}${esc(timeStr)}</span></div>
           <div class="px-text">${esc(c.note || '')}</div>
@@ -3385,6 +3436,12 @@ function refreshDialogAvatars(){
 function rebuildDialogView(){
   if(dialogMode){ captureDialogPosition(); jumpDialogToPosition(current.dialogPosition); }
 }
+function renderRightAvatar(){
+  const btn=$('setRightAvatar');
+  if(!btn||!current) return;
+  const name=splitNames(current.rightSpeaker)[0];
+  btn.innerHTML=current.dialogAvatarRight?`<img src="${esc(current.dialogAvatarRight)}" alt="">`:(name?esc(surnameOf(name)):'＋');
+}
 function renderCastList(){
   const box=$('castList');
   if(!box||!current) return;
@@ -3434,8 +3491,8 @@ $('dialogAvatarInput').onchange=e=>{
     if(target==='right') book.dialogAvatarRight=dataUrl; else target.avatar=dataUrl;
     if(await putBook(book)===false) return toast('头像保存失败，存储空间不足');
     refreshDialogAvatars();
-    if(target==='right') $('toolSetting').click(); else renderCastList();
-    toast('头像已设置（仅本书）');
+    if(target==='right') renderRightAvatar(); else renderCastList();
+    toast('头像已设置');
   });
 };
 function captureNormalPosition(){
@@ -4338,6 +4395,12 @@ function closeReader(){
 function showSheet(title,html){
   $('sheetTitle').textContent=title;$('sheetBody').innerHTML=html;
   $('closeSheet').style.display = '';
+  const full = title === '全局主题库' || title === '阅读设置';
+  if($('drawer').classList.contains('full') !== full) document.querySelector('.sheet').scrollTop = 0;
+  $('drawer').classList.toggle('full', full);
+  $('closeSheet').textContent = full ? '‹' : '完成';
+  $('closeSheet').style.display = title === '编辑个人资料' ? 'none' : '';
+  $('drawer').dataset.page = ({'阅读设置':'settings','全局主题库':'themes','编辑个人资料':'profile-edit','阅读历史':'history','数据备份与迁移':'backup'})[title] || 'other';
   $('drawer').classList.add('show');
   clearTimeout(uiTimer);
 }
@@ -4439,10 +4502,16 @@ $('toolSetting').onclick=async()=>{
  <div class="field">气泡上下间距 <input id="dGapRange" type="range" min="6" max="24" step="1" value="${settings.dialogItemGap||12}"><b id="dGapVal">${settings.dialogItemGap||12}px</b></div>
  <div class="field">气泡圆角弧度 <input id="dRadiusRange" type="range" min="6" max="24" step="1" value="${settings.dialogRadius||15}"><b id="dRadiusVal">${settings.dialogRadius||15}px</b></div>
  <div class="field">头像形状 <div style="display:flex;gap:6px"><button data-avatar-shape="circle" class="${settings.dialogAvatarShape!=='square'?'primary':''}">圆形</button><button data-avatar-shape="square" class="${settings.dialogAvatarShape==='square'?'primary':''}">方形</button></div></div>
- <div class="field">右侧头像（本书） <div style="display:flex;gap:6px">${current.dialogAvatarRight?'<button id="clearRightAvatar">移除</button>':''}<button id="setRightAvatar">${current.dialogAvatarRight?'更换':'＋ 导入'}</button></div></div>
- <div class="field">右侧人物（本书） <input id="dRightName" type="text" class="theme-name-input" style="width:150px;margin:0" value="${esc(current.rightSpeaker||'')}" placeholder="填名字，留空则交替"></div>
  <div class="field" style="display:block">
-   <div style="display:flex;justify-content:space-between;align-items:center"><span>左侧群像角色（本书）</span><button id="addCast">＋ 添加角色</button></div>
+   <div>右侧角色</div>
+   <div class="cast-row">
+     <button id="clearRight">删除</button>
+     <input id="dRightName" type="text" class="theme-name-input" style="text-align:right" value="${esc(current.rightSpeaker||'')}" placeholder="角色名，留空则左右交替">
+     <button class="cast-avatar" id="setRightAvatar" title="导入头像"></button>
+   </div>
+ </div>
+ <div class="field" style="display:block">
+   <div style="display:flex;justify-content:space-between;align-items:center"><span>左侧角色</span><button id="addCast">＋ 添加角色</button></div>
    <div id="castList"></div>
  </div>
  <div class="field" style="display:block">
@@ -4475,11 +4544,15 @@ $('toolSetting').onclick=async()=>{
  $('dRadiusRange').oninput=e=>{settings.dialogRadius=+e.target.value;$('dRadiusVal').textContent=settings.dialogRadius+'px';applyDialogTheme();saveSettings()};
 
  $('setRightAvatar').onclick=()=>{ pendingAvatarTarget='right'; $('dialogAvatarInput').click(); };
- if($('clearRightAvatar')) $('clearRightAvatar').onclick=()=>{
+ renderRightAvatar();
+ $('clearRight').onclick=()=>{
    delete current.dialogAvatarRight;
+   current.rightSpeaker='';
+   $('dRightName').value='';
    putBook(current).catch(()=>{});
+   renderRightAvatar();
+   rebuildDialogView();
    refreshDialogAvatars();
-   $('toolSetting').click();
  };
  $('addCast').onclick=()=>{
    (current.dialogCast||(current.dialogCast=[])).push({names:'',avatar:''});
@@ -4499,6 +4572,7 @@ $('toolSetting').onclick=async()=>{
  $('dRightName').onchange=e=>{
    if(!current) return;
    current.rightSpeaker=e.target.value.trim();
+   renderRightAvatar();
    if(dialogMode){
      captureDialogPosition();
      jumpDialogToPosition(current.dialogPosition);
@@ -4699,7 +4773,7 @@ function applyFontToDoc(dataUrl, fontName){
 }
 $('fontInput').onchange=async e=>{
   const f=e.target.files[0]; e.target.value=''; if(!f)return;
-  if(f.size > 15 * 1024 * 1024) return toast('字体文件过大，请控制在15MB以内');
+  if(f.size > 30 * 1024 * 1024) return toast('字体文件过大，请控制在30MB以内');
   toast('正在加载字体...');
   const reader=new FileReader();
   reader.onload=async ev=>{
