@@ -26,7 +26,7 @@
   --lineheight:1.95;
   --para:1.05em;
   --cover-bg:linear-gradient(145deg,#2c3236,#15181a);
-  --cover-border:#c5a66b;
+--cover-border:#c5a66b;
   --cover-text:#d4bd8e;
   --cover-author:#9c8861;
   --glass-bg:rgba(255,255,255,0.06);
@@ -61,7 +61,7 @@ body.light-mode{
   --cover-border:#9b6e28;
   --cover-text:#5a3e14;
   --cover-author:#7d6239;
-  --glass-bg:rgba(255,255,255,0.48);
+--glass-bg:rgba(255,255,255,0.48);
   --glass-border:rgba(255,255,255,0.72);
   --glass-shadow:inset 0 1px 0 rgba(255,255,255,0.85),0 4px 12px rgba(90,70,40,0.12);
   --dialog-left-bubble:#ffffff;
@@ -77,7 +77,7 @@ body.light-mode{
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%;margin:0;padding:0;touch-action:pan-x pan-y}
-/* iOS 26 桌面应用：页面不足一屏高时系统会少给状态栏那么高的可视区域，需让根元素至少一屏高 */
+/*  standalone 模式根元素高度补偿 */
 html.standalone{position:static;inset:auto;height:100%;min-height:min(100lvh,calc(100% + env(safe-area-inset-top)))}
 body{background:var(--bg);color:var(--text);font-family:var(--global-font,system-ui,-apple-system,"Noto Sans SC",sans-serif);transition:background .2s,color .2s;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
 button,input,select,textarea{font:inherit}
@@ -111,9 +111,10 @@ header{height:calc(52px + env(safe-area-inset-top));display:flex;align-items:cen
 .toolbar button{font-size:12px;padding:7px 13px;white-space:nowrap}
 main{position:relative;z-index:2;padding:16px 12px 90px}
 .topline{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:16px;padding:0 2px}
+.topline>div{min-width:0}
 .eyebrow{color:var(--gold);font-size:10px;letter-spacing:1.5px}
 .heading{font:23px Georgia,serif;margin:4px 0}
-.sub{color:var(--muted);font-size:12px}
+.sub{color:var(--muted);font-size:clamp(9px,3.4vw,12px);white-space:nowrap;letter-spacing:.2px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .panel{background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);border-radius:14px;padding:12px 10px;margin-bottom:16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:0 2px;flex-wrap:wrap;gap:6px}
 .sectionhead h2{font:17px Georgia,serif;margin:0}
@@ -233,7 +234,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 .moye-watermark{
   position:fixed;
   left:50%;
-  bottom:calc(8px + env(safe-area-inset-bottom));
+bottom:calc(8px + env(safe-area-inset-bottom));
   transform:translateX(-50%);
   font-size:11px;
   letter-spacing:1px;
@@ -293,7 +294,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
   font-size:11.5px;
   border-radius:999px;
   background:var(--glass-bg);
-  border:1px solid var(--glass-border);
+border:1px solid var(--glass-border);
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
   box-shadow:var(--glass-shadow);
@@ -313,7 +314,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
   right:18px;
   bottom:calc(28px + env(safe-area-inset-bottom));
   width:52px;
-  height:52px;
+height:52px;
   border-radius:50%;
   background:var(--panel);
   border:2.5px solid var(--gold);
@@ -335,12 +336,13 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 #profilePage.show{display:block}
 #profilePage button{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
 .px-banner{height:calc(104px + env(safe-area-inset-top));background:var(--line) center/cover no-repeat;position:relative}
-#profilePage .px-back{position:absolute;left:12px;top:calc(10px + env(safe-area-inset-top));width:34px;height:34px;padding:0;border:none;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1}
+#profilePage .px-back{position:absolute;left:12px;top:calc(10px + env(safe-area-inset-top));width:34px;height:34px;padding:0;border:1px solid var(--glass-border);border-radius:50%;background:var(--glass-bg);color:var(--text);font-size:22px;line-height:1;backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%)}
 .px-body{padding:0 16px}
 .px-avatar{width:88px;height:88px;border-radius:50%;margin-top:-34px;position:relative;border:4px solid var(--bg);background:var(--panel2);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
 .px-avatar img,.px-ava img{width:100%;height:100%;object-fit:cover;display:block}
 .px-name{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:22px;font-weight:800}
-.px-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border:1.5px solid color-mix(in srgb,var(--text) 20%,transparent);border-radius:999px;padding:4px 13px 4px 11px}
+.px-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;border:1px solid color-mix(in srgb,var(--text) 20%,transparent);border-radius:999px;padding:2.5px 10px 2.5px 8px}
+.px-badge .px-verified{width:13px;height:13px}
 .px-muted{color:var(--muted);font-size:14px}
 .px-meta{display:flex;flex-wrap:nowrap;white-space:nowrap;gap:10px;margin-top:12px;font-size:12px}
 .px-meta span{display:inline-flex;align-items:center;gap:3px;flex:none}
@@ -401,7 +403,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 .hci-book{color:var(--gold);font-weight:600;font-size:12px}
 .hci-quote{background:rgba(0,0,0,0.1);padding:4px 8px;border-radius:4px;font-size:11.5px;color:var(--muted);margin-bottom:6px;border-left:2px solid var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hci-text{font-size:12.5px;color:var(--text);line-height:1.5}
-/* @三水 · 阅读器全屏（普通小说与对话小说共用独立阅读壁纸与遮罩，与主页面壁纸完全隔离） */
+/* 阅读器全屏：壁纸遮罩与主页面隔离 */
 .reader{
   display:none;
   position:fixed;
@@ -416,7 +418,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
   overscroll-behavior-y:none;
   background-color:var(--reader-bg, #16181a);
   color:var(--reader-text, #e3dccb);
-  background-size:cover!important;
+background-size:cover!important;
   background-position:center center!important;
   background-repeat:no-repeat!important;
   overflow-anchor:none;
@@ -454,6 +456,9 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
   transition:background .25s,color .25s;
 }
 .reader-status-bar span{overflow:hidden;text-overflow:ellipsis}
+.reader-status-bar #statusBarTitle{flex:1 1 auto;min-width:0}
+.reader-status-bar #statusBarRight{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;overflow:visible}
+.sb-batt{flex:0 0 auto}
 .ico{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:-2px}
 .tts-controls .ico{width:16px;height:16px}
 .tts-controls button.main-play .ico{width:20px;height:20px}
@@ -465,7 +470,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 .sb-batt .chg{position:relative;z-index:1;width:7.5px;height:7.5px;margin-left:2px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .sb-batt.low .fill{background:#e0685c;opacity:.55}
 .article-stream{position:relative;z-index:37;min-height:100dvh}
-/* 对话式小说统一呈现层：严格锁定气泡宽度、内边距与左右安全距，段评开关绝不影响气泡尺寸/位置 */
+/* 对话气泡布局锁定 */
 #dialogStream{
   display:none;
   position:relative;
@@ -504,7 +509,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
   display:flex;
   align-items:flex-end;
   margin:var(--dialog-item-gap,12px) 0;
-  width:100%;
+width:100%;
   box-sizing:border-box;
 }
 .dialog-item.left,.dialog-item.right{align-items:flex-start;gap:8px}
@@ -535,7 +540,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
   word-break:break-word;
   position:relative;
 }
-/* 气泡盒模型与段评徽标完全解耦：无论段评开启或关闭，气泡尺寸、位置、内边距零变化 */
+/* 气泡与段评徽标解耦 */
 .dialog-message-wrap{
   position:relative;
   max-width:min(var(--dialog-bubble-max-w,76%), calc(100% - 86px));
@@ -552,7 +557,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
   font-size:1em;
   background:var(--dialog-left-bubble);
   color:var(--dialog-left-text);
-  border:1px solid var(--dialog-left-border, rgba(128,128,128,0.14));
+border:1px solid var(--dialog-left-border, rgba(128,128,128,0.14));
   line-height:1.72;
   letter-spacing:0.015em;
   white-space:pre-wrap;
@@ -567,7 +572,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
   color:var(--dialog-right-text);
   border-color:var(--dialog-right-border, rgba(128,128,128,0.14));
 }
-/* 对话模式段评：左气泡放在右下外侧，右气泡放在左下外侧，不压气泡和头像 */
+/* 对话段评定位 */
 .dialog-review{
   position:absolute;
   left:calc(100% + 4px);
@@ -584,7 +589,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 .dialog-item.narration .dialog-review{
   position:absolute;
   left:auto;
-  right:0;
+right:0;
   top:calc(100% + 3px);
   bottom:auto;
   display:inline-flex;
@@ -602,7 +607,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 .chapter-block p.tts-active,.dialog-item.tts-active .dialog-bubble,.dialog-item.narration.tts-active{background:rgba(197,166,107,.25)!important;border-radius:6px}
 .chapter-divider{text-align:center;padding:36px 0 10px;color:var(--gold);font-size:12px;opacity:.8;display:flex;align-items:center;justify-content:center;gap:12px}
 .chapter-divider:before,.chapter-divider:after{content:"";width:40px;height:1px;background:var(--gold);opacity:.4}
-/* @三水 · 段评气泡（严格不改变正文段落宽高与行框高度） */
+/* 段评气泡 */
 .para-bubble{
   display:inline-flex;
   align-items:center;
@@ -666,10 +671,12 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 .cs-send-btn{background:var(--gold);color:#171717;font-weight:700;font-size:12px;padding:7px 16px;border-radius:999px;flex-shrink:0}
 .cs-send-btn:disabled{opacity:.4;cursor:default}
 /* @三水 · 悬浮阅读菜单栏 */
-.readerTop{position:fixed;top:0;left:0;right:0;z-index:42;display:flex;align-items:center;gap:6px;padding:calc(4px + env(safe-area-inset-top)) 12px 10px;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid rgba(128,128,128,0.16);border-radius:0;transition:transform .25s ease,background .25s}
+.readerTop{position:fixed;top:0;left:0;right:0;z-index:42;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:calc(4px + env(safe-area-inset-top)) 12px 10px;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid rgba(128,128,128,0.16);border-radius:0;transition:transform .25s ease,background .25s}
 .readerTop.hide{transform:translateY(-100%)}
-.readerTop button{padding:6px 10px;border-radius:0;background:transparent;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
-.readerTop .rt-title{flex:1;text-align:center;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.readerTop button{flex:0 0 auto;width:34px;padding:6px 8px;border-radius:0;background:transparent;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+.rt-actions{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+.rt-actions button{width:34px}
+.readerTop .rt-title{position:absolute;left:50%;transform:translateX(-50%);max-width:46%;text-align:center;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;pointer-events:none}
 .readerBottom{position:fixed;left:0;right:0;bottom:0;z-index:42;backdrop-filter:none;-webkit-backdrop-filter:none;border-top:1px solid rgba(128,128,128,0.16);border-radius:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));transition:transform .25s ease,background .25s}
 .readerBottom.hide{transform:translateY(100%)}
 .bb-row{display:flex;align-items:center;gap:8px}
@@ -704,7 +711,7 @@ main{position:relative;z-index:2;padding:16px 12px 90px}
 .sideDrawer .sd-close{float:right;border-radius:999px;padding:5px 11px}
 .chapterlist{display:grid;gap:0}
 .chapteritem{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:13px;transition:opacity .15s,color .15s}
-.sideDrawer .chapteritem{border:none;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:13px 4px}
+.sideDrawer .chapteritem{border:none;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:13px 4px}
 .sideDrawer .sd-close{border:none;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .chapteritem.read{color:var(--muted);opacity:.55;background:color-mix(in srgb,var(--panel) 85%,transparent)}
 .chapteritem.cur{border-color:var(--gold);color:var(--gold);opacity:1;font-weight:600;background:var(--panel2)}
@@ -775,7 +782,7 @@ input[type=file]{display:none}
   </div>
   <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
     <button class="ghost" id="mainThemeBtn" style="font-size:11.5px;padding:6px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px"><svg class="ico" id="mainThemeIco" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span id="mainThemeTxt">白间</span></button>
-    <button class="ghost" id="historyBtn" style="font-size:11.5px;padding:6px 12px;border-radius:999px">历史</button>
+<button class="ghost" id="historyBtn" style="font-size:11.5px;padding:6px 12px;border-radius:999px">历史</button>
   </div>
  </div>
  <section class="panel">
@@ -810,7 +817,7 @@ input[type=file]{display:none}
   <h3 style="justify-content:center;display:flex;align-items:center;gap:8px"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> 正在批量导入书籍...</h3>
   <div style="margin:14px 0 6px;font-size:12.5px;color:var(--text)" id="importProgressText">正在处理 (0/0)</div>
   <div style="height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin:10px 0;border:1px solid var(--line)">
-    <div id="importProgressBar" style="height:100%;width:0;background:var(--gold);transition:width .15s"></div>
+<div id="importProgressBar" style="height:100%;width:0;background:var(--gold);transition:width .15s"></div>
   </div>
   <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="importCurrentFile">准备中...</div>
  </div>
@@ -827,8 +834,8 @@ input[type=file]{display:none}
 <div class="reader" id="reader">
  <div class="reader-mask" id="readerMask"></div>
  <div class="reader-status-bar" id="readerStatusBar">
-   <span id="statusBarTitle" style="max-width:56%">章节</span>
-   <span id="statusBarRight" style="display:inline-flex;align-items:center;gap:8px">
+   <span id="statusBarTitle">章节</span>
+<span id="statusBarRight">
      <span id="statusBarTime">午 12:00</span>
      <span class="sb-batt" id="statusBarBatt">
        <span class="shell"><span class="fill" id="battFill"></span><span class="num" id="battNum">100%</span></span>
@@ -840,8 +847,10 @@ input[type=file]{display:none}
  <div class="readerTop hide" id="readerTop">
   <button id="backBtn">‹</button>
   <div class="rt-title" id="readerBookTitle"></div>
+  <div class="rt-actions">
   <button id="markBtn" title="段评气泡总开关" style="color:#9b9a94"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M8 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2m4 0a1 1 0 1 0 0 2a1 1 0 1 0 0-2m4 0a1 1 0 1 0 0 2a1 1 0 1 0 0-2"/><path fill="currentColor" d="M12 2C6.49 2 2 6.49 2 12c0 2.12.68 4.19 1.93 5.9l-1.75 2.53c-.21.31-.24.7-.06 1.03c.17.33.51.54.89.54h9c5.51 0 10-4.49 10-10S17.51 2 12 2m0 18H4.91L6 18.43c.26-.37.23-.88-.06-1.22A7.98 7.98 0 0 1 4.01 12c0-4.41 3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8Z"/></svg></button>
-  <button id="dialogModeBtn" class="dialog-mode-btn" title="切换对话式小说" aria-label="切换对话式小说" style="color:#9b9a94"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></button>
+<button id="dialogModeBtn" class="dialog-mode-btn" title="切换对话式小说" aria-label="切换对话式小说" style="color:#9b9a94"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></button>
+  </div>
  </div>
  <div class="readerBottom hide" id="readerBottom">
   <div class="bb-row">
@@ -854,14 +863,14 @@ input[type=file]{display:none}
   </div>
   <div class="bb-row tools">
    <button id="toolDir"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>目录</button>
-   <button id="toolTts"><svg class="ico" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>听书</button>
+<button id="toolTts"><svg class="ico" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>听书</button>
    <button id="toolFontMin"><b>A-</b>字号</button>
    <button id="toolFontPlus"><b>A+</b>字号</button>
    <button id="toolSetting"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>设置</button>
   </div>
  </div>
  <div class="tts-panel" id="ttsPanel">
-   <div class="tts-row">
+<div class="tts-row">
      <div class="tts-title"><svg class="ico" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg> 正在离线朗读...</div>
      <button class="ghost" id="ttsClose" style="padding:4px 10px;font-size:12px">关闭</button>
    </div>
@@ -874,7 +883,7 @@ input[type=file]{display:none}
    </div>
    <div class="tts-row" style="margin-bottom:8px">
      <span style="font-size:11px;color:var(--muted)"><svg class="ico" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg> 音色</span>
-     <select class="tts-voice-select" id="ttsVoiceSelect">
+<select class="tts-voice-select" id="ttsVoiceSelect">
        <option value="">默认高清语音</option>
      </select>
    </div>
@@ -900,7 +909,7 @@ input[type=file]{display:none}
     <button class="cs-close" id="csCloseBtn">✕</button>
   </div>
   <div class="cs-quote" id="csQuoteText">“原段落句子”</div>
-  <div class="cs-list" id="csList"></div>
+<div class="cs-list" id="csList"></div>
   <div class="cs-footer">
     <div class="cs-input-box">
       <input type="text" id="csInput" placeholder="发布你的段评" maxlength="400">
@@ -916,7 +925,7 @@ input[type=file]{display:none}
 <div class="drawer" id="drawer"><div class="sheet"><div class="sectionhead"><h3 id="sheetTitle">阅读设置</h3><button id="closeSheet">完成</button></div><div id="sheetBody"></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
-/* @三水 · 核心逻辑（主页面唯一全局主题入口 / 主页面与阅读页壁纸遮罩独立隔离 / 双模式独立阅读进度 / 对话段评锁定右下角） */
+/* 核心逻辑入口 */
 const DB='moye_reader_db', STORE='books', SETTINGS_KEY='moye_reader_settings', USER_PROFILE_KEY='moye_user_profile', ACTIVE_THEME_KEY='moye_active_theme_id';
 const COLOR_SCHEME_KEY='moye_color_scheme_mode'; // 仅保留 'light' | 'night' 两种模式
 const HOME_WP_KEY='moye_home_wallpaper_cfg'; // 主页面独立壁纸与雾罩配置（与阅读页完全隔离）
@@ -925,7 +934,7 @@ let db=null, memBooks=[], books=[], current=null, chapters=[], saveTimer=null, u
 let selectMode=false, selected=new Set(), pressTimer=null, longPressed=false;
 let searchQuery='';
 
-/* 阅读页配置（普通阅读与对话阅读共用阅读壁纸与遮罩；不含主页面壁纸、不含重复昼夜/段评开关、不含防误触/减少动画） */
+/* 阅读页配置 */
 let settings={
   font:20,
   line:1.95,
@@ -948,7 +957,7 @@ let settings={
   dialogAvatarShape:'circle'
 };
 
-/* 主页面独立壁纸与雾罩配置（仅作用于主页面，与阅读页普通/对话壁纸互不干扰） */
+/* 主页面壁纸与雾罩配置 */
 let homeWpCfg = {
   bgId: '',
   fogOpacity: 0.72,
@@ -965,7 +974,7 @@ let dialogMode=false, dialogEntries=[], dialogCursor=0, dialogChapter=0;
 function migrateLegacyDialogTheme(){
   try{
     const raw=localStorage.getItem(DIALOG_THEME_KEY);
-    if(raw){
+if(raw){
       const v=JSON.parse(raw);
       if(v&&typeof v==='object'&&typeof v.css==='string'&&v.css&&!settings.dialogCustomCss){
         settings.dialogCustomCss=v.css;
@@ -1003,11 +1012,7 @@ const $=id=>document.getElementById(id);
   });
 })();
 
-/* ============================================================================
- * 一、两套完全独立的壁纸与遮罩系统（仅主题互通，壁纸绝不三端互通）
- * 1) 主页面独立壁纸 & 遮罩
- * 2) 阅读页通用壁纸 & 遮罩（仅普通阅读与对话阅读共用）
- * ============================================================================ */
+/* 壁纸与遮罩：主页面 / 阅读页各自独立 */
 function loadHomeWpCfg(){
   try{
     const raw = localStorage.getItem(HOME_WP_KEY);
@@ -1037,7 +1042,7 @@ function applyHomeWallpaperAndMask(){
   if(hasHomeWp){
     wpEl.style.display = 'block';
     if(wpEl._src !== currentHomeBgData){ wpEl.style.backgroundImage = `url(${currentHomeBgData})`; wpEl._src = currentHomeBgData; }
-    fogEl.style.display = 'block';
+fogEl.style.display = 'block';
     fogEl.style.backgroundColor = maskColor;
     fogEl.style.opacity = String(userOpacity);
   }else{
@@ -1064,7 +1069,7 @@ function applyReaderWallpaperAndMask(){
   if(hasReaderWp){
     if(r._src !== currentReaderBgData){ r.style.backgroundImage = `url(${currentReaderBgData})`; r._src = currentReaderBgData; }
     mask.style.backgroundColor = maskColor;
-    mask.style.opacity = String(userOpacity);
+mask.style.opacity = String(userOpacity);
   }else{
     r.style.backgroundImage = 'none';
     r._src = '';
@@ -1073,9 +1078,7 @@ function applyReaderWallpaperAndMask(){
   }
 }
 
-/* ============================================================================
- * 二、全局主题统一系统（唯一入口在主页面“主题”按钮，同步主页面/普通阅读/对话阅读配色）
- * ============================================================================ */
+/* 全局主题统一系统 */
 function monoVariant(light){
   const bg=light?'#ffffff':'#000000', panel=light?'#f7f9f9':'#16181c', panel2=light?'#eff3f4':'#202327';
   const text=light?'#0f1419':'#e7e9ea', muted=light?'#536471':'#71767b', line=light?'#eff3f4':'#2f3336';
@@ -1084,7 +1087,7 @@ function monoVariant(light){
       '--glass-bg':light?'rgba(255,255,255,0.7)':'rgba(255,255,255,0.06)','--glass-border':light?'#cfd9de':'#536471'},
     home:{'--cover-bg':light?'linear-gradient(145deg,#f7f9f9,#dfe5e8)':'linear-gradient(145deg,#202327,#0b0c0d)','--cover-border':muted,'--cover-text':text,'--cover-author':muted},
     reader:{bg,text,ui:light?'rgba(255,255,255,0.94)':'rgba(0,0,0,0.92)',sbGlass:light?'rgba(255,255,255,0.8)':'rgba(0,0,0,0.7)',sheetBg:light?'#ffffff':'#000000',bubbleActBg:text,customCss:''},
-    dialog:{bg,text,muted,narration:muted,leftBubble:panel2,leftText:text,leftBorder:'transparent',rightBubble:text,rightText:bg,rightBorder:'transparent',customCss:''},
+dialog:{bg,text,muted,narration:muted,leftBubble:panel2,leftText:text,leftBorder:'transparent',rightBubble:text,rightText:bg,rightBorder:'transparent',customCss:''},
     appCss:`button.primary{background:${text}!important;color:${bg}!important;border-color:${text}!important;box-shadow:none!important}.para-bubble.act{color:${bg}!important;box-shadow:none!important}`
   };
 }
@@ -1112,7 +1115,7 @@ const BUILTIN_THEMES = [
           '--gold': '#c5a66b',
           '--line': '#34383b',
           '--glass-bg': 'rgba(255,255,255,0.06)',
-          '--glass-border': 'rgba(255,255,255,0.16)'
+'--glass-border': 'rgba(255,255,255,0.16)'
         },
         home: {
           '--cover-bg': 'linear-gradient(145deg,#2b3035,#141719)',
@@ -1138,7 +1141,7 @@ const BUILTIN_THEMES = [
           rightBubble: '#3b3528',
           rightText: '#f2e6cf',
           rightBorder: 'rgba(197,166,107,0.34)',
-          narration: '#a69e90',
+narration: '#a69e90',
           muted: '#8f8c84',
           customCss: ''
         },
@@ -1170,7 +1173,7 @@ const BUILTIN_THEMES = [
           sheetBg: '#f1ebe0',
           bubbleActBg: 'linear-gradient(135deg, #c99b52, #9a6d26)',
           customCss: `.article-stream .chapter-block h1 { color: #7c5518; letter-spacing: .08em; border-bottom: 1px solid rgba(154,109,38,.25); padding-bottom: .5em; }`
-        },
+},
         dialog: {
           bg: '#faf7f2',
           text: '#26231f',
@@ -1209,7 +1212,7 @@ const BUILTIN_THEMES = [
           '--cover-border': '#cfa25b',
           '--cover-text': '#e0be86',
           '--cover-author': '#a68858'
-        },
+},
         reader: {
           bg: '#1d1813',
           text: '#eadcc3',
@@ -1239,7 +1242,7 @@ const BUILTIN_THEMES = [
           '--bg': '#f4ecdc',
           '--panel': '#e9dec8',
           '--panel2': '#ddd0b4',
-          '--text': '#33291e',
+'--text': '#33291e',
           '--muted': '#7d6e5d',
           '--gold': '#8f5e1e',
           '--line': '#d1c2a3'
@@ -1266,7 +1269,7 @@ const BUILTIN_THEMES = [
           leftText: '#33291e',
           leftBorder: 'rgba(143,94,30,0.16)',
           rightBubble: '#ebd9b9',
-          rightText: '#3d280e',
+rightText: '#3d280e',
           rightBorder: 'rgba(143,94,30,0.28)',
           narration: '#756654',
           muted: '#8c7c68',
@@ -1305,7 +1308,7 @@ const BUILTIN_THEMES = [
           sbGlass: 'rgba(23, 28, 25, 0.74)',
           sheetBg: '#1d2320',
           bubbleActBg: 'linear-gradient(135deg, #98b5a0, #73917c)',
-          customCss: `.article-stream .chapter-block h1 { color: #a8bfae; }`
+customCss: `.article-stream .chapter-block h1 { color: #a8bfae; }`
         },
         dialog: {
           bg: '#171c19',
@@ -1340,7 +1343,7 @@ const BUILTIN_THEMES = [
         },
         reader: {
           bg: '#f2f5f0',
-          text: '#2c332d',
+text: '#2c332d',
           ui: 'rgba(226, 232, 224, 0.90)',
           sbGlass: 'rgba(242, 245, 240, 0.76)',
           sheetBg: '#e2e8e0',
@@ -1376,7 +1379,7 @@ const BUILTIN_THEMES = [
           '--panel': '#231d20',
           '--panel2': '#2d2529',
           '--text': '#e6dce0',
-          '--muted': '#9e8f95',
+'--muted': '#9e8f95',
           '--gold': '#b88b98',
           '--line': '#3c3136'
         },
@@ -1406,7 +1409,7 @@ const BUILTIN_THEMES = [
           rightBorder: 'rgba(184,139,152,0.34)',
           narration: '#a6959b',
           muted: '#8e7e84',
-          customCss: ''
+customCss: ''
         },
         appCss: ''
       },
@@ -1440,7 +1443,7 @@ const BUILTIN_THEMES = [
           text: '#33282b',
           leftBubble: '#fdfbfc',
           leftText: '#33282b',
-          leftBorder: 'rgba(140,93,107,0.16)',
+leftBorder: 'rgba(140,93,107,0.16)',
           rightBubble: '#ead9de',
           rightText: '#3d252c',
           rightBorder: 'rgba(140,93,107,0.28)',
@@ -1455,7 +1458,7 @@ const BUILTIN_THEMES = [
 ];
 
 let customThemes = [];
-/* 默认主题改为黑白：原先停留在旧默认主题的切换一次，自己选过别的主题则保留 */
+/* 默认主题迁移为黑白 */
 try{
   if(!localStorage.getItem('moye_mono_default_v1')){
     if(localStorage.getItem(ACTIVE_THEME_KEY) === 'builtin-moye-gold') localStorage.setItem(ACTIVE_THEME_KEY, 'builtin-mono');
@@ -1503,8 +1506,7 @@ function saveCustomThemes(){
   catch(e){ setTimeout(()=>toast('美化保存失败：内容过大，请缩小里面的图片'), 800); return false; }
 }
 
-/* 模块化主题解析器：支持 global / home / reader / dialog 四大模块，兼容旧版 JSON */
-/* CSS 可写成一个字符串，也可写成按行排列的数组 */
+/* 主题解析器：global/home/reader/dialog 四模块，兼容旧版 JSON */
 function cssText(v){ return Array.isArray(v) ? v.filter(x=>typeof x==='string').join('\n') : (typeof v==='string' ? v : ''); }
 function cssAreas(obj){
   const out={};
@@ -1513,7 +1515,7 @@ function cssAreas(obj){
   }
   return out;
 }
-/* 读取美化文件：允许 // 与 /* 注释和多余的逗号（引号内的内容原样保留） */
+/* 解析美化文件：容忍 // 注释与多余逗号 */
 function parseThemeText(text){
   const src=String(text).replace(/^\uFEFF/,'');
   const noComment=src.replace(/("(?:\\.|[^"\\])*")|\/\/[^\n\r]*|\/\*[\s\S]*?\*\//g,(m,str)=>str||'');
@@ -1528,7 +1530,7 @@ function normalizeVariant(vRaw, fallbackMode){
     '--bg','--panel','--panel2','--text','--muted','--gold','--line',
     '--glass-bg','--glass-border','--glass-shadow','--global-font',
     '--font','--lineheight','--para'
-  ];
+];
   const allowedHomeVars = [
     '--cover-bg','--cover-border','--cover-text','--cover-author'
   ];
@@ -1544,7 +1546,7 @@ function normalizeVariant(vRaw, fallbackMode){
   if(srcGlobal.text && !globalVars['--text']) globalVars['--text'] = String(srcGlobal.text).trim();
   if(srcGlobal.muted && !globalVars['--muted']) globalVars['--muted'] = String(srcGlobal.muted).trim();
   if(srcGlobal.accent && !globalVars['--gold']) globalVars['--gold'] = String(srcGlobal.accent).trim();
-  if(srcGlobal.gold && !globalVars['--gold']) globalVars['--gold'] = String(srcGlobal.gold).trim();
+if(srcGlobal.gold && !globalVars['--gold']) globalVars['--gold'] = String(srcGlobal.gold).trim();
   if(srcGlobal.line && !globalVars['--line']) globalVars['--line'] = String(srcGlobal.line).trim();
   if(srcGlobal.fontFamily && !globalVars['--global-font']) globalVars['--global-font'] = String(srcGlobal.fontFamily).trim();
   if(v.fontSize && !globalVars['--font']) globalVars['--font'] = String(v.fontSize);
@@ -1558,7 +1560,7 @@ function normalizeVariant(vRaw, fallbackMode){
   });
   if(srcHome.coverBg && !homeVars['--cover-bg']) homeVars['--cover-bg'] = String(srcHome.coverBg).trim();
   if(srcHome.coverBorder && !homeVars['--cover-border']) homeVars['--cover-border'] = String(srcHome.coverBorder).trim();
-  if(srcHome.coverText && !homeVars['--cover-text']) homeVars['--cover-text'] = String(srcHome.coverText).trim();
+if(srcHome.coverText && !homeVars['--cover-text']) homeVars['--cover-text'] = String(srcHome.coverText).trim();
   if(srcHome.coverAuthor && !homeVars['--cover-author']) homeVars['--cover-author'] = String(srcHome.coverAuthor).trim();
 
   const nRaw = (v.reader && typeof v.reader === 'object') ? v.reader : ((v.novel && typeof v.novel === 'object') ? v.novel : v);
@@ -1572,7 +1574,7 @@ function normalizeVariant(vRaw, fallbackMode){
   if(typeof v.subQuote === 'string' && v.subQuote.trim()){
     const safeQuote = v.subQuote.trim().replace(/["\\]/g, '');
     extraCssParts.push(`.topline .sub::after{content:" · ${safeQuote}";color:var(--gold);}`);
-  }
+}
   if(typeof v.bannerText === 'string' && v.bannerText.trim()){
     const safeBanner = v.bannerText.trim().replace(/["\\]/g, '');
     extraCssParts.push(`.brand small::after{content:" · ${safeBanner}";}`);
@@ -1592,7 +1594,7 @@ function normalizeVariant(vRaw, fallbackMode){
       text: readerText,
       ui: typeof nRaw.ui === 'string' && nRaw.ui.trim() ? nRaw.ui.trim() : (isLight ? 'rgba(241,235,224,0.90)' : 'rgba(26,29,32,0.90)'),
       sbGlass: typeof nRaw.sbGlass === 'string' && nRaw.sbGlass.trim() ? nRaw.sbGlass.trim() : (isLight ? 'rgba(252,250,245,0.75)' : 'rgba(22,24,26,0.72)'),
-      sheetBg: typeof nRaw.sheetBg === 'string' && nRaw.sheetBg.trim() ? nRaw.sheetBg.trim() : (globalVars['--panel'] || (isLight ? '#f1ebe0' : '#1a1d20')),
+sheetBg: typeof nRaw.sheetBg === 'string' && nRaw.sheetBg.trim() ? nRaw.sheetBg.trim() : (globalVars['--panel'] || (isLight ? '#f1ebe0' : '#1a1d20')),
       bubbleActBg: typeof nRaw.bubbleActBg === 'string' ? nRaw.bubbleActBg.trim() : '',
       customCss: cssText(nRaw.customCss)
     },
@@ -1603,7 +1605,7 @@ function normalizeVariant(vRaw, fallbackMode){
       leftText: typeof dRaw.leftText === 'string' && dRaw.leftText.trim() ? dRaw.leftText.trim() : (isLight ? '#26231f' : '#ece7dd'),
       leftBorder: typeof dRaw.leftBorder === 'string' && dRaw.leftBorder.trim() ? dRaw.leftBorder.trim() : (isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.10)'),
       rightBubble: typeof dRaw.rightBubble === 'string' && dRaw.rightBubble.trim() ? dRaw.rightBubble.trim() : (isLight ? '#e8dec8' : '#383328'),
-      rightText: typeof dRaw.rightText === 'string' && dRaw.rightText.trim() ? dRaw.rightText.trim() : (isLight ? '#332510' : '#f2e8d5'),
+rightText: typeof dRaw.rightText === 'string' && dRaw.rightText.trim() ? dRaw.rightText.trim() : (isLight ? '#332510' : '#f2e8d5'),
       rightBorder: typeof dRaw.rightBorder === 'string' && dRaw.rightBorder.trim() ? dRaw.rightBorder.trim() : (isLight ? 'rgba(154,109,38,0.22)' : 'rgba(197,166,107,0.28)'),
       narration: typeof dRaw.narration === 'string' && dRaw.narration.trim() ? dRaw.narration.trim() : (globalVars['--muted'] || (isLight ? '#756b5e' : '#a69e90')),
       muted: typeof dRaw.muted === 'string' && dRaw.muted.trim() ? dRaw.muted.trim() : (globalVars['--muted'] || (isLight ? '#8c8275' : '#8f8c84')),
@@ -1616,7 +1618,7 @@ function normalizeThemeObject(rawObj, customTitle=''){
   if(!rawObj || typeof rawObj !== 'object') throw new Error('主题必须是一个 JSON 对象');
   const chosenName = String(customTitle || rawObj.name || rawObj.title || '自定义主题').trim().slice(0, 30) || '自定义主题';
   const desc = String(rawObj.desc || rawObj.description || '三端统一主题 @三水').trim().slice(0, 100);
-  let nightVariant, lightVariant;
+let nightVariant, lightVariant;
   if(rawObj.variants && typeof rawObj.variants === 'object'){
     nightVariant = normalizeVariant(rawObj.variants.night || rawObj.variants.light, 'night');
     lightVariant = normalizeVariant(rawObj.variants.light || rawObj.variants.night, 'light');
@@ -1630,7 +1632,7 @@ function normalizeThemeObject(rawObj, customTitle=''){
       lightVariant = normalizeVariant({}, 'light');
     }
   }
-  /* 最外层的 css 对白间和夜间都生效 */
+  /* 外层 css 昼夜生效 */
   const shared = cssAreas(rawObj.css);
   [nightVariant, lightVariant].forEach(variant => {
     Object.entries(shared).forEach(([k, t]) => {
@@ -1644,10 +1646,10 @@ function normalizeThemeObject(rawObj, customTitle=''){
     desc,
     builtin: false,
     variants: { night: nightVariant, light: lightVariant }
-  };
+};
 }
 
-/* 主题应用核心：同时换肤主页面、普通阅读、对话阅读，且绝不改动各自的壁纸和遮罩浓度 */
+/* 主题应用核心：三端换肤，不动壁纸与遮罩浓度 */
 function applyThemeForCurrentMode(themeObj, showNotice=false, preserveUserSettings=false, isPreview=false, skipShelf=false){
   if(!themeObj) return;
   if(isPreview){
@@ -1670,7 +1672,7 @@ function applyThemeForCurrentMode(themeObj, showNotice=false, preserveUserSettin
       settings.novelCss = v.reader.customCss || '';
       $('dynamic-theme-custom-style').textContent = settings.novelCss;
       if(!preserveUserSettings && !isPreview) saveSettings();
-    }
+}
   }
 
   applyHomeWallpaperAndMask();
@@ -1694,15 +1696,13 @@ function buildExportThemeJson(){
   }, null, 2);
 }
 
-/* ============================================================================
- * 昼夜模式系统（仅保留白间 / 夜间两种，仅由主页面“白间/夜间”按钮控制）
- * ============================================================================ */
+/* 昼夜模式（白间 / 夜间） */
 const SUN_SVG = '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
 const MOON_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
 function renderMainThemeBtn(){
   const icoEl = $('mainThemeIco');
-  const txtEl = $('mainThemeTxt');
+const txtEl = $('mainThemeTxt');
   if(!icoEl || !txtEl) return;
   if(colorSchemeMode === 'light'){
     icoEl.outerHTML = SUN_SVG.replace('<svg', '<svg id="mainThemeIco"');
@@ -1725,8 +1725,8 @@ function setColorSchemeMode(mode, showNotice=false){
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   const bgNow = getVariantForMode(getEffectiveThemeObj(), colorSchemeMode)?.global?.['--bg'];
   if(metaTheme) metaTheme.setAttribute('content', bgNow || (colorSchemeMode === 'light' ? '#faf7f2' : '#111315'));
-  renderMainThemeBtn();
-  /* 只换颜色变量，不重建书架 */
+renderMainThemeBtn();
+  /* 仅换颜色变量 */
   applyThemeForCurrentMode(getEffectiveThemeObj(), false, true, !!previewThemeObj, true);
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
   if(showNotice){
@@ -1740,9 +1740,7 @@ $('mainThemeBtn').onclick = () => {
   setColorSchemeMode(next, true);
 };
 
-/* ============================================================================
- * 主页面唯一主题库面板（含主题管理 + 主页面独立壁纸与遮罩；已移除内置昼夜切换）
- * ============================================================================ */
+/* 主题库面板 */
 function openThemeLibrarySheet(){
   vibrate(15);
   const all = getAllThemes();
@@ -1756,7 +1754,7 @@ function openThemeLibrarySheet(){
     const vNow = getVariantForMode(t, mode);
     const c1 = vNow?.global?.['--bg'] || '#111315';
     const c2 = vNow?.reader?.bg || '#16181a';
-    const c3 = vNow?.dialog?.rightBubble || vNow?.global?.['--gold'] || '#c5a66b';
+const c3 = vNow?.dialog?.rightBubble || vNow?.global?.['--gold'] || '#c5a66b';
     const c4 = vNow?.global?.['--gold'] || '#c5a66b';
     return `
       <div class="theme-card ${isAct ? 'active' : ''} ${isPrev ? 'previewing' : ''}">
@@ -1772,7 +1770,7 @@ function openThemeLibrarySheet(){
         <div class="theme-desc">${esc(t.desc)}</div>
         <div class="theme-actions">
           <button class="${isAct ? '' : 'primary'}" data-applytheme="${esc(t.id)}">${isAct ? '重新应用' : '启用主题'}</button>
-          ${!t.builtin ? `<button class="ghost" data-renametheme="${esc(t.id)}">改名</button>` : ''}
+${!t.builtin ? `<button class="ghost" data-renametheme="${esc(t.id)}">改名</button>` : ''}
           ${!t.builtin ? `<button class="ghost" data-deltheme="${esc(t.id)}" style="color:#e06c75">删除</button>` : ''}
         </div>
       </div>
@@ -1787,7 +1785,7 @@ function openThemeLibrarySheet(){
     </div>
     <div class="field" style="display:block;padding-top:6px">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <span>主页面专属背景壁纸（仅作用于主页面）</span>
+<span>主页面专属背景壁纸（仅作用于主页面）</span>
         <div style="display:flex;gap:4px">
           ${hasHomeWp ? '<button id="clearHomeWpBtn">取消壁纸</button>' : ''}
           <button id="uploadHomeWpBtn">＋ 上传</button>
@@ -1805,7 +1803,7 @@ function openThemeLibrarySheet(){
       <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:6px">
         <button class="primary theme-mini-btn" id="importPastedThemeBtn">保存并启用</button>
       </div>
-    </div>
+</div>
     <div style="font-size:12.5px;font-weight:700;margin:10px 0 8px">主题列表（${all.length} · 当前${mode==='light'?'白间':'夜间'}）</div>
     ${cardsHtml}
   `);
@@ -1834,7 +1832,7 @@ function openThemeLibrarySheet(){
     slot.querySelectorAll('[data-hwpid]').forEach(el=>{
       el.onclick = (e)=>{
         if(e.target.dataset.delhwp) return;
-        const found = list.find(x=>x.id===el.dataset.hwpid);
+const found = list.find(x=>x.id===el.dataset.hwpid);
         if(found){
           vibrate(15);
           homeWpCfg.bgId = found.id;
@@ -1867,7 +1865,7 @@ function openThemeLibrarySheet(){
   })();
 
   if($('uploadHomeWpBtn')){
-    $('uploadHomeWpBtn').onclick = () => { vibrate(15); $('homeBgInput').click(); };
+$('uploadHomeWpBtn').onclick = () => { vibrate(15); $('homeBgInput').click(); };
   }
   if($('clearHomeWpBtn')){
     $('clearHomeWpBtn').onclick = () => {
@@ -1897,7 +1895,7 @@ function openThemeLibrarySheet(){
     const blob = new Blob([jsonStr], {type:'application/json'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url;
+a.href = url;
     a.download = `moye_theme_${Date.now()}.json`;
     document.body.appendChild(a);
     a.click();
@@ -1926,7 +1924,7 @@ function openThemeLibrarySheet(){
       const theme = customThemes.find(x => x.id === btn.dataset.renametheme);
       if(!theme) return;
       const name = (prompt('修改美化名称', theme.name) || '').trim().slice(0, 30);
-      if(!name) return;
+if(!name) return;
       theme.name = name;
       saveCustomThemes();
       openThemeLibrarySheet();
@@ -1957,7 +1955,7 @@ function openThemeLibrarySheet(){
       }
       openThemeLibrarySheet();
       toast('已删除主题');
-    };
+};
   });
 }
 $('themeBtn').onclick = openThemeLibrarySheet;
@@ -1986,12 +1984,12 @@ let userProfile = {
   avatar: '',
   sign: ''
 };
-/* 旧的默认昵称“书友_数字”改为 user；记下旧名，以前发的段评仍算自己的 */
+/* 旧默认昵称迁移为 user */
 function migrateNickname(){
   if(!/^书友_\d+$/.test(userProfile.nickname||'')) return;
   userProfile.oldNames=[...(userProfile.oldNames||[]), userProfile.nickname];
   userProfile.nickname='user';
-  saveUserProfile();
+saveUserProfile();
 }
 function isMyComment(author){ return !author || author===userProfile.nickname || (userProfile.oldNames||[]).includes(author); }
 function loadUserProfile(){
@@ -2027,7 +2025,7 @@ function getAllHistoryComments(){
   let list = [];
   books.forEach(b => {
     (b.bookmarks || []).forEach(bm => {
-      list.push({
+list.push({
         bookId: b.id,
         bookTitle: b.title,
         chapterIndex: bm.chapterIndex || 0,
@@ -2063,7 +2061,7 @@ function footprintHtml(){
   return list.map((b,i)=>`<div class="px-foot" data-open="${esc(b.id)}">
     <b class="px-rank">${i+1}</b>
     <div class="px-cover">${b.cover?`<img src="${esc(b.cover)}" alt="">`:`<span>${esc(Array.from(b.title).slice(0,4).join(''))}</span>`}</div>
-    <div class="px-main">
+<div class="px-main">
       <div class="px-foot-title">${esc(b.title)}</div>
       <div class="px-foot-sub">读了 ${formatReadTime(b.readTime||0)} · 进度 ${Math.round((b.progress||0)*100)}% · 段评 ${(b.bookmarks||[]).length}</div>
       <div class="px-foot-bar"><i style="width:${Math.round((b.progress||0)*100)}%"></i></div>
@@ -2088,7 +2086,7 @@ function renderProfilePage(){
   const totalReadSec=books.reduce((acc,b)=>acc+(b.readTime||0),0);
   const posts=[];
   books.forEach(b=>(b.bookmarks||[]).forEach(bm=>posts.push({book:b,bm})));
-  posts.sort((a,b)=>(b.bm.date||0)-(a.bm.date||0));
+posts.sort((a,b)=>(b.bm.date||0)-(a.bm.date||0));
   const shown=posts;
   const u=userProfile, joined=new Date(u.joined);
   const birth=u.birthday?u.birthday.split('-'):null;
@@ -2104,7 +2102,7 @@ function renderProfilePage(){
         <div class="px-row">
           <button data-act="go">${pxIcon('chat')}定位原文</button>
           <button data-act="like" class="${bm.liked?'liked':''}">${pxIcon('heart')}${bm.likes||''}</button>
-          <button data-act="del">${pxIcon('trash')}</button>
+<button data-act="del">${pxIcon('trash')}</button>
         </div>
       </div>
     </div>`;
@@ -2121,7 +2119,7 @@ function renderProfilePage(){
         <span>${pxIcon('cal')}加入于${joined.getFullYear()}年${joined.getMonth()+1}月</span>
       </div>
       ${u.sign?`<div class="px-sign">${esc(u.sign)}</div>`:'<button class="px-dashed" id="pxAddSign">＋ 个性签名</button>'}
-      <div class="px-counts px-muted">
+<div class="px-counts px-muted">
         <span><b>${books.length}</b>本书架藏书</span>
         <span><b>${formatReadTime(totalReadSec)}</b>累计阅读</span>
         <span><b>${posts.length}</b>段评</span>
@@ -2139,7 +2137,7 @@ function renderProfilePage(){
   $('pxAvatarBtn').onclick=()=>$('userAvatarInput').click();
   $('pxEdit').onclick=openProfileEditor;
   if($('pxAddSign')) $('pxAddSign').onclick=openProfileEditor;
-  $('pxShare').onclick=async()=>{
+$('pxShare').onclick=async()=>{
     const text=`${u.nickname}（@${u.handle}）：书架藏书 ${books.length} 本，累计阅读 ${formatReadTime(totalReadSec)}，段评 ${posts.length} 条`;
     try{
       if(navigator.share) await navigator.share({text});
@@ -2158,7 +2156,7 @@ function renderProfilePage(){
     const bm=book?.bookmarks?.find(x=>commentKey(x)===el.dataset.cid);
     if(!bm) return;
     const act=e.target.closest('[data-act]')?.dataset.act;
-    if(act==='like'||act==='del'){
+if(act==='like'||act==='del'){
       if(act==='like'){ bm.liked=!bm.liked; bm.likes=Math.max(0,(bm.likes||0)+(bm.liked?1:-1)); }
       else{
         if(!confirm('确定删除该条段评吗？')) return;
@@ -2187,7 +2185,7 @@ function jumpToComment(bId,chIdx,pIdx){
           targetP.scrollIntoView({block:'center', behavior:'smooth'});
           targetP.classList.add('tts-active');
           setTimeout(()=>targetP.classList.remove('tts-active'), 1800);
-        }
+}
       }, 260);
     }
   });
@@ -2203,7 +2201,7 @@ function openProfileEditor(){
     <div class="field">个性签名 <input type="text" id="profSign" ${input} value="${esc(u.sign||'')}" placeholder="选填" maxlength="100"></div>
     <div class="field">背景横幅 <div style="display:flex;gap:6px">${u.banner?'<button id="profClearBanner">移除</button>':''}<button id="profSetBanner">导入</button></div></div>
     <button class="primary" id="saveProfBtn" style="width:100%;margin-top:16px">保存</button>
-  `);
+`);
   $('profSetBanner').onclick=()=>$('bannerInput').click();
   if($('profClearBanner')) $('profClearBanner').onclick=()=>{ userProfile.banner=''; saveUserProfile(); renderProfilePage(); openProfileEditor(); };
   $('saveProfBtn').onclick=()=>{
@@ -2264,7 +2262,7 @@ $('userAvatarInput').onchange = e => {
     startX = clientX;
     startY = clientY;
     isDragging = true;
-    hasMoved = false;
+hasMoved = false;
   }
   function onMove(clientX, clientY){
     if(!isDragging) return;
@@ -2285,7 +2283,7 @@ $('userAvatarInput').onchange = e => {
   btn.addEventListener('mousedown', e => {
     onStart(e.clientX, e.clientY);
     const onMouseMove = ev => onMove(ev.clientX, ev.clientY);
-    const onMouseUp = () => {
+const onMouseUp = () => {
       onEnd();
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseup', onMouseUp);
@@ -2323,7 +2321,7 @@ let batteryObj = null, statusTimer = null;
 if('getBattery' in navigator){
   navigator.getBattery().then(b => {
     batteryObj = b;
-    b.addEventListener('levelchange', updateStatusBar);
+b.addEventListener('levelchange', updateStatusBar);
     b.addEventListener('chargingchange', updateStatusBar);
   }).catch(()=>{});
 }
@@ -2350,7 +2348,7 @@ function updateStatusBar(){
     batt.classList.toggle('low', pct <= 20);
     const chg = batt.querySelector('.chg');
     if(batteryObj.charging && !chg){
-      const bolt = document.createElementNS('http://www.w3.org/2000/svg','svg');
+const bolt = document.createElementNS('http://www.w3.org/2000/svg','svg');
       bolt.setAttribute('class','chg'); bolt.setAttribute('viewBox','0 0 24 24');
       bolt.innerHTML = '<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>';
       batt.querySelector('.shell').appendChild(bolt);
@@ -2377,7 +2375,7 @@ function flushReadTime(forceSave){
   if(!current) return;
   const now=Date.now();
   const isReading=$('reader').style.display==='block' && document.visibilityState==='visible';
-  const isIdle=(now-lastActiveAt)>180000;
+const isIdle=(now-lastActiveAt)>180000;
   if(isReading && !isIdle && lastTickAt>0){
     const delta=Math.floor((now-lastTickAt)/1000);
     if(delta>=1){
@@ -2416,7 +2414,7 @@ function openAssetDB(){
     if(!('indexedDB' in window)){res(false);return}
     let r;
     try{ r=indexedDB.open('moye_assets_db',3); }
-    catch(e){ assetDb=null; res(false); return; }
+catch(e){ assetDb=null; res(false); return; }
     r.onupgradeneeded=(e)=>{
       let d=e.target.result;
       if(!d.objectStoreNames.contains('fonts')) d.createObjectStore('fonts',{keyPath:'id'});
@@ -2432,7 +2430,7 @@ function openAssetDB(){
     r.onblocked=()=>{ console.warn('资产数据库升级正在等待其他标签页释放连接'); };
   });
 }
-/* 壁纸和字体体积大，读过一次就缓存在内存里，增删时再失效 */
+/* 壁纸与字体内存缓存 */
 const assetCache={};
 function getAllItems(storeName){
   if(assetCache[storeName]) return Promise.resolve(assetCache[storeName].slice());
@@ -2440,7 +2438,7 @@ function getAllItems(storeName){
     if(!assetDb)return res([]);
     try{
       let r=assetDb.transaction(storeName,'readonly').objectStore(storeName).getAll();
-      r.onsuccess=()=>{assetCache[storeName]=r.result||[];res(assetCache[storeName].slice())};r.onerror=()=>res([]);
+r.onsuccess=()=>{assetCache[storeName]=r.result||[];res(assetCache[storeName].slice())};r.onerror=()=>res([]);
     }catch(e){res([])}
   });
 }
@@ -2468,7 +2466,7 @@ function deleteItem(storeName, id){
       tx.objectStore(storeName).delete(id);
       tx.oncomplete=()=>finish(true);
       tx.onerror=()=>finish(false);
-      tx.onabort=()=>finish(false);
+tx.onabort=()=>finish(false);
     }catch(e){finish(false)}
   });
 }
@@ -2491,7 +2489,7 @@ function loadSettings(){
         bubbleActBg: o.bubbleActBg || '',
         novelCss: o.novelCss || '',
         dialogFontSize: Math.min(24, Math.max(12, Number(o.dialogFontSize) || 15)),
-        dialogBubbleMaxW: Math.min(90, Math.max(58, Number(o.dialogBubbleMaxW) || 76)),
+dialogBubbleMaxW: Math.min(90, Math.max(58, Number(o.dialogBubbleMaxW) || 76)),
         dialogSidePad: Math.min(32, Math.max(14, Number(o.dialogSidePad) || 18)),
         dialogItemGap: Math.min(24, Math.max(6, Number(o.dialogItemGap) || 12)),
         dialogRadius: Math.min(24, Math.max(6, Number(o.dialogRadius) || 15)),
@@ -2514,7 +2512,7 @@ function openDB(){return new Promise((res)=>{
   try{
     let r=indexedDB.open(DB,1);
     r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:'id'})};
-    r.onsuccess=()=>{db=r.result;res(true)};
+r.onsuccess=()=>{db=r.result;res(true)};
     r.onerror=()=>{db=null;res(false)};
     r.onblocked=()=>{db=null;res(false)};
   }catch(e){db=null;res(false)}
@@ -2542,7 +2540,7 @@ function delBook(id){return new Promise(res=>{
   if(!db){memBooks=memBooks.filter(x=>x.id!==id);res(true);return}
   let settled=false;
   const finish=ok=>{if(!settled){settled=true;res(ok)}};
-  try{
+try{
     const tx=db.transaction(STORE,'readwrite');
     tx.objectStore(STORE).delete(id);
     tx.oncomplete=()=>finish(true);
@@ -2566,7 +2564,7 @@ async function readNovelText(f){
   const bad=(text.match(/\uFFFD/g)||[]).length;
   if(text.length && bad/text.length > 0.01){
     try{
-      const g=new TextDecoder('gb18030');
+const g=new TextDecoder('gb18030');
       const t2=g.decode(buf);
       const bad2=(t2.match(/\uFFFD/g)||[]).length;
       if(bad2<=bad)text=t2;
@@ -2591,7 +2589,7 @@ function extractMeta(text, filename=''){
     if(fnAuthor){
       author = fnAuthor[1].trim();
       cleanTitle = cleanTitle.slice(0, fnAuthor.index).replace(/[《》\s-]+$/g, '').trim() || cleanTitle;
-    }
+}
   }
   cleanTitle = cleanTitle.replace(/^《|》$/g, '').trim();
   const introMatch = head.match(/(?:简介|内容简介|文案|书籍简介|作品简介)[：:\s]*\n*([\s\S]{10,400}?)(?:\n\n|第[零一二三四五六七八九十百千\d]+章|$)/);
@@ -2616,7 +2614,7 @@ function detectChapters(text){
   }
   if(!found.length){
     let part = 1;
-    for(let i=0; i<text.length; i+=CHUNK_SIZE){
+for(let i=0; i<text.length; i+=CHUNK_SIZE){
       found.push({title:`第 ${part} 部分`, start:i});
       part++;
     }
@@ -2671,7 +2669,7 @@ function renderShelf(){
   if(!list.length){
     if(!books.length){
       $('books').innerHTML = importCard + `<div class="empty" style="grid-column:1/-1"><div style="color:var(--gold);display:flex;justify-content:center"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px;stroke:var(--gold)"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><strong>书架还是空的</strong>点击「＋ 导入书籍」选择本地 TXT 开始阅读。</div>`;
-      bindImportCard();
+bindImportCard();
       return;
     }
     $('books').innerHTML = importCard + `<div class="empty" style="grid-column:1/-1"><strong>未找到匹配书籍</strong>没有包含“${esc(searchQuery)}”的藏书。<div style="margin-top:10px"><button class="ghost" onclick="$('bookSearchInput').value='';searchQuery='';renderShelf()">清空搜索</button></div></div>`;
@@ -2679,14 +2677,6 @@ function renderShelf(){
     return;
   }
   $('books').innerHTML = list.map(b=>{
-    const readSec = b.readTime || 0;
-    const pctStr = b.progress ? Math.round(b.progress * 100) + '%' : '';
-    let metaText = '未读';
-    if(readSec > 0){
-      metaText = pctStr ? `${pctStr} · ${formatReadTime(readSec)}` : `在读 · ${formatReadTime(readSec)}`;
-    }else if(pctStr){
-      metaText = `${pctStr}`;
-    }
     const isFav = !!b.isFavorite;
     const isSelected = selected.has(b.id);
     const hasCustomCover = !!b.cover;
@@ -2702,7 +2692,7 @@ function renderShelf(){
         putBook(b).catch(()=>{});
       }
     }
-    const defaultCoverInner = `
+const defaultCoverInner = `
       <div class="cover-title ${coverSizeCls}">${esc(b.title)}</div>
       ${authorName ? `<div class="cover-author">${esc(authorName)}</div>` : ''}
     `;
@@ -2712,7 +2702,6 @@ function renderShelf(){
       <div class="cover ${hasCustomCover?'has-custom-cover':''}">${hasCustomCover?`<img src="${b.cover}">`:defaultCoverInner}</div>
       <div class="booktitle ${titleSizeCls}">${esc(b.title)}</div>
       ${authorName ? `<div class="bookauthor">${esc(authorName)}</div>` : ''}
-      <div class="bookmeta">${esc(metaText)}</div>
     </div>`;
   }).join('') + importCard;
   bindImportCard();
@@ -2758,7 +2747,7 @@ function bindBook(el){
       toggleSelect(id);
     }else{
       exitSelect();
-      openBook(id);
+openBook(id);
     }
   };
 }
@@ -2789,7 +2778,7 @@ $('batchFav').onclick=async()=>{
   if(!selected.size) return toast('还没有选择书籍');
   vibrate(20);
   const allFav = [...selected].every(id => books.find(b=>b.id===id)?.isFavorite);
-  let favCount=0;
+let favCount=0;
   for(const id of [...selected]){
     const b = books.find(x=>x.id===id);
     if(!b) continue;
@@ -2820,7 +2809,7 @@ $('batchDelete').onclick=async()=>{
 
 /* 批量导入书籍 */
 async function importFilesBatch(fileList){
-  const files = Array.from(fileList).filter(f => /\.(txt|text)$/i.test(f.name) || f.type.startsWith('text/'));
+const files = Array.from(fileList).filter(f => /\.(txt|text)$/i.test(f.name) || f.type.startsWith('text/'));
   if(!files.length){ toast('未找到 TXT 文件'); return; }
   const modal = $('importModal');
   modal.classList.add('show');
@@ -2842,7 +2831,7 @@ async function importFilesBatch(fileList){
       let b = {
         id: genId(),
         title: meta.title || f.name.replace(/\.(txt|text)$/i,''),
-        filename: f.name,
+filename: f.name,
         fileSize: f.size,
         content: text,
         chapters: detectChapters(text),
@@ -2877,12 +2866,10 @@ async function importFilesBatch(fileList){
 $('fileInput').onchange=async e=>{
   const files = e.target.files;
   if(files && files.length){ await importFilesBatch(files); }
-  e.target.value = '';
+e.target.value = '';
 };
 
-/* ============================================================================
- * 备份与数据保护（含独立主页面壁纸/遮罩、独立阅读壁纸/遮罩、双模式进度与全量备份）
- * ============================================================================ */
+/* 备份与数据保护 */
 $('bottomBackupBtn').onclick=()=>{
   vibrate(15);
   showSheet('数据备份与迁移', `
@@ -2907,9 +2894,9 @@ $('bottomBackupBtn').onclick=()=>{
       ]);
       const backup = {
         format:'moye-reader-backup',
-        version:5,
+        version:6,
         exportedAt:new Date().toISOString(),
-        books:all,
+books:all,
         settings,
         userProfile,
         colorSchemeMode,
@@ -2941,7 +2928,7 @@ $('backupInput').onchange=async(e)=>{
     const jsonText = await f.text();
     const payload = JSON.parse(jsonText);
     const isLegacy = Array.isArray(payload);
-    const importedBooks = isLegacy ? payload : payload?.books;
+const importedBooks = isLegacy ? payload : payload?.books;
     if(!Array.isArray(importedBooks)) throw new Error('无效备份文件：缺少书籍列表');
     if(importedBooks.some(b=>!b || typeof b.id!=='string' || typeof b.title!=='string' || typeof b.content!=='string')){
       throw new Error('备份中的书籍数据格式不完整');
@@ -2965,7 +2952,7 @@ $('backupInput').onchange=async(e)=>{
 
     let assetCount = 0;
     if(!isLegacy && payload.format==='moye-reader-backup' && payload.version>=2){
-      const assets = payload.assets || {};
+const assets = payload.assets || {};
       for(const [store, key] of [['wallpapers','wallpapers'],['theme_wallpapers','themeWallpapers'],['fonts','fonts']]){
         const list = Array.isArray(assets[key]) ? assets[key] : [];
         for(const item of list){
@@ -2985,7 +2972,7 @@ $('backupInput').onchange=async(e)=>{
       }
       if(Array.isArray(payload.customThemes)){
         const normalizedList = payload.customThemes.map(t => t.variants ? t : normalizeThemeObject(t, t.name));
-        const existIds = new Set(customThemes.map(x => x.id));
+const existIds = new Set(customThemes.map(x => x.id));
         normalizedList.forEach(nt => {
           if(existIds.has(nt.id)){
             customThemes = customThemes.map(x => x.id === nt.id ? nt : x);
@@ -3007,7 +2994,7 @@ $('backupInput').onchange=async(e)=>{
         saveHomeWpCfg();
       }
       if(typeof payload.colorSchemeMode==='string'){
-        setColorSchemeMode(payload.colorSchemeMode, false);
+setColorSchemeMode(payload.colorSchemeMode, false);
       }
       loadSettings();
       applyThemeForCurrentMode(getActiveThemeObj(), false, true, false);
@@ -3021,12 +3008,9 @@ $('backupInput').onchange=async(e)=>{
   }catch(err){ console.error(err); toast('恢复失败：' + err.message); }
 };
 
-/* ============================================================================
- * 段评系统（段评开关控制已有及新增段评；对话模式下无论气泡左右，段评一律锁定在气泡右下角且不挤压气泡尺寸）
- * ============================================================================ */
+/* 段评系统 */
 let activeCommentContext = null;
 const BUBBLE_SVG = '<svg class="bubble-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M8 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2m4 0a1 1 0 1 0 0 2a1 1 0 1 0 0-2m4 0a1 1 0 1 0 0 2a1 1 0 1 0 0-2"/><path fill="currentColor" d="M12 2C6.49 2 2 6.49 2 12c0 2.12.68 4.19 1.93 5.9l-1.75 2.53c-.21.31-.24.7-.06 1.03c.17.33.51.54.89.54h9c5.51 0 10-4.49 10-10S17.51 2 12 2m0 18H4.91L6 18.43c.26-.37.23-.88-.06-1.22A7.98 7.98 0 0 1 4.01 12c0-4.41 3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8Z"/></svg>';
-
 function getParaComments(chIdx, pIndex){
   if(!current || !current.bookmarks) return [];
   return current.bookmarks.filter(b => b.chapterIndex === chIdx && b.paraIndex === pIndex);
@@ -3046,7 +3030,7 @@ function updateParaBubbles(){
     const pIndex = +pEl.dataset.p;
     const chIdx = +pEl.dataset.ch;
     let oldBubble = pEl.querySelector('.para-bubble');
-    if(oldBubble) oldBubble.remove();
+if(oldBubble) oldBubble.remove();
     const temp = document.createElement('div');
     temp.innerHTML = getParaBubbleHtml(pIndex, chIdx);
     if(temp.firstChild) pEl.appendChild(temp.firstChild);
@@ -3095,7 +3079,7 @@ function renderCommentList(){
   $('csList').innerHTML = comments.map(c => {
     const cid = c.id || ('bm-' + (c.date || Date.now()));
     const mine = isMyComment(c.author);
-    const authorName = mine ? (userProfile.nickname || '我') : c.author;
+const authorName = mine ? (userProfile.nickname || '我') : c.author;
     const avatarUrl = mine ? userProfile.avatar : c.avatar;
     const timeStr = c.date ? new Date(c.date).toLocaleDateString() : '刚刚';
     return `
@@ -3116,7 +3100,7 @@ function renderCommentList(){
     btn.onclick = (e) => {
       e.stopPropagation();
       vibrate(15);
-      const cid = btn.dataset.like;
+const cid = btn.dataset.like;
       const target = current.bookmarks.find(b => (b.id || ('bm-' + (b.date || ''))) === cid);
       if(target){
         target.liked = !target.liked;
@@ -3148,7 +3132,7 @@ function renderCommentList(){
 async function handleSendComment(){
   if(!activeCommentContext || !current) return;
   const input = $('csInput');
-  const text = input.value.trim();
+const text = input.value.trim();
   if(!text) return toast('写点内容再发表吧~');
   vibrate(20);
   const { chIdx, pIndex, pText } = activeCommentContext;
@@ -3178,9 +3162,7 @@ async function handleSendComment(){
 $('csSendBtn').onclick = handleSendComment;
 $('csInput').onkeydown = (e) => { if(e.key === 'Enter') handleSendComment(); };
 
-/* ============================================================================
- * 阅读模式与进度管理（普通小说模式与对话模式分别记忆阅读位置，互不覆盖）
- * ============================================================================ */
+/* 阅读模式与进度管理：普通 / 对话模式分别记忆位置 */
 let renderedChapters = new Set();
 let isPrepending = false;
 
@@ -3216,7 +3198,7 @@ function splitDialogParagraph(raw){
   if(!out.length)out.push({type:'narration',text:raw});
   return out;
 }
-/* 指定右侧人物：根据引号前后的叙述判断说话人，判断不出时一律放左边 */
+/* 判定右侧人物，无法判断则放左边 */
 const SPEECH_RE=/说|道|问|答|喊|叫|笑|骂|吼|叹|嘀咕|喃喃|开口|回应|解释|补充|低声|轻声|哼|嚷|接话|嘟囔|呢喃|喝|劝|催|声/;
 const OBJECT_RE=/(对着|对|向着|向|看着|看了看|看了眼|看向|望着|望向|盯着|瞪着|朝着|朝|冲着|冲|跟着|跟|和|与|给|把|被|问|叫|拉着|扶着|打断|想起|想到|听到|听见|看见|见到)$/;
 const LEAD_RE=/^(只见|只听|却见|然而|但是|可是|不过|于是|随后|然后|接着|忽然|突然|这时候|这时|此时|而|但|却|就连|就见)+/;
@@ -3235,7 +3217,7 @@ function isSubjectIn(clause,names){
     return false;
   });
 }
-/* 返回 'me'（指定人物）/ 'other'（别人）/ ''（这段叙述看不出来） */
+/* 返回 me / other / 空 */
 function speakerOfTag(text,names,isAfter){
   const sentences=String(text||'').split(/[。！？!?；;…]+/).map(x=>x.trim()).filter(Boolean);
   const sentence=isAfter?sentences[0]:sentences[sentences.length-1];
@@ -3250,7 +3232,7 @@ function speakerOfTag(text,names,isAfter){
     const c=clauses[i];
     if(isSubjectIn(c,names))return 'me';
     if(/^(对方|那人|那个|这人|众人|老者|老人|少女|少年|男人|女人|母亲|父亲|妈妈|爸爸)/.test(c))return 'other';
-    const m=c.replace(LEAD_RE,'').match(/^(.*?)(说道|问道|喊道|答道|说|道|问|喊|答)$/);
+const m=c.replace(LEAD_RE,'').match(/^(.*?)(说道|问道|喊道|答道|说|道|问|喊|答)$/);
     if(m){
       const subject=m[1].replace(MANNER_RE,'');
       if(subject.length>=2&&subject.length<=4&&!/^[他她]/.test(subject))return 'other';
@@ -3274,7 +3256,7 @@ function resolveRightSides(paragraphs,names){
       const after=segs[i+1]?.type==='narration'?segs[i+1].text:'';
       if(/[：:]$/.test(before))return speakerOfTag(before,names,false)||'other';
       return (!/[：:]$/.test(after)&&speakerOfTag(after,names,true))||speakerOfTag(before,names,false);
-    });
+});
     let shared=found.find(Boolean)||pending;
     if(!shared){
       const quote=segs.filter(s=>s.type==='dialogue').map(s=>s.text).join('');
@@ -3297,7 +3279,7 @@ function resolveRightSides(paragraphs,names){
     });
   });
 }
-/* 自动识别说话人名字（按姓氏、称呼和“某某：”格式推断，认不出就不显示） */
+/* 识别说话人名字 */
 const SURNAMES='李王张刘陈杨黄赵吴周徐孙朱胡郭何高林郑谢罗梁宋唐许韩冯邓曹彭曾肖萧田董袁潘蒋蔡余杜叶程苏魏吕丁任沈姚卢姜崔钟谭陆汪范金石廖贾夏韦傅方白邹孟熊秦邱江尹薛阎段雷侯龙史陶黎贺顾毛郝龚邵万钱严武戴莫孔汤温康施洪季柳苗楚裴齐祁岳骆柯俞穆尚喻柏祝阮蓝庄晏瞿慕乔宁凌霍虞云洛纪舒靳翟';
 const TITLES='母亲|父亲|妈妈|爸爸|爷爷|奶奶|哥哥|姐姐|弟弟|妹妹|老者|老人|少女|少年|中年人|男人|女人|女孩|男孩|师父|师傅|师兄|师姐|师妹|师弟|掌柜|老板|经理|医生|老师|护士|司机|警察|丫鬟|管家|皇帝|皇上|太后|皇后|夫人|小姐|公子|大人|王爷';
 const NOT_NAMES=/^(方才|高兴|马上|白了|任何|周围|周身|严肃|严厉|余光|温柔|温和|苏醒|万分|许久|许多|何必|何况|何事|何人|曾经|江湖|云淡|高声|白眼|方向|莫名|莫非|洪亮|柳眉|陆续|宁愿|宁静|尚且|尚未|齐声|齐齐|钱包|黄昏|叶子|林子|王府|金光|石头|小心|小声|老实)/;
@@ -3311,7 +3293,7 @@ function collectNames(chIdx,extra){
         const script=seg.text.match(/^([\u4e00-\u9fa5]{2,4})[：:]$/);
         if(script&&!/[说道问喊答笑的了着]/.test(script[1]))set.add(script[1]);
         seg.text.split(/[，,。！？!?；;：:…—\s]+/).forEach(clause=>{
-          const m=clause.replace(LEAD_RE,'').match(NAME_RE);
+const m=clause.replace(LEAD_RE,'').match(NAME_RE);
           if(m&&!NOT_NAMES.test(m[1]))set.add(m[1]);
         });
       });
@@ -3337,7 +3319,7 @@ function resolveSpeakerNames(paragraphs,names){
   let history=[], pending='';
   return paragraphs.map(segs=>{
     const narration=segs.filter(s=>s.type==='narration').map(s=>s.text).join('');
-    if(!segs.some(s=>s.type==='dialogue')){
+if(!segs.some(s=>s.type==='dialogue')){
       pending=/[：:]$/.test(narration)?nameInTag(narration,names,false):'';
       history=[];
       return [];
@@ -3364,7 +3346,7 @@ function resolveSpeakerNames(paragraphs,names){
     });
   });
 }
-/* 只剩“某某说：”这类纯提示语时，名字已在头像上方显示，不再单独占一行旁白 */
+/* 纯提示语不再单独成行旁白 */
 function isBareNameTag(text,name){
   if(!name||!text.startsWith(name))return false;
   return /^(说道|问道|答道|喊道|笑道|说|道|问)?[：:。，,]?$/.test(text.slice(name.length));
@@ -3385,7 +3367,7 @@ function buildDialogEntries(chIdx){
         if(named){
           if(side === 'right') name = names.includes(name) ? name : names[0];
           else if(names.includes(name)) name = '';
-        }
+}
       }
       entries.push({...seg, side, name, ch:chIdx, pIndex, segmentIndex});
     });
@@ -3406,13 +3388,13 @@ function renderDialogEntry(entry){
   }
   const sideCls = entry.side === 'right' ? 'right' : 'left';
   const nameHtml=entry.name?`<span class="dialog-name">${esc(entry.name)}</span>`:'';
-  const avatar=`<div class="dialog-side">${nameHtml}<div class="dialog-avatar" aria-hidden="true">${getDialogAvatarHtml(sideCls,entry.name)}</div></div>`;
+const avatar=`<div class="dialog-side">${nameHtml}<div class="dialog-avatar" aria-hidden="true">${getDialogAvatarHtml(sideCls,entry.name)}</div></div>`;
   const message=`<div class="dialog-message-wrap"><div class="dialog-bubble">${esc(entry.text)}</div>${review}</div>`;
   return `<div class="dialog-item ${sideCls}${entry.name?' named':''}" data-dialog-ch="${entry.ch}" data-dialog-p="${entry.pIndex}" data-dialog-seg="${entry.segmentIndex}">${sideCls==='right'?message+avatar:avatar+message}</div>`;
 }
 function splitNames(v){ return String(v||'').split(/[,，、\/|\s]+/).filter(Boolean); }
 function getCastNames(){ return (current?.dialogCast||[]).flatMap(c=>splitNames(c.names)); }
-/* 没导入头像时显示姓氏 */
+/* 未导入头像时显示姓氏 */
 function surnameOf(name){
   if(/^(欧阳|上官|司马|诸葛|东方|独孤|令狐|皇甫|慕容|南宫|长孙|宇文|司徒|夏侯|轩辕|公孙)/.test(name)) return name.slice(0,2);
   if(/^[阿小老][\u4e00-\u9fa5]$/.test(name)) return name[1];
@@ -3420,7 +3402,7 @@ function surnameOf(name){
 }
 function getDialogAvatarHtml(side,name){
   const cast=name&&(current?.dialogCast||[]).find(c=>splitNames(c.names).includes(name));
-  let src='';
+let src='';
   if(side==='right') src=(!getRightSpeakerNames().length&&cast?.avatar)||current?.dialogAvatarRight||cast?.avatar||'';
   else src=cast?.avatar||'';
   if(src) return `<img src="${esc(src)}" alt="">`;
@@ -3439,7 +3421,7 @@ function rebuildDialogView(){
 function renderRightAvatar(){
   const btn=$('setRightAvatar');
   if(!btn||!current) return;
-  const name=splitNames(current.rightSpeaker)[0];
+const name=splitNames(current.rightSpeaker)[0];
   btn.innerHTML=current.dialogAvatarRight?`<img src="${esc(current.dialogAvatarRight)}" alt="">`:(name?esc(surnameOf(name)):'＋');
 }
 function renderCastList(){
@@ -3455,7 +3437,7 @@ function renderCastList(){
   const save=()=>putBook(current).catch(()=>{});
   box.querySelectorAll('[data-cast-img]').forEach(b=>b.onclick=()=>{ pendingAvatarTarget=current.dialogCast[+b.dataset.castImg]; $('dialogAvatarInput').click(); });
   box.querySelectorAll('[data-cast-name]').forEach(inp=>inp.onchange=()=>{
-    current.dialogCast[+inp.dataset.castName].names=inp.value.trim();
+current.dialogCast[+inp.dataset.castName].names=inp.value.trim();
     save(); rebuildDialogView(); renderCastList();
   });
   box.querySelectorAll('[data-cast-del]').forEach(b=>b.onclick=()=>{
@@ -3463,7 +3445,7 @@ function renderCastList(){
     save(); rebuildDialogView(); renderCastList();
   });
 }
-/* 头像居中裁成正方形并压缩 */
+/* 头像裁剪压缩 */
 function compressAvatar(file, cb){
   const img=new Image(); const url=URL.createObjectURL(file);
   img.onload=()=>{
@@ -3479,10 +3461,10 @@ function compressAvatar(file, cb){
   img.onerror=()=>{ URL.revokeObjectURL(url); cb(null) };
   img.src=url;
 }
-/* 头像按书保存：'right' 为右侧人物，对象为群像角色 */
+/* 头像按书保存 */
 let pendingAvatarTarget='right';
 $('dialogAvatarInput').onchange=e=>{
-  const f=e.target.files[0];
+const f=e.target.files[0];
   e.target.value='';
   if(!f||!current) return;
   const book=current, target=pendingAvatarTarget;
@@ -3508,7 +3490,7 @@ function captureNormalPosition(){
   if(block){
     ratio = Math.max(0, Math.min(1, (centerY - block.offsetTop) / Math.max(1, block.clientHeight)));
     const ps = [...block.querySelectorAll('p[data-p]')];
-    const found = ps.find(p => (block.offsetTop + p.offsetTop + p.offsetHeight) >= centerY);
+const found = ps.find(p => (block.offsetTop + p.offsetTop + p.offsetHeight) >= centerY);
     if(found) pIndex = Number(found.dataset.p) || 0;
     else if(ps.length) pIndex = ps.length - 1;
   }
@@ -3546,7 +3528,7 @@ function captureDialogPosition(){
   let ch = dialogChapter;
   let pIndex = 0;
   let segmentIndex = 0;
-  if(anchorItem){
+if(anchorItem){
     ch = Number(anchorItem.dataset.dialogCh) || 0;
     pIndex = Number(anchorItem.dataset.dialogP) || 0;
     segmentIndex = Number(anchorItem.dataset.dialogSeg) || 0;
@@ -3597,7 +3579,7 @@ function renderDialogHistory(){
   saveDialogReveal();
 }
 function replayDialogChapter(){
-  dialogCursor = Math.min(1, dialogEntries.length);
+dialogCursor = Math.min(1, dialogEntries.length);
   renderDialogHistory();
   $('reader').scrollTop = 0;
   captureDialogPosition();
@@ -3629,7 +3611,7 @@ function persistDialogState(){
 }
 
 function countUpTo(entries,p,seg){
-  return entries.filter(x => x.pIndex < p || (x.pIndex === p && x.segmentIndex <= seg)).length;
+return entries.filter(x => x.pIndex < p || (x.pIndex === p && x.segmentIndex <= seg)).length;
 }
 function jumpDialogToPosition(pos){
   if(!current || !chapters.length) return;
@@ -3638,7 +3620,7 @@ function jumpDialogToPosition(pos){
   const targetSeg = Math.max(0, Number(pos?.segmentIndex) || 0);
   const restoring = pos?.revealedCh !== undefined;
 
-  /* 旧版连续对话进度转换为按章节记录 */
+  /* 旧版连续进度转为按章节记录 */
   if(!current.dialogReveal){
     current.dialogReveal = {};
     const old = current.dialogPosition;
@@ -3653,7 +3635,7 @@ function jumpDialogToPosition(pos){
   let count = Number(current.dialogReveal[ch]) || 0;
   if(!restoring && targetP > 0){
     count = Math.max(count, dialogEntries.filter(x => x.pIndex < targetP).length + 1);
-  }
+}
   dialogCursor = Math.max(1, Math.min(dialogEntries.length, count));
   renderDialogHistory();
 
@@ -3680,7 +3662,7 @@ function enterDialogMode(preferSavedDialogPos=true){
     && current.dialogPosition.ch < chapters.length;
 
   dialogMode = true;
-  current.lastReadMode = 'dialog';
+current.lastReadMode = 'dialog';
   $('reader').classList.add('dialog-mode');
   $('dialogModeBtn').classList.add('active');
   applyReaderWallpaperAndMask();
@@ -3709,7 +3691,7 @@ function exitDialogMode(){
 
   const savedNorm = current.normalPosition;
   const ch = Math.max(0, Math.min(chapters.length - 1, savedNorm?.ch ?? current.activeChapter ?? 0));
-  const ratio = Math.max(0, Math.min(1, Number(savedNorm?.ratio ?? current.chapterRatio ?? 0)));
+const ratio = Math.max(0, Math.min(1, Number(savedNorm?.ratio ?? current.chapterRatio ?? 0)));
   const pIndex = Math.max(0, Number(savedNorm?.pIndex ?? 0));
 
   renderInfiniteInitial(ch, ratio, pIndex);
@@ -3739,7 +3721,7 @@ function applyDialogTheme(){
   const root = $('reader');
   const activeTheme = getEffectiveThemeObj();
   const variant = activeTheme ? getVariantForMode(activeTheme, light ? 'light' : 'night') : null;
-  const d = variant?.dialog || {};
+const d = variant?.dialog || {};
 
   const vars = {
     '--dialog-bg': d.bg || (light ? '#faf7f2' : '#16181a'),
@@ -3755,7 +3737,7 @@ function applyDialogTheme(){
     '--dialog-font-size': (settings.dialogFontSize || 15) + 'px',
     '--dialog-narration-size': Math.max(11, (settings.dialogFontSize || 15) - 2) + 'px',
     '--dialog-bubble-max-w': (settings.dialogBubbleMaxW || 76) + '%',
-    '--dialog-side-pad': (settings.dialogSidePad || 18) + 'px',
+'--dialog-side-pad': (settings.dialogSidePad || 18) + 'px',
     '--dialog-item-gap': (settings.dialogItemGap || 12) + 'px',
     '--dialog-radius': (settings.dialogRadius || 15) + 'px'
   };
@@ -3779,7 +3761,7 @@ function scopeDialogCss(css){
     sel=sel.trim();
     if(!sel)return all;
     if(/^@(media|supports|container|layer)\b/i.test(sel))return `${sel}{${scopeDialogCss(body)}}`;
-    if(/^@keyframes\b/i.test(sel))return all;
+if(/^@keyframes\b/i.test(sel))return all;
     if(sel.startsWith('@'))return '';
     return sel.split(',').map(x=>{
       x=x.trim();
@@ -3806,7 +3788,7 @@ function buildChapterBlockHtml(chIdx){
       safeParas.push(...parts);
     }else{
       safeParas.push(raw);
-    }
+}
   }
   let dividerHtml = chIdx > 0 ? `<div class="chapter-divider">第 ${chIdx+1} 章</div>` : '';
   let contentHtml = safeParas.map((x, i) => {
@@ -3838,7 +3820,7 @@ function pruneFarChapters(centerCh){
 }
 function appendChapter(chIdx){
   if(chIdx < 0 || chIdx >= chapters.length || renderedChapters.has(chIdx)) return;
-  const temp = document.createElement('div');
+const temp = document.createElement('div');
   temp.innerHTML = buildChapterBlockHtml(chIdx);
   $('articleStream').appendChild(temp.firstElementChild);
   renderedChapters.add(chIdx);
@@ -3861,7 +3843,7 @@ function renderInfiniteInitial(targetIdx, ratio=0, targetPIndex=null){
   renderedChapters.clear();
   $('articleStream').innerHTML = '';
   if(targetIdx > 0) appendChapter(targetIdx - 1);
-  appendChapter(targetIdx);
+appendChapter(targetIdx);
   if(targetIdx < chapters.length - 1) appendChapter(targetIdx + 1);
   current.activeChapter = targetIdx;
   markChapterRead(targetIdx);
@@ -3888,7 +3870,7 @@ function checkInfiniteScroll(){
   if(!current || dialogMode) return;
   const container = $('reader');
   const scrollTop = container.scrollTop;
-  const scrollHeight = container.scrollHeight;
+const scrollHeight = container.scrollHeight;
   const clientHeight = container.clientHeight;
   const centerY = scrollTop + clientHeight * 0.45;
   const blocks = $('articleStream').children;
@@ -3913,9 +3895,9 @@ function checkInfiniteScroll(){
   if(scrollHeight - scrollTop - clientHeight < clientHeight * 3 && maxCh < chapters.length - 1){
     appendChapter(maxCh + 1);
   }
-  /* 滑动途中只在快撞到顶部时才插入上一章，其余等停稳后处理，避免打断惯性滑动造成闪屏 */
+  /* 靠近顶部时才预插入上一章，避免滑动闪屏 */
   if(scrollTop < 80 && !isPrepending && minCh > 0){
-    isPrepending = true;
+isPrepending = true;
     prependChapter(minCh - 1);
     setTimeout(() => { isPrepending = false; }, 120);
   }
@@ -3943,7 +3925,7 @@ function updateReadInfo(){
   if(!current) return;
   const idx = currentChapterIndex();
   const overallPct = Math.round(((idx + 1) / Math.max(1, chapters.length)) * 100);
-  $('readPct').textContent = overallPct + '%';
+$('readPct').textContent = overallPct + '%';
   $('progressBar').style.width = overallPct + '%';
   current.progress = Math.min(1, overallPct / 100);
 }
@@ -3971,7 +3953,7 @@ $('dialogStream').addEventListener('click',e=>{
   if(act){
     e.stopPropagation();
     if(act.dataset.dialogAct==='replay'){ markReadActive(); vibrate(15); replayDialogChapter(); }
-    else $('nextBtn').click();
+else $('nextBtn').click();
     return;
   }
   const bubble=e.target.closest('.para-bubble');
@@ -4002,7 +3984,7 @@ $('reader').addEventListener('touchstart', e => {
   markReadActive();
   readerTouching = true;
   clearTimeout(settleTimer);
-  touchStartY = e.touches[0].clientY;
+touchStartY = e.touches[0].clientY;
   touchStartX = e.touches[0].clientX;
   isTouchMoving = false;
 }, {passive:true});
@@ -4032,7 +4014,7 @@ $('reader').addEventListener('scroll', () => {
     flushReadTime(false);
     if(dialogMode) captureDialogPosition();
     else captureNormalPosition();
-    current.lastRead = Date.now();
+current.lastRead = Date.now();
     try{ await putBook(current); }catch(e){}
   }, 320);
 }, {passive:true});
@@ -4055,7 +4037,7 @@ $('reader').addEventListener('click', e => {
     if(e.target.closest('.para-bubble')) return;
     const rect=$('reader').getBoundingClientRect(),x=e.clientX-rect.left;
     if(x<rect.width*.30||x>rect.width*.70){advanceDialog();return;}
-    const hidden=$('readerTop').classList.contains('hide');
+const hidden=$('readerTop').classList.contains('hide');
     hidden?showReaderUI():hideReaderUI();
     return;
   }
@@ -4084,7 +4066,7 @@ $('nextBtn').onclick=()=>{
   }
 };
 $('markBtn').onclick=(e)=>{
-  e.stopPropagation();
+e.stopPropagation();
   markReadActive();
   vibrate(15);
   settings.showBubbles = !settings.showBubbles;
@@ -4120,7 +4102,7 @@ function loadVoicesList(){
   const select = $('ttsVoiceSelect');
   select.innerHTML = '';
   let zhVoices = voices.filter(v => /zh|cmn|chinese/i.test(v.lang) || /xiaoxiao|yunxi|huihui|yaoyao|tingting|sinji|kangkang|mei-jia/i.test(v.name));
-  let otherVoices = voices.filter(v => !zhVoices.includes(v));
+let otherVoices = voices.filter(v => !zhVoices.includes(v));
   let finalVoices = [...zhVoices, ...otherVoices];
   finalVoices.forEach(v => {
     const opt = document.createElement('option');
@@ -4149,7 +4131,7 @@ function initTTSParagraphs(chIdx){
     const items = document.querySelectorAll('#dialogStream .dialog-item');
     items.forEach(item => {
       const c = item.cloneNode(true);
-      c.querySelectorAll('.para-bubble,.dialog-review,.dialog-name').forEach(n => n.remove());
+c.querySelectorAll('.para-bubble,.dialog-review,.dialog-name').forEach(n => n.remove());
       const t = c.textContent.trim();
       if(t) ttsParas.push({ el: item, text: t, ch: Number(item.dataset.dialogCh) || chIdx });
     });
@@ -4174,7 +4156,7 @@ function speakCurrent(){
       setTimeout(() => {
         initTTSParagraphs(curCh + 1);
         speakCurrent();
-      }, 300);
+}, 300);
     }else{
       stopTTS();
       toast('已朗读完毕');
@@ -4252,7 +4234,7 @@ function renderDir(){
     const isCur = i === idx;
     const isRead = !isCur && readSet.has(i);
     return `<button class="chapteritem ${isCur?'cur':''} ${isRead?'read':''}" data-ch="${i}">${esc(c.title)}</button>`;
-  }).join('');
+}).join('');
   document.querySelectorAll('[data-ch]').forEach(el=>el.onclick=()=>{
     vibrate(15);
     const targetCh = +el.dataset.ch;
@@ -4285,7 +4267,7 @@ $('toolFontMin').onclick=()=>{
   }else{
     settings.font=Math.max(14,settings.font-1);
     applySettings();
-    saveSettings();
+saveSettings();
     toast(`字号 ${settings.font}px`);
   }
   showReaderUI();
@@ -4322,7 +4304,7 @@ async function openBook(id){
     };
   }
   if(!current.dialogPosition){
-    current.dialogPosition = {
+current.dialogPosition = {
       ch: Math.max(0, Math.min(chapters.length - 1, current.activeChapter || 0)),
       pIndex: 0,
       segmentIndex: 0,
@@ -4359,7 +4341,7 @@ async function openBook(id){
   statusTimer = setInterval(updateStatusBar, 30000);
   current.lastRead=Date.now();
   try{await putBook(current)}catch(e){}
-  renderShelf();
+renderShelf();
   showReaderUI();
   if(!readerHistoryPushed){
     try{ history.pushState({moyeReader:1},''); readerHistoryPushed=true; }catch(e){}
@@ -4396,7 +4378,7 @@ function showSheet(title,html){
   $('sheetTitle').textContent=title;$('sheetBody').innerHTML=html;
   $('closeSheet').style.display = '';
   const full = title === '全局主题库' || title === '阅读设置';
-  if($('drawer').classList.contains('full') !== full) document.querySelector('.sheet').scrollTop = 0;
+if($('drawer').classList.contains('full') !== full) document.querySelector('.sheet').scrollTop = 0;
   $('drawer').classList.toggle('full', full);
   $('closeSheet').textContent = full ? '‹' : '完成';
   $('closeSheet').style.display = title === '编辑个人资料' ? 'none' : '';
@@ -4420,17 +4402,11 @@ $('drawer').onclick=e=>{
     }
     $('drawer').classList.remove('show');
     if($('reader').style.display==='block')showReaderUI();
-  }
+}
 };
 
-/* ============================================================================
- * 精简版阅读设置面板：
- * - 已删除昼夜/全局主题切换（仅保留在主页面）
- * - 已删除段评开关（直接使用阅读页顶部段评按钮）
- * - 已删除防误触保护与减少动画效果
- * - 阅读背景壁纸与遮罩仅在普通阅读 & 对话阅读之间互通，与主页面壁纸彻底隔离
- * ============================================================================ */
-/* 设置面板里只显示小缩略图，避免每次打开都解码整张大壁纸 */
+/* 阅读设置面板 */
+/* 设置面板仅显示小缩略图 */
 const thumbCache=new Map();
 function fillWallpaperThumbs(list){
   list.forEach(w=>{
@@ -4459,7 +4435,7 @@ $('toolSetting').onclick=async()=>{
   const [allWallpapers, allFonts] = await Promise.all([
     getAllItems('wallpapers'),
     getAllItems('fonts')
-  ]);
+]);
   const activeReaderWpId = settings.readerBgId || '';
 
   let bgListHtml = allWallpapers.length ? `
@@ -4482,7 +4458,7 @@ $('toolSetting').onclick=async()=>{
           ${esc(f.name)}
           <span class="del-fbtn" data-delf="${f.id}">✕</span>
         </span>
-      `).join('')}
+`).join('')}
     </div>
   ` : '<div style="margin-top:6px;font-size:11px;color:var(--muted)">字体库空，导入字体后自动存入。</div>';
 
@@ -4496,13 +4472,13 @@ $('toolSetting').onclick=async()=>{
  <div class="field">正文字号 <input id="fontRange" type="range" min="14" max="32" value="${settings.font}"><b id="fontVal">${settings.font}px</b></div>
  <div class="field">正文行距 <input id="lineRange" type="range" min="1.4" max="2.5" step=".05" value="${settings.line}"><b id="lineVal">${settings.line}</b></div>
  <div style="margin:12px 0 4px;font-size:12px;font-weight:700;color:var(--gold)">对话模式与气泡布局</div>
- <div class="field">对话字号 <input id="dFontRange" type="range" min="12" max="24" value="${settings.dialogFontSize||15}"><b id="dFontVal">${settings.dialogFontSize||15}px</b></div>
+<div class="field">对话字号 <input id="dFontRange" type="range" min="12" max="24" value="${settings.dialogFontSize||15}"><b id="dFontVal">${settings.dialogFontSize||15}px</b></div>
  <div class="field">气泡最大宽度 <input id="dWidthRange" type="range" min="58" max="86" step="2" value="${settings.dialogBubbleMaxW||76}"><b id="dWidthVal">${settings.dialogBubbleMaxW||76}%</b></div>
  <div class="field">左右屏幕边距 <input id="dPadRange" type="range" min="14" max="32" step="2" value="${settings.dialogSidePad||18}"><b id="dPadVal">${settings.dialogSidePad||18}px</b></div>
  <div class="field">气泡上下间距 <input id="dGapRange" type="range" min="6" max="24" step="1" value="${settings.dialogItemGap||12}"><b id="dGapVal">${settings.dialogItemGap||12}px</b></div>
  <div class="field">气泡圆角弧度 <input id="dRadiusRange" type="range" min="6" max="24" step="1" value="${settings.dialogRadius||15}"><b id="dRadiusVal">${settings.dialogRadius||15}px</b></div>
  <div class="field">头像形状 <div style="display:flex;gap:6px"><button data-avatar-shape="circle" class="${settings.dialogAvatarShape!=='square'?'primary':''}">圆形</button><button data-avatar-shape="square" class="${settings.dialogAvatarShape==='square'?'primary':''}">方形</button></div></div>
- <div class="field" style="display:block">
+<div class="field" style="display:block">
    <div>右侧角色</div>
    <div class="cast-row">
      <button id="clearRight">删除</button>
@@ -4524,7 +4500,7 @@ $('toolSetting').onclick=async()=>{
  ${opacityHtml}
  <div class="field" style="display:block">
    <div style="display:flex;justify-content:space-between;align-items:center">
-     <span>阅读字体库</span>
+<span>阅读字体库</span>
      <div style="display:flex">${resetFontBtn}<button id="setFont">＋ 导入</button></div>
    </div>
    ${fontChipsHtml}
@@ -4538,7 +4514,7 @@ $('toolSetting').onclick=async()=>{
  $('lineRange').oninput=e=>{settings.line=+e.target.value;$('lineVal').textContent=settings.line;applySettings();saveSettings()};
 
  $('dFontRange').oninput=e=>{settings.dialogFontSize=+e.target.value;$('dFontVal').textContent=settings.dialogFontSize+'px';applyDialogTheme();saveSettings()};
- $('dWidthRange').oninput=e=>{settings.dialogBubbleMaxW=+e.target.value;$('dWidthVal').textContent=settings.dialogBubbleMaxW+'%';applyDialogTheme();saveSettings()};
+$('dWidthRange').oninput=e=>{settings.dialogBubbleMaxW=+e.target.value;$('dWidthVal').textContent=settings.dialogBubbleMaxW+'%';applyDialogTheme();saveSettings()};
  $('dPadRange').oninput=e=>{settings.dialogSidePad=+e.target.value;$('dPadVal').textContent=settings.dialogSidePad+'px';applyDialogTheme();saveSettings()};
  $('dGapRange').oninput=e=>{settings.dialogItemGap=+e.target.value;$('dGapVal').textContent=settings.dialogItemGap+'px';applyDialogTheme();saveSettings()};
  $('dRadiusRange').oninput=e=>{settings.dialogRadius=+e.target.value;$('dRadiusVal').textContent=settings.dialogRadius+'px';applyDialogTheme();saveSettings()};
@@ -4555,7 +4531,7 @@ $('toolSetting').onclick=async()=>{
    refreshDialogAvatars();
  };
  $('addCast').onclick=()=>{
-   (current.dialogCast||(current.dialogCast=[])).push({names:'',avatar:''});
+(current.dialogCast||(current.dialogCast=[])).push({names:'',avatar:''});
    putBook(current).catch(()=>{});
    renderCastList();
  };
@@ -4587,7 +4563,7 @@ $('toolSetting').onclick=async()=>{
      settings.readerBgOpacity = val;
      settings.userAdjustedReaderMask = true;
      $('bgOpacityVal').textContent=Math.round(val*100)+'%';
-     applyReaderWallpaperAndMask();
+applyReaderWallpaperAndMask();
      saveSettings();
    };
  }
@@ -4622,7 +4598,7 @@ $('toolSetting').onclick=async()=>{
        vibrate(15);
        settings.readerBgId = target.id;
        currentReaderBgData = target.data;
-       saveSettings();
+saveSettings();
        applyReaderWallpaperAndMask();
        $('toolSetting').click();
        toast('已应用阅读壁纸（普通/对话通用）');
@@ -4658,7 +4634,7 @@ $('toolSetting').onclick=async()=>{
        $('toolSetting').click();
        toast('已应用字体');
      }
-   };
+};
  });
  document.querySelectorAll('[data-delf]').forEach(btn=>{
    btn.onclick=async(e)=>{
@@ -4687,7 +4663,7 @@ $('toolSetting').onclick=async()=>{
   if(author===null) return;
   current.author=author.trim();
   try{await putBook(current);books=await allBooks();renderShelf()}catch(e){}
-  $('toolSetting').click();toast('作者已更新');
+$('toolSetting').click();toast('作者已更新');
  };
  $('deleteBook').onclick=async()=>{
   if(!confirm('确定要删除这本书吗？'))return;
@@ -4704,7 +4680,7 @@ $('toolSetting').onclick=async()=>{
  };
 };
 
-/* 壁纸、字体、封面上传（主页面壁纸存入 theme_wallpapers，阅读页壁纸存入 wallpapers，互不干扰） */
+/* 壁纸/字体/封面上传：主页面与阅读页壁纸分库存储 */
 function compressWallpaper(file, cb){
   const img=new Image(); const url=URL.createObjectURL(file);
   img.onload=()=>{
@@ -4714,7 +4690,7 @@ function compressWallpaper(file, cb){
       const s=Math.min(maxW/w,maxH/h,1); w=Math.round(w*s); h=Math.round(h*s);
       const c=document.createElement('canvas'); c.width=w; c.height=h;
       c.getContext('2d').drawImage(img,0,0,w,h);
-      cb(c.toDataURL('image/jpeg',0.8));
+cb(c.toDataURL('image/jpeg',0.8));
     }catch(e){ cb(null) }
     URL.revokeObjectURL(url);
   };
@@ -4745,7 +4721,7 @@ $('readerBgInput').onchange=e=>{
   if(!file) return;
   toast('正在处理阅读壁纸...');
   compressWallpaper(file, async dataUrl=>{
-    if(!dataUrl) return toast('图片解析失败');
+if(!dataUrl) return toast('图片解析失败');
     const newItem = { id: genId(), data: dataUrl, created: Date.now() };
     const saved = await saveItem('wallpapers', newItem);
     if(!saved) return toast('阅读壁纸保存失败，浏览器存储可能不足');
@@ -4797,7 +4773,7 @@ $('coverInput').onchange=e=>{
     if(!dataUrl) return toast('封面生成失败');
     current.cover=dataUrl;
     try{await putBook(current);books=await allBooks();renderShelf()}catch(e){}
-    toast('封面已更新');
+toast('封面已更新');
   });
 };
 
@@ -4812,7 +4788,7 @@ function applySettings(){
   applyDialogTheme();
 }
 
-/* 主题配色应用：普通阅读器、顶栏底栏、设置弹窗、对话阅读器同步统一 */
+/* 主题配色同步至阅读器与弹窗 */
 function applyTheme(){
   const mode = isLightModeActive() ? 'light' : 'night';
   const activeTheme = getEffectiveThemeObj();
@@ -4823,7 +4799,7 @@ function applyTheme(){
     ui: mode === 'light' ? 'rgba(241, 235, 224, 0.90)' : 'rgba(26, 29, 32, 0.90)',
     sbGlass: mode === 'light' ? 'rgba(252, 250, 245, 0.75)' : 'rgba(22, 24, 26, 0.72)',
     sheetBg: mode === 'light' ? '#f1ebe0' : '#1a1d20'
-  };
+};
 
   document.documentElement.style.setProperty('--reader-bg', t.bg);
   document.documentElement.style.setProperty('--reader-text', t.text);
@@ -4854,7 +4830,7 @@ function applyTheme(){
 /* 阅读历史 */
 $('historyBtn').onclick=()=>{
   vibrate(15);
-  let hist = books.filter(b => b.lastRead > 0 || (b.readTime && b.readTime > 0) || b.progress > 0);
+let hist = books.filter(b => b.lastRead > 0 || (b.readTime && b.readTime > 0) || b.progress > 0);
   hist.sort((a,b) => (b.lastRead || 0) - (a.lastRead || 0));
   if(!hist.length){
     showSheet('阅读历史', `<div class="empty" style="border:none;padding:24px 0"><div style="color:var(--gold);display:flex;justify-content:center"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px;stroke:var(--gold)"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><strong>暂无阅读记录</strong>开始阅读任意书籍后将自动记录历史与时长。</div>`);
@@ -4866,7 +4842,7 @@ $('historyBtn').onclick=()=>{
     const modeTag = b.lastReadMode === 'dialog' ? ' · 对话阅读' : '';
     const dateStr = b.lastRead ? new Date(b.lastRead).toLocaleDateString() : '最近';
     return `<div class="field" style="cursor:pointer;padding:12px 4px" data-hid="${b.id}">
-      <div style="flex:1;min-width:0;padding-right:8px">
+<div style="flex:1;min-width:0;padding-right:8px">
         <div style="font-size:13.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px">${esc(b.title)}</div>
         <div style="font-size:11px;color:var(--muted)">进度 ${pct}${modeTag} · 累计阅读 <span style="color:var(--gold)">${timeStr}</span> · ${dateStr}</div>
       </div>
@@ -4892,7 +4868,7 @@ window.addEventListener('popstate', () => {
 });
 
 async function restoreAssetsOnLoad(){
-  const [allFonts, allWallpapers, allHomeWallpapers] = await Promise.all([
+const [allFonts, allWallpapers, allHomeWallpapers] = await Promise.all([
     getAllItems('fonts'),
     getAllItems('wallpapers'),
     getAllItems('theme_wallpapers')
