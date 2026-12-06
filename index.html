@@ -37,7 +37,7 @@
   --dialog-bubble-max-w:76%;
   --dialog-side-pad:18px;
   --dialog-item-gap:12px;
-  --dialog-radius:15px;
+  --dialog-radius:20px;
   --dialog-left-bubble:#272b30;
   --dialog-left-text:#ece7dd;
   --dialog-left-border:rgba(255,255,255,0.08);
@@ -456,17 +456,9 @@ background-size:cover!important;
 .reader-status-bar span{overflow:hidden;text-overflow:ellipsis}
 .reader-status-bar #statusBarRight{flex-shrink:0;margin-left:10px}
 .reader-status-bar #statusBarTime{flex-shrink:0}
-.sb-batt{flex-shrink:0}
 .ico{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:-2px}
 .tts-controls .ico{width:16px;height:16px}
 .tts-controls button.main-play .ico{width:20px;height:20px}
-.sb-batt{display:inline-flex;align-items:center;gap:6px}
-.sb-batt .shell{position:relative;width:36px;height:15px;border:1.2px solid currentColor;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.sb-batt .shell:after{content:"";position:absolute;right:-3.5px;top:4px;width:2px;height:6px;background:currentColor;border-radius:0 1.5px 1.5px 0}
-.sb-batt .fill{position:absolute;left:1.5px;top:1.5px;bottom:1.5px;border-radius:6.5px;background:var(--gold);opacity:.38}
-.sb-batt .num{position:relative;font-size:8.5px;font-variant-numeric:tabular-nums;z-index:1;letter-spacing:.2px}
-.sb-batt .chg{position:relative;z-index:1;width:7.5px;height:7.5px;margin-left:2px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.sb-batt.low .fill{background:#e0685c;opacity:.55}
 .article-stream{position:relative;z-index:37;min-height:100dvh}
 /* 对话式小说统一呈现层：严格锁定气泡宽度、内边距与左右安全距，段评开关绝不影响气泡尺寸/位置 */
 #dialogStream{
@@ -551,7 +543,7 @@ max-width:90%;
   width:100%;
   box-sizing:border-box;
   padding:10px 14px 12px;
-  border-radius:6px var(--dialog-radius,15px) var(--dialog-radius,15px) var(--dialog-radius,15px);
+  border-radius:var(--dialog-radius,20px);
   font-size:1em;
   background:var(--dialog-left-bubble);
   color:var(--dialog-left-text);
@@ -565,7 +557,7 @@ max-width:90%;
   transition:background .2s,color .2s,border-color .2s;
 }
 .dialog-item.right .dialog-bubble{
-  border-radius:var(--dialog-radius,15px) 6px var(--dialog-radius,15px) var(--dialog-radius,15px);
+  border-radius:var(--dialog-radius,20px);
 background:var(--dialog-right-bubble);
   color:var(--dialog-right-text);
   border-color:var(--dialog-right-border, rgba(128,128,128,0.14));
@@ -603,6 +595,8 @@ background:var(--dialog-right-bubble);
 .chapter-block h1{font-size:1.25em;text-align:center;font-weight:600;margin:0 0 1.6em;letter-spacing:.03em}
 .chapter-block p{margin:0 0 var(--para);text-indent:2em;position:relative;transition:background .2s,border-radius .2s}
 .chapter-block p.tts-active,.dialog-item.tts-active .dialog-bubble,.dialog-item.narration.tts-active{background:rgba(197,166,107,.25)!important;border-radius:6px}
+.said{color:var(--said-color,var(--gold));background:var(--said-bg,transparent);border-radius:4px;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.no-said .said{color:inherit;background:none;padding:0}
 .chapter-divider{text-align:center;padding:36px 0 10px;color:var(--gold);font-size:12px;opacity:.8;display:flex;align-items:center;justify-content:center;gap:12px}
 .chapter-divider:before,.chapter-divider:after{content:"";width:40px;height:1px;background:var(--gold);opacity:.4}
 /* @三水 · 段评气泡（严格不改变正文段落宽高与行框高度） */
@@ -757,6 +751,11 @@ input[type=file]{display:none}
 .comment-sheet .cs-footer{border-top:1px solid var(--line)}
 .comment-sheet .cs-input-box{background:var(--panel2);border-color:transparent;padding:8px 14px;min-width:0}
 .comment-sheet .cs-send-btn{background:var(--text)!important;color:var(--bg)!important;border:none!important;font-weight:800;box-shadow:none!important;border-radius:999px;padding:8px 18px}
+.sideDrawer .chapteritem,.sideDrawer .chapteritem.read,.sideDrawer .chapteritem.cur{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;width:100%;padding:11px 4px}
+.sideDrawer .chapteritem.cur{color:var(--gold);font-weight:600}
+.chapterlist{gap:0}
+/* 推特式对话气泡：只改形状与配色 */
+.dialog-bubble{padding:9px 16px 10px;line-height:1.6;border-radius:var(--dialog-radius,20px)!important;box-shadow:none;border:none}
 </style>
 <style id="dynamic-theme-style"></style>
 <style id="dynamic-theme-custom-style"></style>
@@ -834,9 +833,6 @@ input[type=file]{display:none}
    <span id="statusBarTitle" style="max-width:44%">章节</span>
    <span id="statusBarRight" style="display:inline-flex;align-items:center;gap:8px;flex-shrink:0">
      <span id="statusBarTime">午 12:00</span>
-     <span class="sb-batt" id="statusBarBatt">
-       <span class="shell"><span class="fill" id="battFill"></span><span class="num" id="battNum">100%</span></span>
-</span>
    </span>
  </div>
  <div class="article-stream" id="articleStream"></div>
@@ -939,6 +935,7 @@ let settings={
   readerBgOpacity:0.85,
   userAdjustedReaderMask:false,
   showBubbles:true,
+  saidColor:true,
   ttsRate:1.0,
   ttsVoice:'',
   bubbleActBg:'',
@@ -947,9 +944,9 @@ let settings={
   dialogBubbleMaxW:76,
   dialogSidePad:18,
   dialogItemGap:12,
-  dialogRadius:15,
+  dialogRadius:20,
   dialogCustomCss:'',
-  dialogAvatarShape:'circle'
+  twBubble:true
 };
 
 /* 主页面独立壁纸与雾罩配置（仅作用于主页面，与阅读页普通/对话壁纸互不干扰） */
@@ -1084,7 +1081,7 @@ function monoVariant(light){
 const text=light?'#0f1419':'#e7e9ea', muted=light?'#536471':'#71767b', line=light?'#eff3f4':'#2f3336';
   return {
     global:{'--bg':bg,'--panel':panel,'--panel2':panel2,'--text':text,'--muted':muted,'--gold':text,'--line':line,
-      '--glass-bg':light?'rgba(255,255,255,0.7)':'rgba(255,255,255,0.06)','--glass-border':light?'#cfd9de':'#536471'},
+      '--glass-bg':light?'rgba(255,255,255,0.7)':'rgba(255,255,255,0.06)','--glass-border':light?'#cfd9de':'#536471','--said-color':light?'#1a6fc2':'#6cb4ff','--said-bg':light?'rgba(26,111,194,0.07)':'rgba(108,180,255,0.10)'},
     home:{'--cover-bg':light?'linear-gradient(145deg,#f7f9f9,#dfe5e8)':'linear-gradient(145deg,#202327,#0b0c0d)','--cover-border':muted,'--cover-text':text,'--cover-author':muted},
     reader:{bg,text,ui:light?'rgba(255,255,255,0.94)':'rgba(0,0,0,0.92)',sbGlass:light?'rgba(255,255,255,0.8)':'rgba(0,0,0,0.7)',sheetBg:light?'#ffffff':'#000000',bubbleActBg:text,customCss:''},
     dialog:{bg,text,muted,narration:muted,leftBubble:panel2,leftText:text,leftBorder:'transparent',rightBubble:text,rightText:bg,rightBorder:'transparent',customCss:''},
@@ -1098,98 +1095,6 @@ const BUILTIN_THEMES = [
     desc: '夜间纯黑 / 白间纯白 · 默认主题',
     builtin: true,
     variants: { night: monoVariant(false), light: monoVariant(true) }
-  },
-  {
-    id: 'builtin-moye-gold',
-    name: '末页暗金',
-    desc: '夜间曜黑流金 / 白间象牙流金 · 全端统一沉稳配色',
-    builtin: true,
-    variants: {
-      night: {
-        global: {
-          '--bg': '#111315',
-          '--panel': '#1a1d20',
-          '--panel2': '#22262a',
-          '--text': '#e8e2d7',
-          '--muted': '#9b9a94',
-          '--gold': '#c5a66b',
-          '--line': '#34383b',
-          '--glass-bg': 'rgba(255,255,255,0.06)',
-          '--glass-border': 'rgba(255,255,255,0.16)'
-        },
-        home: {
-          '--cover-bg': 'linear-gradient(145deg,#2b3035,#141719)',
-          '--cover-border': '#c5a66b',
-          '--cover-text': '#d8be8a',
-          '--cover-author': '#9e885d'
-        },
-        reader: {
-          bg: '#16181a',
-          text: '#e3dccb',
-          ui: 'rgba(26, 29, 32, 0.90)',
-sbGlass: 'rgba(22, 24, 26, 0.72)',
-          sheetBg: '#1a1d20',
-          bubbleActBg: 'linear-gradient(135deg, #d8bc82, #b8934e)',
-          customCss: `.article-stream .chapter-block h1 { color: #d8be8a; letter-spacing: .08em; border-bottom: 1px solid rgba(197,166,107,.24); padding-bottom: .5em; }`
-        },
-        dialog: {
-          bg: '#16181a',
-          text: '#e8e2d7',
-          leftBubble: '#24282d',
-          leftText: '#ece7dd',
-          leftBorder: 'rgba(197,166,107,0.18)',
-          rightBubble: '#3b3528',
-          rightText: '#f2e6cf',
-          rightBorder: 'rgba(197,166,107,0.34)',
-          narration: '#a69e90',
-          muted: '#8f8c84',
-          customCss: ''
-        },
-        appCss: ''
-      },
-      light: {
-        global: {
-          '--bg': '#faf7f2',
-          '--panel': '#f1ebe0',
-          '--panel2': '#e6decb',
-          '--text': '#26231f',
-          '--muted': '#7a7267',
-          '--gold': '#9a6d26',
-          '--line': '#dcd2be',
-          '--glass-bg': 'rgba(255,255,255,0.52)',
-'--glass-border': 'rgba(154,109,38,0.22)'
-        },
-        home: {
-          '--cover-bg': 'linear-gradient(145deg,#f3ece0,#ddd0b8)',
-          '--cover-border': '#9a6d26',
-          '--cover-text': '#5a3d10',
-          '--cover-author': '#7c5d2c'
-        },
-        reader: {
-          bg: '#fcfaf5',
-          text: '#26231f',
-          ui: 'rgba(241, 235, 224, 0.90)',
-          sbGlass: 'rgba(252, 250, 245, 0.75)',
-          sheetBg: '#f1ebe0',
-          bubbleActBg: 'linear-gradient(135deg, #c99b52, #9a6d26)',
-          customCss: `.article-stream .chapter-block h1 { color: #7c5518; letter-spacing: .08em; border-bottom: 1px solid rgba(154,109,38,.25); padding-bottom: .5em; }`
-        },
-        dialog: {
-          bg: '#faf7f2',
-          text: '#26231f',
-          leftBubble: '#ffffff',
-          leftText: '#26231f',
-          leftBorder: 'rgba(154,109,38,0.16)',
-          rightBubble: '#efe3cc',
-          rightText: '#3b290e',
-          rightBorder: 'rgba(154,109,38,0.28)',
-narration: '#756b5e',
-          muted: '#8c8275',
-          customCss: ''
-        },
-        appCss: ''
-      }
-    }
   },
   {
     id: 'builtin-parchment',
@@ -1457,6 +1362,20 @@ sbGlass: 'rgba(28, 23, 25, 0.74)',
   }
 ];
 
+/* 仅「纯粹黑白」使用推特私信气泡配色，其他主题保持各自原色 */
+(function(){
+  const TW={
+    night:{leftBubble:'#202327',leftText:'#e7e9ea',leftBorder:'transparent',rightBubble:'#4a9be8',rightText:'#ffffff',rightBorder:'transparent'},
+    light:{leftBubble:'#eff3f4',leftText:'#0f1419',leftBorder:'transparent',rightBubble:'#4a9be8',rightText:'#ffffff',rightBorder:'transparent'}
+  };
+  BUILTIN_THEMES.filter(t=>t.id==='builtin-mono').forEach(t=>{
+    ['night','light'].forEach(m=>{
+      const d=t.variants[m].dialog;
+      Object.assign(d,TW[m]);
+      if(m==='night') d.leftBubble='#161616';
+    });
+  });
+})();
 let customThemes = [];
 /* 默认主题改为黑白：原先停留在旧默认主题的切换一次，自己选过别的主题则保留 */
 try{
@@ -1530,7 +1449,7 @@ function normalizeVariant(vRaw, fallbackMode){
   const allowedGlobalVars = [
     '--bg','--panel','--panel2','--text','--muted','--gold','--line',
     '--glass-bg','--glass-border','--glass-shadow','--global-font',
-    '--font','--lineheight','--para'
+    '--font','--lineheight','--para','--said-color','--said-bg'
   ];
   const allowedHomeVars = [
     '--cover-bg','--cover-border','--cover-text','--cover-author'
@@ -2009,8 +1928,10 @@ function loadUserProfile(){
   renderProfileFloatBtn();
 }
 function saveUserProfile(){
-  try{ localStorage.setItem(USER_PROFILE_KEY, JSON.stringify(userProfile)); }catch(e){}
+  let ok=true;
+  try{ localStorage.setItem(USER_PROFILE_KEY, JSON.stringify(userProfile)); }catch(e){ ok=false; setTimeout(()=>toast('个人资料保存失败：头像或横幅图片过大'),300); }
   renderProfileFloatBtn();
+  return ok;
 }
 function renderProfileFloatBtn(){
   const img = $('profileFloatImg');
@@ -2320,14 +2241,7 @@ function releaseWakeLock(){
 }
 
 /* 状态栏时间：早 / 午 / 晚 */
-let batteryObj = null, statusTimer = null;
-if('getBattery' in navigator){
-  navigator.getBattery().then(b => {
-    batteryObj = b;
-    b.addEventListener('levelchange', updateStatusBar);
-    b.addEventListener('chargingchange', updateStatusBar);
-  }).catch(()=>{});
-}
+let statusTimer = null;
 function getChinesePeriod(hour){
   if(hour >= 5 && hour < 12) return '早';
   if(hour >= 12 && hour < 18) return '午';
@@ -2342,23 +2256,6 @@ function updateStatusBar(){
   if(h12 === 0) h12 = 12;
   const timeStr = `${period} ${String(h12).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
 $('statusBarTime').textContent = timeStr;
-  const batt = $('statusBarBatt');
-  if(batteryObj){
-    const pct = Math.round(batteryObj.level * 100);
-    batt.style.display = 'inline-flex';
-    $('battFill').style.width = Math.max(4, pct) + '%';
-    $('battNum').textContent = pct + '%';
-    batt.classList.toggle('low', pct <= 20);
-    const chg = batt.querySelector('.chg');
-    if(batteryObj.charging && !chg){
-      const bolt = document.createElementNS('http://www.w3.org/2000/svg','svg');
-      bolt.setAttribute('class','chg'); bolt.setAttribute('viewBox','0 0 24 24');
-      bolt.innerHTML = '<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>';
-      batt.querySelector('.shell').appendChild(bolt);
-    }else if(!batteryObj.charging && chg){ chg.remove(); }
-  }else{
-    batt.style.display = 'none';
-  }
   if(current && chapters.length){
     const idx = currentChapterIndex();
     $('statusBarTitle').textContent = chapters[idx]?.title || current.title;
@@ -2487,6 +2384,7 @@ function loadSettings(){
         readerBgOpacity: o.readerBgOpacity !== undefined ? Number(o.readerBgOpacity) : (o.bgOpacity !== undefined ? Number(o.bgOpacity) : 0.85),
 userAdjustedReaderMask: !!(o.userAdjustedReaderMask || o.userAdjustedMaskOpacity),
         showBubbles: o.showBubbles !== false,
+        saidColor: o.saidColor !== false,
         ttsRate: Number(o.ttsRate) || 1.0,
         ttsVoice: o.ttsVoice || '',
         bubbleActBg: o.bubbleActBg || '',
@@ -2495,9 +2393,9 @@ userAdjustedReaderMask: !!(o.userAdjustedReaderMask || o.userAdjustedMaskOpacity
         dialogBubbleMaxW: Math.min(90, Math.max(58, Number(o.dialogBubbleMaxW) || 76)),
         dialogSidePad: Math.min(32, Math.max(14, Number(o.dialogSidePad) || 18)),
         dialogItemGap: Math.min(24, Math.max(6, Number(o.dialogItemGap) || 12)),
-        dialogRadius: Math.min(24, Math.max(6, Number(o.dialogRadius) || 15)),
+        dialogRadius: o.twBubble ? Math.min(26, Math.max(8, Number(o.dialogRadius) || 20)) : 20,
         dialogCustomCss: o.dialogCustomCss || '',
-        dialogAvatarShape: o.dialogAvatarShape === 'square' ? 'square' : 'circle'
+        twBubble: true
       };
     }
   }catch(e){}
@@ -2964,60 +2862,69 @@ if(ok === false) throw new Error('书籍写入失败，请检查浏览器存储�
     }
 
     let assetCount = 0;
+    const warns = [];
     if(!isLegacy && payload.format==='moye-reader-backup' && payload.version>=2){
-      const assets = payload.assets || {};
-      for(const [store, key] of [['wallpapers','wallpapers'],['theme_wallpapers','themeWallpapers'],['fonts','fonts']]){
-        const list = Array.isArray(assets[key]) ? assets[key] : [];
-        for(const item of list){
-          if(!item || typeof item.id!=='string' || typeof item.data!=='string') continue;
-          if(!await saveItem(store,item)) throw new Error('图片或字体资源恢复失败，请检查浏览器存储空间');
-          assetCount++;
+      try{
+        if(payload.userProfile && typeof payload.userProfile==='object'){
+          userProfile = Object.assign({nickname:'user',avatar:'',sign:''}, payload.userProfile);
+          if(!saveUserProfile()) warns.push('个人资料写入本地失败（空间不足）');
+          migrateNickname();
+          if($('profilePage').classList.contains('show')) renderProfilePage();
         }
-      }
-      if(payload.settings && typeof payload.settings==='object'){
-        settings = Object.assign({}, settings, payload.settings);
-        saveSettings();
-      }
-      if(payload.userProfile && typeof payload.userProfile==='object'){
-        userProfile = Object.assign({}, userProfile, payload.userProfile);
-        saveUserProfile();
-migrateNickname();
-      }
-      if(Array.isArray(payload.customThemes)){
-        const normalizedList = payload.customThemes.map(t => t.variants ? t : normalizeThemeObject(t, t.name));
-        const existIds = new Set(customThemes.map(x => x.id));
-        normalizedList.forEach(nt => {
-          if(existIds.has(nt.id)){
-            customThemes = customThemes.map(x => x.id === nt.id ? nt : x);
-          }else{
-            customThemes.push(nt);
+      }catch(e){ warns.push('个人资料'); }
+      try{
+        if(payload.settings && typeof payload.settings==='object'){
+          settings = Object.assign({}, settings, payload.settings);
+          saveSettings();
+        }
+      }catch(e){ warns.push('阅读设置'); }
+      try{
+        if(Array.isArray(payload.customThemes)){
+          const normalizedList = payload.customThemes.map(t => t.variants ? t : normalizeThemeObject(t, t.name));
+          const existIds = new Set(customThemes.map(x => x.id));
+          normalizedList.forEach(nt => {
+            if(existIds.has(nt.id)) customThemes = customThemes.map(x => x.id === nt.id ? nt : x);
+            else customThemes.push(nt);
+          });
+          saveCustomThemes();
+        }
+        if(typeof payload.activeThemeId==='string'){
+          activeThemeId = payload.activeThemeId;
+          try{localStorage.setItem(ACTIVE_THEME_KEY,activeThemeId)}catch(e){}
+        }
+      }catch(e){ warns.push('美化主题'); }
+      try{
+        if(payload.homeWpCfg && typeof payload.homeWpCfg==='object'){
+          homeWpCfg = Object.assign({bgId:'',fogOpacity:0.72,userAdjustedHomeMask:false},payload.homeWpCfg);
+          saveHomeWpCfg();
+        }else if(payload.themeWpCfg && typeof payload.themeWpCfg==='object'){
+          homeWpCfg = Object.assign({bgId:payload.themeWpCfg.bgId||'',fogOpacity:payload.themeWpCfg.fogOpacity??0.72,userAdjustedHomeMask:false});
+          saveHomeWpCfg();
+        }
+      }catch(e){}
+      try{
+        const assets = payload.assets || {};
+        for(const [store, key] of [['wallpapers','wallpapers'],['theme_wallpapers','themeWallpapers'],['fonts','fonts']]){
+          const list = Array.isArray(assets[key]) ? assets[key] : [];
+          for(const item of list){
+            if(!item || typeof item.id!=='string' || typeof item.data!=='string') continue;
+            if(!await saveItem(store,item)){ warns.push('部分壁纸/字体'); continue; }
+            assetCount++;
           }
-        });
-        saveCustomThemes();
-      }
-      if(typeof payload.activeThemeId==='string'){
-        activeThemeId = payload.activeThemeId;
-        try{localStorage.setItem(ACTIVE_THEME_KEY,activeThemeId)}catch(e){}
-      }
-      if(payload.homeWpCfg && typeof payload.homeWpCfg==='object'){
-        homeWpCfg = Object.assign({bgId:'',fogOpacity:0.72,userAdjustedHomeMask:false},payload.homeWpCfg);
-        saveHomeWpCfg();
-      }else if(payload.themeWpCfg && typeof payload.themeWpCfg==='object'){
-        homeWpCfg = Object.assign({bgId:payload.themeWpCfg.bgId||'',fogOpacity:payload.themeWpCfg.fogOpacity??0.72,userAdjustedHomeMask:false});
-saveHomeWpCfg();
-      }
-      if(typeof payload.colorSchemeMode==='string'){
-        setColorSchemeMode(payload.colorSchemeMode, false);
-      }
-      loadSettings();
-      applyThemeForCurrentMode(getActiveThemeObj(), false, true, false);
-      await restoreAssetsOnLoad();
+        }
+      }catch(e){ warns.push('壁纸/字体'); }
+      try{
+        if(typeof payload.colorSchemeMode==='string') setColorSchemeMode(payload.colorSchemeMode, false);
+        loadSettings();
+        applyThemeForCurrentMode(getActiveThemeObj(), false, true, false);
+        await restoreAssetsOnLoad();
+      }catch(e){}
     }
 
     books = await allBooks();
     renderShelf();
     $('drawer').classList.remove('show');
-    toast(isLegacy ? `已兼容恢复 ${count} 本书籍及段评数据（旧版备份）` : `已恢复 ${count} 本书籍及 ${assetCount} 项配置与资源`);
+    toast(isLegacy ? `已兼容恢复 ${count} 本书籍及段评数据（旧版备份）` : `已恢复 ${count} 本书籍及 ${assetCount} 项资源` + (warns.length ? '，但有未完整恢复：' + [...new Set(warns)].join('、') : ''));
   }catch(err){ console.error(err); toast('恢复失败：' + err.message); }
 };
 
@@ -3756,10 +3663,10 @@ const d = variant?.dialog || {};
     '--dialog-bubble-max-w': (settings.dialogBubbleMaxW || 76) + '%',
 '--dialog-side-pad': (settings.dialogSidePad || 18) + 'px',
     '--dialog-item-gap': (settings.dialogItemGap || 12) + 'px',
-    '--dialog-radius': (settings.dialogRadius || 15) + 'px'
+    '--dialog-radius': (settings.dialogRadius || 20) + 'px'
   };
   Object.entries(vars).forEach(([k,val])=>root.style.setProperty(k,val));
-  root.classList.toggle('avatar-square', settings.dialogAvatarShape === 'square');
+  root.classList.remove('avatar-square');
 
   let style = $('dialogCustomStyle');
   if(!style){
@@ -3787,6 +3694,25 @@ if(/^@keyframes\b/i.test(sel))return all;
   });
 }
 
+/* 普通阅读：把“”「」『』‘’"" 里的话单独着色；引号跨段时延续到下一段 */
+const SAID_PAIRS={'“':'”','「':'」','『':'』','‘':'’','"':'"','＂':'＂','﹁':'﹂','﹃':'﹄'};
+function saidHtml(raw, st){
+  let out='', buf='', inQ=!!st.close;
+  const flush=()=>{ if(buf){ out+=esc(buf); buf=''; } };
+  if(inQ){ out+='<span class="said">'; st.n=(st.n||0)+1; if(st.n>4){ st.close=''; inQ=false; out='' ; } }
+  for(const ch of raw){
+    if(!inQ){
+      if(SAID_PAIRS[ch]){ flush(); out+='<span class="said">'+esc(ch); st.close=SAID_PAIRS[ch]; st.n=0; inQ=true; }
+      else buf+=ch;
+    }else{
+      buf+=ch;
+      if(ch===st.close){ flush(); out+='</span>'; st.close=''; inQ=false; }
+    }
+  }
+  flush();
+  if(inQ) out+='</span>';
+  return out;
+}
 function buildChapterBlockHtml(chIdx){
   chIdx = Math.max(0, Math.min(chapters.length - 1, chIdx));
   let start = chapters[chIdx].start, end = chapters[chIdx+1]?.start ?? current.content.length;
@@ -3808,8 +3734,9 @@ function buildChapterBlockHtml(chIdx){
 }
   }
   let dividerHtml = chIdx > 0 ? `<div class="chapter-divider">第 ${chIdx+1} 章</div>` : '';
+  const saidState = {close:'', n:0};
   let contentHtml = safeParas.map((x, i) => {
-    return `<p data-ch="${chIdx}" data-p="${i}">${esc(x)}${getParaBubbleHtml(i, chIdx)}</p>`;
+    return `<p data-ch="${chIdx}" data-p="${i}">${saidHtml(x, saidState)}${getParaBubbleHtml(i, chIdx)}</p>`;
   }).join('');
   return `<div class="chapter-block" id="ch-block-${chIdx}" data-ch="${chIdx}">
     ${dividerHtml}
@@ -4494,13 +4421,13 @@ $('toolSetting').onclick=async()=>{
   showSheet('阅读设置',`
  <div class="field">正文字号 <input id="fontRange" type="range" min="14" max="32" value="${settings.font}"><b id="fontVal">${settings.font}px</b></div>
 <div class="field">正文行距 <input id="lineRange" type="range" min="1.4" max="2.5" step=".05" value="${settings.line}"><b id="lineVal">${settings.line}</b></div>
+ <div class="field">对话着色（“ ”里的话用不同颜色） <button id="saidToggle" class="${settings.saidColor!==false?'primary':''}">${settings.saidColor!==false?'已开启':'已关闭'}</button></div>
  <div style="margin:12px 0 4px;font-size:12px;font-weight:700;color:var(--gold)">对话模式与气泡布局</div>
  <div class="field">对话字号 <input id="dFontRange" type="range" min="12" max="24" value="${settings.dialogFontSize||15}"><b id="dFontVal">${settings.dialogFontSize||15}px</b></div>
  <div class="field">气泡最大宽度 <input id="dWidthRange" type="range" min="58" max="86" step="2" value="${settings.dialogBubbleMaxW||76}"><b id="dWidthVal">${settings.dialogBubbleMaxW||76}%</b></div>
  <div class="field">左右屏幕边距 <input id="dPadRange" type="range" min="14" max="32" step="2" value="${settings.dialogSidePad||18}"><b id="dPadVal">${settings.dialogSidePad||18}px</b></div>
  <div class="field">气泡上下间距 <input id="dGapRange" type="range" min="6" max="24" step="1" value="${settings.dialogItemGap||12}"><b id="dGapVal">${settings.dialogItemGap||12}px</b></div>
- <div class="field">气泡圆角弧度 <input id="dRadiusRange" type="range" min="6" max="24" step="1" value="${settings.dialogRadius||15}"><b id="dRadiusVal">${settings.dialogRadius||15}px</b></div>
-<div class="field">头像形状 <div style="display:flex;gap:6px"><button data-avatar-shape="circle" class="${settings.dialogAvatarShape!=='square'?'primary':''}">圆形</button><button data-avatar-shape="square" class="${settings.dialogAvatarShape==='square'?'primary':''}">方形</button></div></div>
+ <div class="field">气泡圆角弧度 <input id="dRadiusRange" type="range" min="8" max="26" step="1" value="${settings.dialogRadius||20}"><b id="dRadiusVal">${settings.dialogRadius||20}px</b></div>
  <div class="field" style="display:block">
    <div>右侧角色</div>
    <div class="cast-row">
@@ -4536,6 +4463,15 @@ $('toolSetting').onclick=async()=>{
  $('fontRange').oninput=e=>{settings.font=+e.target.value;$('fontVal').textContent=settings.font+'px';applySettings();saveSettings()};
 $('lineRange').oninput=e=>{settings.line=+e.target.value;$('lineVal').textContent=settings.line;applySettings();saveSettings()};
 
+ $('saidToggle').onclick=()=>{
+   vibrate(15);
+   settings.saidColor = settings.saidColor === false;
+   saveSettings();
+   applySettings();
+   const on = settings.saidColor !== false;
+   $('saidToggle').textContent = on ? '已开启' : '已关闭';
+   $('saidToggle').classList.toggle('primary', on);
+ };
  $('dFontRange').oninput=e=>{settings.dialogFontSize=+e.target.value;$('dFontVal').textContent=settings.dialogFontSize+'px';applyDialogTheme();saveSettings()};
  $('dWidthRange').oninput=e=>{settings.dialogBubbleMaxW=+e.target.value;$('dWidthVal').textContent=settings.dialogBubbleMaxW+'%';applyDialogTheme();saveSettings()};
  $('dPadRange').oninput=e=>{settings.dialogSidePad=+e.target.value;$('dPadVal').textContent=settings.dialogSidePad+'px';applyDialogTheme();saveSettings()};
@@ -4559,15 +4495,6 @@ renderRightAvatar();
    renderCastList();
  };
  renderCastList();
- document.querySelectorAll('[data-avatar-shape]').forEach(btn=>{
-   btn.onclick=()=>{
-     vibrate(15);
-     settings.dialogAvatarShape=btn.dataset.avatarShape;
-     applyDialogTheme();
-     saveSettings();
-     document.querySelectorAll('[data-avatar-shape]').forEach(b=>b.classList.toggle('primary',b===btn));
-   };
- });
  $('dRightName').onchange=e=>{
    if(!current) return;
    current.rightSpeaker=e.target.value.trim();
@@ -4809,6 +4736,7 @@ function applySettings(){
   });
   updateMarkBtn();
   applyDialogTheme();
+  $('articleStream').classList.toggle('no-said', settings.saidColor === false);
 }
 
 /* 主题配色应用：普通阅读器、顶栏底栏、设置弹窗、对话阅读器同步统一 */
