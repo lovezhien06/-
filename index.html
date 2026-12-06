@@ -417,7 +417,7 @@ background:var(--panel2);
   background-color:var(--reader-bg, #16181a);
   color:var(--reader-text, #e3dccb);
 background-size:cover!important;
-  background-position:center center!important;
+background-position:center center!important;
   background-repeat:no-repeat!important;
   overflow-anchor:none;
 }
@@ -493,7 +493,7 @@ background-size:cover!important;
   border-radius:999px;
   background:color-mix(in srgb,var(--panel) 55%,transparent);
   width:fit-content;
-  max-width:88%;
+max-width:88%;
 }
 .dialog-item{
   display:flex;
@@ -546,7 +546,7 @@ max-width:90%;
   border-radius:var(--dialog-radius,20px);
   font-size:1em;
   background:var(--dialog-left-bubble);
-  color:var(--dialog-left-text);
+color:var(--dialog-left-text);
   border:1px solid var(--dialog-left-border, rgba(128,128,128,0.14));
   line-height:1.72;
   letter-spacing:0.015em;
@@ -579,7 +579,7 @@ background:var(--dialog-right-bubble);
 .dialog-item.narration .dialog-review{
   position:absolute;
   left:auto;
-  right:0;
+right:0;
   top:calc(100% + 3px);
   bottom:auto;
   display:inline-flex;
@@ -614,7 +614,7 @@ background:var(--dialog-right-bubble);
   user-select:none;
   -webkit-user-select:none;
   font-family:system-ui,-apple-system,sans-serif;
-  text-indent:0;
+text-indent:0;
   font-style:normal;
   letter-spacing:normal;
   cursor:pointer;
@@ -756,6 +756,89 @@ input[type=file]{display:none}
 .chapterlist{gap:0}
 /* 推特式对话气泡：只改形状与配色 */
 .dialog-bubble{padding:9px 16px 10px;line-height:1.6;border-radius:var(--dialog-radius,20px)!important;box-shadow:none;border:none}
+/* ================= 账号 / 好友 / 聊天 ================= */
+#authGate{position:fixed;inset:0;z-index:130;display:none;background:var(--bg);color:var(--text);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#authGate.show{display:block}
+#authGate button,#socialPage button{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.auth-wrap{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:calc(34px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));box-sizing:border-box}
+.auth-box{width:100%;max-width:390px;margin:0 auto}
+.auth-logo{text-align:center;font-family:Georgia,serif;font-size:34px;letter-spacing:.34em;color:var(--gold);font-weight:700;text-indent:.34em}
+.auth-sub{text-align:center;font-size:10.5px;letter-spacing:.22em;color:var(--muted);margin:8px 0 30px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:20px}
+.auth-tabs button{flex:1;padding:10px 0;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:14px}
+.auth-tabs button.on{color:var(--text);border-color:var(--gold);font-weight:700;background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.auth-field{margin-bottom:13px}
+.auth-field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;letter-spacing:.02em}
+.auth-field input{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:15px;outline:none;transition:border-color .18s}
+.auth-field input:focus{border-color:var(--gold)}
+.auth-btn{width:100%;margin-top:10px;padding:13px 0;border-radius:12px;border:none;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 92%,#fff),var(--gold));color:#171717;font-size:15px;font-weight:800;letter-spacing:.08em}
+.auth-btn:disabled{opacity:.55}
+.auth-msg{min-height:20px;font-size:12.5px;color:#e2725b;text-align:center;margin-top:12px;line-height:1.6;word-break:break-word}
+.auth-msg.ok{color:var(--gold)}
+.auth-foot{text-align:center;margin-top:26px;font-size:11.5px;color:var(--muted);line-height:2}
+.auth-foot a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+
+#socialPage{position:fixed;inset:0;z-index:65;display:none;flex-direction:column;background:var(--bg);color:var(--text);overflow:hidden}
+#socialPage.show{display:flex}
+.sp-top{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.sp-back{width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;flex:0 0 34px}
+.sp-title{flex:1;min-width:0;text-align:center;font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-plus{width:34px;height:34px;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 88%,transparent);color:#171717;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 34px}
+.sp-ghost{width:34px;height:34px;padding:0;border:none;background:transparent;color:var(--muted);font-size:12.5px;flex:0 0 34px}
+.sp-tabs{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.sp-tabs button{flex:1;padding:8px 0;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px}
+.sp-tabs button.on{color:var(--text);border-color:var(--gold);font-weight:700;background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.sp-list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.sp-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;background:transparent}
+.sp-item:active{background:color-mix(in srgb,var(--text) 5%,transparent)}
+.sp-ava{width:46px;height:46px;flex:0 0 46px;border-radius:50%;overflow:hidden;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--muted)}
+.sp-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-ava.sp-ava-lg{width:82px;height:82px;flex:0 0 82px;font-size:30px;border:3px solid var(--bg);margin-top:-38px}
+.sp-main{flex:1;min-width:0}
+.sp-name{display:flex;align-items:baseline;gap:6px;font-size:15px;font-weight:700;min-width:0}
+.sp-name small{color:var(--muted);font-size:11.5px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-sub{font-size:12.5px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
+.sp-time{font-size:11px;color:var(--muted)}
+.sp-badge{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e0524a;color:#fff;font-size:11px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.sp-btns{display:flex;gap:6px;flex:0 0 auto}
+.sp-btns .mini,.sp-item .mini{padding:6px 13px;border-radius:999px;font-size:12.5px;border:1px solid var(--line);background:transparent;color:var(--text)}
+.sp-btns .mini.gold,.sp-item .mini.gold{background:color-mix(in srgb,var(--gold) 88%,transparent);border-color:transparent;color:#171717;font-weight:700}
+.sp-tag{font-size:11.5px;color:var(--muted);flex:0 0 auto}
+.sp-empty{text-align:center;color:var(--muted);font-size:13px;line-height:2;padding:54px 24px}
+.sp-sep{font-size:11.5px;color:var(--muted);padding:14px 14px 8px;border-bottom:1px solid var(--line);letter-spacing:.05em}
+.sp-search{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.sp-search input{flex:1;min-width:0;padding:10px 13px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:14.5px;outline:none}
+.sp-search input:focus{border-color:var(--gold)}
+.sp-search button{padding:0 16px;border-radius:11px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:13.5px;flex:0 0 auto}
+.sp-chat{flex:1;display:flex;flex-direction:column;min-height:0}
+.sp-msgs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 12px 10px;display:flex;flex-direction:column;gap:9px}
+.sp-msg{max-width:77%;padding:9px 14px;border-radius:17px;font-size:14.5px;line-height:1.55;word-break:break-word;white-space:pre-wrap;align-self:flex-start}
+.sp-msg.me{align-self:flex-end;background:var(--dialog-right-bubble);color:var(--dialog-right-text);border:1px solid var(--dialog-right-border)}
+.sp-msg.you{align-self:flex-start;background:var(--dialog-left-bubble);color:var(--dialog-left-text);border:1px solid var(--dialog-left-border)}
+.sp-day{align-self:center;font-size:11px;color:var(--muted);margin:6px 0 2px;background:color-mix(in srgb,var(--text) 6%,transparent);padding:2px 10px;border-radius:999px}
+.sp-inputbar{flex:0 0 auto;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel)}
+.sp-inputbar input{flex:1;min-width:0;padding:11px 14px;border-radius:13px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:15px;outline:none}
+.sp-inputbar input:focus{border-color:var(--gold)}
+.sp-inputbar button{padding:0 18px;border-radius:13px;border:none;background:color-mix(in srgb,var(--gold) 90%,transparent);color:#171717;font-weight:800;font-size:14px;flex:0 0 auto}
+.sp-peer{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sp-peer-banner{height:calc(108px + env(safe-area-inset-top));background:linear-gradient(150deg,color-mix(in srgb,var(--gold) 26%,var(--panel2)),var(--panel2))}
+.sp-peer-body{padding:0 18px 30px}
+.sp-peer-name{font-size:22px;font-weight:800;margin-top:12px}
+.sp-peer-handle{font-size:13px;color:var(--muted);margin-top:4px}
+.sp-peer-sign{font-size:14px;line-height:1.7;margin-top:14px;word-break:break-word}
+.sp-peer-meta{font-size:12px;color:var(--muted);margin-top:14px}
+.sp-peer-actions{display:flex;gap:10px;margin-top:22px}
+.sp-peer-actions .sp-btn{flex:1;padding:11px 0;border-radius:12px;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--text);font-weight:700}
+.sp-peer-actions .sp-btn.gold{background:color-mix(in srgb,var(--gold) 90%,transparent);border-color:transparent;color:#171717}
+.sp-peer-actions .sp-btn.danger{color:#e2725b;border-color:color-mix(in srgb,#e2725b 40%,transparent)}
+/* 个人主页右上角好友入口 */
+.px-friends{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));height:34px;padding:0 13px;border-radius:17px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel2) 82%,transparent);color:var(--text);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.px-friends .ico{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.8}
+.px-friends-badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#e0524a;color:#fff;font-size:10.5px;font-weight:700;display:none;align-items:center;justify-content:center;border:2px solid var(--bg)}
+.float-dot{position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:50%;background:#e0524a;border:2px solid var(--panel);display:none}
+@media (max-width:360px){.sp-name{font-size:14px}.sp-ava{width:42px;height:42px;flex-basis:42px}}
+
 </style>
 <style id="dynamic-theme-style"></style>
 <style id="dynamic-theme-custom-style"></style>
@@ -782,7 +865,7 @@ input[type=file]{display:none}
   </div>
  </div>
  <section class="panel">
-  <div class="sectionhead">
+<div class="sectionhead">
     <div class="search-box" style="flex:1">
       <input type="search" id="bookSearchInput" placeholder="搜书名或作者...">
     </div>
@@ -805,6 +888,7 @@ input[type=file]{display:none}
 <div class="profile-float-btn" id="profileFloatBtn" title="拖动或轻触打开个人主页">
   <span id="profileFloatPlaceholder"><svg class="ico" viewBox="0 0 24 24" style="width:23px;height:23px;stroke:var(--gold)"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
 <img id="profileFloatImg" style="display:none">
+<i class="float-dot" id="profileFloatDot"></i>
 </div>
 <div id="profilePage" aria-label="个人主页"></div>
 <input id="bannerInput" type="file" accept="image/*">
@@ -837,7 +921,7 @@ input[type=file]{display:none}
  </div>
  <div class="article-stream" id="articleStream"></div>
  <div id="dialogStream" aria-live="polite"></div>
- <div class="readerTop hide" id="readerTop">
+<div class="readerTop hide" id="readerTop">
   <button id="backBtn">‹</button>
   <div class="rt-title" id="readerBookTitle"></div>
   <button id="markBtn" title="段评气泡总开关" style="color:#9b9a94"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M8 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2m4 0a1 1 0 1 0 0 2a1 1 0 1 0 0-2m4 0a1 1 0 1 0 0 2a1 1 0 1 0 0-2"/><path fill="currentColor" d="M12 2C6.49 2 2 6.49 2 12c0 2.12.68 4.19 1.93 5.9l-1.75 2.53c-.21.31-.24.7-.06 1.03c.17.33.51.54.89.54h9c5.51 0 10-4.49 10-10S17.51 2 12 2m0 18H4.91L6 18.43c.26-.37.23-.88-.06-1.22A7.98 7.98 0 0 1 4.01 12c0-4.41 3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8Z"/></svg></button>
@@ -901,7 +985,7 @@ input[type=file]{display:none}
   </div>
   <div class="cs-quote" id="csQuoteText">“原段落句子”</div>
 <div class="cs-list" id="csList"></div>
-  <div class="cs-footer">
+<div class="cs-footer">
     <div class="cs-input-box">
       <input type="text" id="csInput" placeholder="发布你的段评" maxlength="400">
     </div>
@@ -915,6 +999,9 @@ input[type=file]{display:none}
 </aside>
 <div class="drawer" id="drawer"><div class="sheet"><div class="sectionhead"><h3 id="sheetTitle">阅读设置</h3><button id="closeSheet">完成</button></div><div id="sheetBody"></div></div></div>
 <div class="toast" id="toast"></div>
+<div id="authGate" aria-label="登录注册"></div>
+<div id="socialPage" aria-label="好友"></div>
+<script src="https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 /* @三水 · 核心逻辑（主页面唯一全局主题入口 / 主页面与阅读页壁纸遮罩独立隔离 / 双模式独立阅读进度 / 对话段评锁定右下角） */
 const DB='moye_reader_db', STORE='books', SETTINGS_KEY='moye_reader_settings', USER_PROFILE_KEY='moye_user_profile', ACTIVE_THEME_KEY='moye_active_theme_id';
@@ -993,7 +1080,7 @@ const $=id=>document.getElementById(id);
 
   document.addEventListener('touchmove', (e) => {
     if(!e.target.closest('#reader, #profilePage, main, .sheet, .sideDrawer, .cs-list, .cs-quote, .theme-json-box')){
-      e.preventDefault();
+e.preventDefault();
     }
   }, {passive:false});
 document.addEventListener('visibilitychange', () => {
@@ -1026,7 +1113,7 @@ function saveHomeWpCfg(){
 function applyHomeWallpaperAndMask(){
   const mode = isLightModeActive() ? 'light' : 'night';
   const v = getVariantForMode(getEffectiveThemeObj(), mode);
-  const wpEl = $('homeWallpaperLayer');
+const wpEl = $('homeWallpaperLayer');
 const fogEl = $('homeFogMaskLayer');
   if(!wpEl || !fogEl) return;
 
@@ -1053,7 +1140,7 @@ const fogEl = $('homeFogMaskLayer');
 function applyReaderWallpaperAndMask(){
   const mode = isLightModeActive() ? 'light' : 'night';
   const v = getVariantForMode(getEffectiveThemeObj(), mode);
-  const r = $('reader');
+const r = $('reader');
 const mask = $('readerMask');
   if(!r || !mask) return;
 
@@ -1085,7 +1172,7 @@ const text=light?'#0f1419':'#e7e9ea', muted=light?'#536471':'#71767b', line=ligh
     home:{'--cover-bg':light?'linear-gradient(145deg,#f7f9f9,#dfe5e8)':'linear-gradient(145deg,#202327,#0b0c0d)','--cover-border':muted,'--cover-text':text,'--cover-author':muted},
     reader:{bg,text,ui:light?'rgba(255,255,255,0.94)':'rgba(0,0,0,0.92)',sbGlass:light?'rgba(255,255,255,0.8)':'rgba(0,0,0,0.7)',sheetBg:light?'#ffffff':'#000000',bubbleActBg:text,customCss:''},
     dialog:{bg,text,muted,narration:muted,leftBubble:panel2,leftText:text,leftBorder:'transparent',rightBubble:text,rightText:bg,rightBorder:'transparent',customCss:''},
-    appCss:`button.primary{background:${text}!important;color:${bg}!important;border-color:${text}!important;box-shadow:none!important}.para-bubble.act{color:${bg}!important;box-shadow:none!important}`
+appCss:`button.primary{background:${text}!important;color:${bg}!important;border-color:${text}!important;box-shadow:none!important}.para-bubble.act{color:${bg}!important;box-shadow:none!important}`
 };
 }
 const BUILTIN_THEMES = [
@@ -1119,7 +1206,7 @@ const BUILTIN_THEMES = [
           '--cover-author': '#a68858'
         },
         reader: {
-          bg: '#1d1813',
+bg: '#1d1813',
           text: '#eadcc3',
           ui: 'rgba(36, 30, 24, 0.90)',
           sbGlass: 'rgba(29, 24, 19, 0.72)',
@@ -1148,7 +1235,7 @@ const BUILTIN_THEMES = [
           '--panel': '#e9dec8',
           '--panel2': '#ddd0b4',
           '--text': '#33291e',
-          '--muted': '#7d6e5d',
+'--muted': '#7d6e5d',
           '--gold': '#8f5e1e',
           '--line': '#d1c2a3'
         },
@@ -1175,7 +1262,7 @@ sbGlass: 'rgba(247, 240, 226, 0.75)',
           leftBorder: 'rgba(143,94,30,0.16)',
           rightBubble: '#ebd9b9',
           rightText: '#3d280e',
-          rightBorder: 'rgba(143,94,30,0.28)',
+rightBorder: 'rgba(143,94,30,0.28)',
           narration: '#756654',
           muted: '#8c7c68',
           customCss: ''
@@ -1213,7 +1300,7 @@ sbGlass: 'rgba(247, 240, 226, 0.75)',
           sbGlass: 'rgba(23, 28, 25, 0.74)',
           sheetBg: '#1d2320',
           bubbleActBg: 'linear-gradient(135deg, #98b5a0, #73917c)',
-          customCss: `.article-stream .chapter-block h1 { color: #a8bfae; }`
+customCss: `.article-stream .chapter-block h1 { color: #a8bfae; }`
         },
         dialog: {
           bg: '#171c19',
@@ -1248,7 +1335,7 @@ muted: '#7f8c82',
         },
         reader: {
           bg: '#f2f5f0',
-          text: '#2c332d',
+text: '#2c332d',
           ui: 'rgba(226, 232, 224, 0.90)',
           sbGlass: 'rgba(242, 245, 240, 0.76)',
           sheetBg: '#e2e8e0',
@@ -1284,7 +1371,7 @@ leftText: '#2c332d',
           '--panel': '#231d20',
           '--panel2': '#2d2529',
           '--text': '#e6dce0',
-          '--muted': '#9e8f95',
+'--muted': '#9e8f95',
           '--gold': '#b88b98',
           '--line': '#3c3136'
         },
@@ -1315,7 +1402,7 @@ sbGlass: 'rgba(28, 23, 25, 0.74)',
           narration: '#a6959b',
           muted: '#8e7e84',
           customCss: ''
-        },
+},
         appCss: ''
       },
       light: {
@@ -1349,7 +1436,7 @@ sbGlass: 'rgba(28, 23, 25, 0.74)',
           leftBubble: '#fdfbfc',
           leftText: '#33282b',
           leftBorder: 'rgba(140,93,107,0.16)',
-          rightBubble: '#ead9de',
+rightBubble: '#ead9de',
           rightText: '#3d252c',
           rightBorder: 'rgba(140,93,107,0.28)',
           narration: '#756469',
@@ -1439,7 +1526,7 @@ function cssAreas(obj){
 function parseThemeText(text){
   const src=String(text).replace(/^\uFEFF/,'');
 const noComment=src.replace(/("(?:\\.|[^"\\])*")|\/\/[^\n\r]*|\/\*[\s\S]*?\*\//g,(m,str)=>str||'');
-  const clean=noComment.replace(/("(?:\\.|[^"\\])*")|,(?=\s*[}\]])/g,(m,str)=>str||'');
+const clean=noComment.replace(/("(?:\\.|[^"\\])*")|,(?=\s*[}\]])/g,(m,str)=>str||'');
   return JSON.parse(clean);
 }
 function normalizeVariant(vRaw, fallbackMode){
@@ -1677,7 +1764,7 @@ function openThemeLibrarySheet(){
     const c1 = vNow?.global?.['--bg'] || '#111315';
     const c2 = vNow?.reader?.bg || '#16181a';
 const c3 = vNow?.dialog?.rightBubble || vNow?.global?.['--gold'] || '#c5a66b';
-    const c4 = vNow?.global?.['--gold'] || '#c5a66b';
+const c4 = vNow?.global?.['--gold'] || '#c5a66b';
     return `
       <div class="theme-card ${isAct ? 'active' : ''} ${isPrev ? 'previewing' : ''}">
         <div class="theme-card-top">
@@ -1788,7 +1875,7 @@ const found = list.find(x=>x.id===el.dataset.hwpid);
 
   if($('uploadHomeWpBtn')){
 $('uploadHomeWpBtn').onclick = () => { vibrate(15); $('homeBgInput').click(); };
-  }
+}
   if($('clearHomeWpBtn')){
     $('clearHomeWpBtn').onclick = () => {
       vibrate(15);
@@ -1819,7 +1906,7 @@ $('uploadHomeWpBtn').onclick = () => { vibrate(15); $('homeBgInput').click(); };
     const a = document.createElement('a');
 a.href = url;
     a.download = `moye_theme_${Date.now()}.json`;
-    document.body.appendChild(a);
+document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
@@ -1848,7 +1935,7 @@ a.href = url;
       const name = (prompt('修改美化名称', theme.name) || '').trim().slice(0, 30);
 if(!name) return;
       theme.name = name;
-      saveCustomThemes();
+saveCustomThemes();
       openThemeLibrarySheet();
       toast('名称已修改');
     };
@@ -1931,6 +2018,7 @@ function saveUserProfile(){
   let ok=true;
   try{ localStorage.setItem(USER_PROFILE_KEY, JSON.stringify(userProfile)); }catch(e){ ok=false; setTimeout(()=>toast('个人资料保存失败：头像或横幅图片过大'),300); }
   renderProfileFloatBtn();
+  try{ if(window.MoyeSocial) MoyeSocial.profileChanged(); }catch(e){}
   return ok;
 }
 function renderProfileFloatBtn(){
@@ -1949,7 +2037,7 @@ function getAllHistoryComments(){
   let list = [];
   books.forEach(b => {
 (b.bookmarks || []).forEach(bm => {
-      list.push({
+list.push({
         bookId: b.id,
         bookTitle: b.title,
         chapterIndex: bm.chapterIndex || 0,
@@ -1985,7 +2073,7 @@ function footprintHtml(){
 return list.map((b,i)=>`<div class="px-foot" data-open="${esc(b.id)}">
     <b class="px-rank">${i+1}</b>
     <div class="px-cover">${b.cover?`<img src="${esc(b.cover)}" alt="">`:`<span>${esc(Array.from(b.title).slice(0,4).join(''))}</span>`}</div>
-    <div class="px-main">
+<div class="px-main">
       <div class="px-foot-title">${esc(b.title)}</div>
       <div class="px-foot-sub">读了 ${formatReadTime(b.readTime||0)} · 进度 ${Math.round((b.progress||0)*100)}% · 段评 ${(b.bookmarks||[]).length}</div>
       <div class="px-foot-bar"><i style="width:${Math.round((b.progress||0)*100)}%"></i></div>
@@ -2010,7 +2098,7 @@ function renderProfilePage(){
   const totalReadSec=books.reduce((acc,b)=>acc+(b.readTime||0),0);
   const posts=[];
   books.forEach(b=>(b.bookmarks||[]).forEach(bm=>posts.push({book:b,bm})));
-  posts.sort((a,b)=>(b.bm.date||0)-(a.bm.date||0));
+posts.sort((a,b)=>(b.bm.date||0)-(a.bm.date||0));
   const shown=posts;
   const u=userProfile, joined=new Date(u.joined);
   const birth=u.birthday?u.birthday.split('-'):null;
@@ -2026,13 +2114,13 @@ function renderProfilePage(){
         <div class="px-row">
           <button data-act="go">${pxIcon('chat')}定位原文</button>
           <button data-act="like" class="${bm.liked?'liked':''}">${pxIcon('heart')}${bm.likes||''}</button>
-          <button data-act="del">${pxIcon('trash')}</button>
+<button data-act="del">${pxIcon('trash')}</button>
         </div>
       </div>
     </div>`;
   }).join(''):'<div class="px-empty">还没有在书中发表过段评</div>';
   $('profilePage').innerHTML=`
-    <div class="px-banner" id="pxBanner" ${u.banner?`style="background-image:url(${esc(u.banner)})"`:''}><button class="px-back" id="pxBack" aria-label="返回">‹</button></div>
+    <div class="px-banner" id="pxBanner" ${u.banner?`style="background-image:url(${esc(u.banner)})"`:''}><button class="px-back" id="pxBack" aria-label="返回">‹</button><button class="px-friends" id="pxFriends" aria-label="好友"><svg class="ico" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.2"/><path d="M2.5 19c0-3 2.8-4.8 6-4.8s6 1.8 6 4.8"/><path d="M16 5.4a3.2 3.2 0 0 1 0 6.2"/><path d="M17.5 14.2c2.6.3 4.5 2 4.5 4.4"/></svg>好友<i class="px-friends-badge" id="pxFriendsBadge"></i></button></div>
     <div class="px-body">
       <div class="px-avatar" id="pxAvatarBtn">${u.avatar?`<img src="${esc(u.avatar)}" alt="">`:PERSON_SVG}</div>
       <div class="px-name">${esc(u.nickname)}<span class="px-badge">${VERIFIED_SVG}通过认证</span></div>
@@ -2057,6 +2145,8 @@ ${u.location?`<span class="px-loc">${pxIcon('pin')}<em>${esc(u.location)}</em></
     <div class="px-feed">${profileTab==='footprint'?footprintHtml():postsHtml}</div>
 <div style="height:calc(40px + env(safe-area-inset-bottom))"></div>`;
   $('pxBack').onclick=()=>{ vibrate(15); closeProfilePage(); };
+  const pxFriendsBtn=$('pxFriends'); if(pxFriendsBtn) pxFriendsBtn.onclick=e=>{ e.stopPropagation(); vibrate(15); openSocialPage('friends'); };
+  try{ updateFriendsBadge(); }catch(e){}
   $('pxBanner').onclick=e=>{ if(!e.target.closest('#pxBack')) $('bannerInput').click(); };
   $('pxAvatarBtn').onclick=()=>$('userAvatarInput').click();
   $('pxEdit').onclick=openProfileEditor;
@@ -2069,7 +2159,7 @@ ${u.location?`<span class="px-loc">${pxIcon('pin')}<em>${esc(u.location)}</em></
     }catch(e){ if(e?.name!=='AbortError') toast('当前环境无法分享'); }
   };
   $('profilePage').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
-    profileTab=b.dataset.tab;
+profileTab=b.dataset.tab;
     const y=$('profilePage').scrollTop;
     renderProfilePage();
     $('profilePage').scrollTop=y;
@@ -2093,7 +2183,7 @@ $('profilePage').querySelectorAll('.px-post').forEach(el=>el.onclick=async e=>{
       return;
     }
     jumpToComment(book.id,bm.chapterIndex||0,bm.paraIndex||0);
-  });
+});
 }
 function jumpToComment(bId,chIdx,pIdx){
   vibrate(20);
@@ -2120,15 +2210,17 @@ function openProfileEditor(){
   showSheet('编辑个人资料',`
     <div class="field">昵称 <input type="text" id="profNickname" ${input} value="${esc(u.nickname)}" maxlength="20"></div>
     <div class="field">用户名 @ <input type="text" id="profHandle" ${input} value="${esc(u.handle)}" maxlength="24"></div>
-    <div class="field">所在地 <input type="text" id="profLocation" ${input} value="${esc(u.location||'')}" placeholder="选填" maxlength="24"></div>
+<div class="field">所在地 <input type="text" id="profLocation" ${input} value="${esc(u.location||'')}" placeholder="选填" maxlength="24"></div>
     <div class="field">生日 <input type="date" id="profBirthday" ${input} value="${esc(u.birthday||'')}"></div>
 <div class="field">个性签名 <input type="text" id="profSign" ${input} value="${esc(u.sign||'')}" placeholder="选填" maxlength="100"></div>
     <div class="field">背景横幅 <div style="display:flex;gap:6px">${u.banner?'<button id="profClearBanner">移除</button>':''}<button id="profSetBanner">导入</button></div></div>
     <button class="primary" id="saveProfBtn" style="width:100%;margin-top:16px">保存</button>
+    <button id="profLogoutBtn" style="width:100%;margin-top:10px;background:transparent;border:1px solid var(--line);color:#e2725b">退出登录 / 切换账号</button>
   `);
   $('profSetBanner').onclick=()=>$('bannerInput').click();
+  if($('profLogoutBtn')) $('profLogoutBtn').onclick=()=>{ if(window.MoyeSocial) MoyeSocial.logout(); };
   if($('profClearBanner')) $('profClearBanner').onclick=()=>{ userProfile.banner=''; saveUserProfile(); renderProfilePage(); openProfileEditor(); };
-  $('saveProfBtn').onclick=()=>{
+$('saveProfBtn').onclick=()=>{
     vibrate(15);
     const n=$('profNickname').value.trim();
     if(n && n!==userProfile.nickname){
@@ -2158,7 +2250,7 @@ $('bannerInput').onchange=e=>{
     if(!dataUrl) return toast('图片解析失败');
     userProfile.banner=dataUrl;
     saveUserProfile();
-    renderProfilePage();
+renderProfilePage();
     if($('drawer').classList.contains('show')) openProfileEditor();
   });
 };
@@ -2193,7 +2285,7 @@ $('userAvatarInput').onchange = e => {
     const dx = clientX - startX;
     const dy = clientY - startY;
     if(Math.abs(dx) > 6 || Math.abs(dy) > 6) hasMoved = true;
-    let newLeft = Math.max(8, Math.min(window.innerWidth - btn.offsetWidth - 8, initialLeft + dx));
+let newLeft = Math.max(8, Math.min(window.innerWidth - btn.offsetWidth - 8, initialLeft + dx));
     let newTop = Math.max(8, Math.min(window.innerHeight - btn.offsetHeight - 8, initialTop + dy));
     btn.style.left = newLeft + 'px';
     btn.style.top = newTop + 'px';
@@ -2213,7 +2305,7 @@ btn.addEventListener('touchstart', e => { onStart(e.touches[0].clientX, e.touche
       window.removeEventListener('mouseup', onMouseUp);
     };
     window.addEventListener('mousemove', onMouseMove);
-    window.addEventListener('mouseup', onMouseUp);
+window.addEventListener('mouseup', onMouseUp);
   });
   btn.addEventListener('click', e => {
     e.stopPropagation();
@@ -2253,7 +2345,7 @@ function updateStatusBar(){
   const h24 = now.getHours();
   const period = getChinesePeriod(h24);
   let h12 = h24 % 12;
-  if(h12 === 0) h12 = 12;
+if(h12 === 0) h12 = 12;
   const timeStr = `${period} ${String(h12).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
 $('statusBarTime').textContent = timeStr;
   if(current && chapters.length){
@@ -2280,7 +2372,7 @@ function flushReadTime(forceSave){
     const delta=Math.floor((now-lastTickAt)/1000);
     if(delta>=1){
       current.readTime=(current.readTime||0)+delta;
-      unsavedReadSec+=delta;
+unsavedReadSec+=delta;
       lastTickAt+=delta*1000;
     }
   }else{
@@ -2319,7 +2411,7 @@ function openAssetDB(){
       let d=e.target.result;
       if(!d.objectStoreNames.contains('fonts')) d.createObjectStore('fonts',{keyPath:'id'});
       if(!d.objectStoreNames.contains('wallpapers')) d.createObjectStore('wallpapers',{keyPath:'id'});
-      if(!d.objectStoreNames.contains('theme_wallpapers')) d.createObjectStore('theme_wallpapers',{keyPath:'id'});
+if(!d.objectStoreNames.contains('theme_wallpapers')) d.createObjectStore('theme_wallpapers',{keyPath:'id'});
     };
     r.onsuccess=()=>{
       assetDb=r.result;
@@ -2347,7 +2439,7 @@ function saveItem(storeName, item){
     if(!assetDb)return res(false);
     let settled=false;
     const finish=ok=>{ delete assetCache[storeName]; if(!settled){settled=true;res(ok)} };
-    try{
+try{
       const tx=assetDb.transaction(storeName,'readwrite');
       tx.objectStore(storeName).put(item);
       tx.oncomplete=()=>finish(true);
@@ -2378,7 +2470,7 @@ function loadSettings(){
       settings={
         font: Math.min(32, Math.max(14, Number(o.font) || 20)),
         line: Math.min(2.6, Math.max(1.3, Number(o.line) || 1.95)),
-        para: o.para || '1.05em',
+para: o.para || '1.05em',
         customFontName: o.customFontName || '',
         readerBgId: o.readerBgId || o.customBgId || '',
         readerBgOpacity: o.readerBgOpacity !== undefined ? Number(o.readerBgOpacity) : (o.bgOpacity !== undefined ? Number(o.bgOpacity) : 0.85),
@@ -2394,7 +2486,7 @@ userAdjustedReaderMask: !!(o.userAdjustedReaderMask || o.userAdjustedMaskOpacity
         dialogSidePad: Math.min(32, Math.max(14, Number(o.dialogSidePad) || 18)),
         dialogItemGap: Math.min(24, Math.max(6, Number(o.dialogItemGap) || 12)),
         dialogRadius: o.twBubble ? Math.min(26, Math.max(8, Number(o.dialogRadius) || 20)) : 20,
-        dialogCustomCss: o.dialogCustomCss || '',
+dialogCustomCss: o.dialogCustomCss || '',
         twBubble: true
       };
     }
@@ -2423,7 +2515,7 @@ function allBooks(){return new Promise((res)=>{
   try{
     let r=db.transaction(STORE).objectStore(STORE).getAll();
     r.onsuccess=()=>res(r.result||[]);r.onerror=()=>res([]);
-  }catch(e){res([])}
+}catch(e){res([])}
 })}
 function putBook(b){return new Promise((res)=>{
   if(!db){let i=memBooks.findIndex(x=>x.id===b.id);if(i>=0)memBooks[i]=b;else memBooks.push(b);res(true);return}
@@ -2453,7 +2545,7 @@ function delBook(id){return new Promise(res=>{
 /* 文本解析与元数据提取 */
 function genId(){
   try{if(window.crypto&&typeof crypto.randomUUID==='function')return crypto.randomUUID()}catch(e){}
-  return 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+return 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
 }
 function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(t._tm);t._tm=setTimeout(()=>t.style.display='none',2500)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -2527,7 +2619,7 @@ let title = m[1].trim();
 }
 function compressCover(file, cb){
   const img=new Image(); const url=URL.createObjectURL(file);
-  img.onload=()=>{
+img.onload=()=>{
     try{
       const maxW=260,maxH=360;
       let w=img.width,h=img.height;
@@ -2556,7 +2648,7 @@ function updateBatchBarUI(){
     return;
   }
   const allFav = [...selected].every(id => books.find(b => b.id === id)?.isFavorite);
-  $('batchFav').textContent = allFav ? '取消收藏' : '收藏';
+$('batchFav').textContent = allFav ? '取消收藏' : '收藏';
 }
 function renderShelf(){
   const list = getFilteredBooks();
@@ -2574,7 +2666,7 @@ updateBatchBarUI();
       return;
     }
     $('books').innerHTML = importCard + `<div class="empty" style="grid-column:1/-1"><strong>未找到匹配书籍</strong>没有包含“${esc(searchQuery)}”的藏书。<div style="margin-top:10px"><button class="ghost" onclick="$('bookSearchInput').value='';searchQuery='';renderShelf()">清空搜索</button></div></div>`;
-    bindImportCard();
+bindImportCard();
 return;
   }
   $('books').innerHTML = list.map(b=>{
@@ -2602,7 +2694,7 @@ return;
       }
     }
     const defaultCoverInner = `
-      <div class="cover-title ${coverSizeCls}">${esc(b.title)}</div>
+<div class="cover-title ${coverSizeCls}">${esc(b.title)}</div>
 ${authorName ? `<div class="cover-author">${esc(authorName)}</div>` : ''}
     `;
     return `<div class="book ${isSelected?'sel':''} ${isFav?'is-fav':''}" data-id="${b.id}">
@@ -2624,7 +2716,7 @@ function bindImportCard(){
   card.onkeydown = e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } };
 }
 $('bookSearchInput').oninput = (e) => {
-  searchQuery = e.target.value.trim();
+searchQuery = e.target.value.trim();
 renderShelf();
 };
 function bindBook(el){
@@ -2661,7 +2753,7 @@ function bindBook(el){
   };
 }
 function enterSelect(id){
-  selectMode=true;
+selectMode=true;
 selected.add(id);
   renderShelf();
   const target = books.find(b => b.id === id);
@@ -2804,7 +2896,7 @@ $('bottomBackupBtn').onclick=()=>{
         getAllItems('wallpapers'), getAllItems('theme_wallpapers'), getAllItems('fonts')
       ]);
 const backup = {
-        format:'moye-reader-backup',
+format:'moye-reader-backup',
         version:5,
         exportedAt:new Date().toISOString(),
         books:all,
@@ -2837,7 +2929,7 @@ $('backupInput').onchange=async(e)=>{
   if(!f) return;
   try{
 const jsonText = await f.text();
-    const payload = JSON.parse(jsonText);
+const payload = JSON.parse(jsonText);
     const isLegacy = Array.isArray(payload);
     const importedBooks = isLegacy ? payload : payload?.books;
     if(!Array.isArray(importedBooks)) throw new Error('无效备份文件：缺少书籍列表');
@@ -2858,7 +2950,7 @@ const jsonText = await f.text();
       }
       const ok = await putBook(b);
 if(ok === false) throw new Error('书籍写入失败，请检查浏览器存储空间');
-      count++;
+count++;
     }
 
     let assetCount = 0;
@@ -2882,7 +2974,7 @@ if(ok === false) throw new Error('书籍写入失败，请检查浏览器存储�
         if(Array.isArray(payload.customThemes)){
           const normalizedList = payload.customThemes.map(t => t.variants ? t : normalizeThemeObject(t, t.name));
           const existIds = new Set(customThemes.map(x => x.id));
-          normalizedList.forEach(nt => {
+normalizedList.forEach(nt => {
             if(existIds.has(nt.id)) customThemes = customThemes.map(x => x.id === nt.id ? nt : x);
             else customThemes.push(nt);
           });
@@ -2904,7 +2996,7 @@ if(ok === false) throw new Error('书籍写入失败，请检查浏览器存储�
       }catch(e){}
       try{
         const assets = payload.assets || {};
-        for(const [store, key] of [['wallpapers','wallpapers'],['theme_wallpapers','themeWallpapers'],['fonts','fonts']]){
+for(const [store, key] of [['wallpapers','wallpapers'],['theme_wallpapers','themeWallpapers'],['fonts','fonts']]){
           const list = Array.isArray(assets[key]) ? assets[key] : [];
           for(const item of list){
             if(!item || typeof item.id!=='string' || typeof item.data!=='string') continue;
@@ -2925,7 +3017,7 @@ if(ok === false) throw new Error('书籍写入失败，请检查浏览器存储�
     renderShelf();
     $('drawer').classList.remove('show');
     toast(isLegacy ? `已兼容恢复 ${count} 本书籍及段评数据（旧版备份）` : `已恢复 ${count} 本书籍及 ${assetCount} 项资源` + (warns.length ? '，但有未完整恢复：' + [...new Set(warns)].join('、') : ''));
-  }catch(err){ console.error(err); toast('恢复失败：' + err.message); }
+}catch(err){ console.error(err); toast('恢复失败：' + err.message); }
 };
 
 /* ============================================================================
@@ -2956,7 +3048,7 @@ if(oldBubble) oldBubble.remove();
     const temp = document.createElement('div');
     temp.innerHTML = getParaBubbleHtml(pIndex, chIdx);
     if(temp.firstChild) pEl.appendChild(temp.firstChild);
-  });
+});
   updateMarkBtn();
 }
 function openCommentSheet(chIdx, pIndex, sourceText=''){
@@ -3004,7 +3096,7 @@ function renderCommentList(){
 const authorName = mine ? (userProfile.nickname || '我') : c.author;
     const avatarUrl = mine ? userProfile.avatar : c.avatar;
     const timeStr = c.date ? new Date(c.date).toLocaleDateString() : '刚刚';
-    return `
+return `
       <div class="px-post cs-item" data-cid="${esc(cid)}">
         ${pxAvatar(avatarUrl)}
         <div class="px-main">
@@ -3027,7 +3119,7 @@ const cid = btn.dataset.like;
       if(target){
         target.liked = !target.liked;
         target.likes = (target.likes || 0) + (target.liked ? 1 : -1);
-        if(target.likes < 0) target.likes = 0;
+if(target.likes < 0) target.likes = 0;
         putBook(current);
         renderCommentList();
       }
@@ -3061,7 +3153,7 @@ const text = input.value.trim();
   current.bookmarks = current.bookmarks || [];
   const newComment = {
     id: genId(),
-    chapterIndex: chIdx,
+chapterIndex: chIdx,
     paraIndex: pIndex,
     title: chapters[chIdx]?.title || '段落标签',
     text: pText.slice(0, 50),
@@ -3091,7 +3183,7 @@ let renderedChapters = new Set();
 let isPrepending = false;
 
 function markChapterRead(chIdx){
-  if(!current) return;
+if(!current) return;
   if(!Array.isArray(current.readChapters)){
     current.readChapters = [];
     for(let k = 0; k <= (current.activeChapter || 0); k++) current.readChapters.push(k);
@@ -3110,7 +3202,7 @@ function getChapterParagraphs(chIdx){
 
 function splitDialogParagraph(raw){
   const out=[],re=/[“「『"‘]([^”」』"’]+)[”」』"’]/g;let last=0,m;
-  while((m=re.exec(raw))){
+while((m=re.exec(raw))){
     const before=raw.slice(last,m.index).trim();
     if(before)out.push({type:'narration',text:before});
     const spoken=m[1].trim();
@@ -3132,7 +3224,7 @@ function getRightSpeakerNames(){
 }
 function isSubjectIn(clause,names){
   return names.some(name=>{
-    for(let i=clause.indexOf(name);i>=0;i=clause.indexOf(name,i+1)){
+for(let i=clause.indexOf(name);i>=0;i=clause.indexOf(name,i+1)){
       const head=clause.slice(0,i), tail=clause.slice(i+name.length);
       if(OBJECT_RE.test(head))continue;
       if(/^的(?!声音|嗓音|语气|声|话)/.test(tail))continue;
@@ -3156,7 +3248,7 @@ function speakerOfTag(text,names,isAfter){
     const c=clauses[i];
     if(isSubjectIn(c,names))return 'me';
 if(/^(对方|那人|那个|这人|众人|老者|老人|少女|少年|男人|女人|母亲|父亲|妈妈|爸爸)/.test(c))return 'other';
-    const m=c.replace(LEAD_RE,'').match(/^(.*?)(说道|问道|喊道|答道|说|道|问|喊|答)$/);
+const m=c.replace(LEAD_RE,'').match(/^(.*?)(说道|问道|喊道|答道|说|道|问|喊|答)$/);
     if(m){
       const subject=m[1].replace(MANNER_RE,'');
       if(subject.length>=2&&subject.length<=4&&!/^[他她]/.test(subject))return 'other';
@@ -3180,7 +3272,7 @@ function resolveRightSides(paragraphs,names){
       const after=segs[i+1]?.type==='narration'?segs[i+1].text:'';
       if(/[：:]$/.test(before))return speakerOfTag(before,names,false)||'other';
 return (!/[：:]$/.test(after)&&speakerOfTag(after,names,true))||speakerOfTag(before,names,false);
-    });
+});
     let shared=found.find(Boolean)||pending;
     if(!shared){
       const quote=segs.filter(s=>s.type==='dialogue').map(s=>s.text).join('');
@@ -3217,7 +3309,7 @@ function collectNames(chIdx,extra){
         const script=seg.text.match(/^([\u4e00-\u9fa5]{2,4})[：:]$/);
 if(script&&!/[说道问喊答笑的了着]/.test(script[1]))set.add(script[1]);
         seg.text.split(/[，,。！？!?；;：:…—\s]+/).forEach(clause=>{
-          const m=clause.replace(LEAD_RE,'').match(NAME_RE);
+const m=clause.replace(LEAD_RE,'').match(NAME_RE);
           if(m&&!NOT_NAMES.test(m[1]))set.add(m[1]);
         });
       });
@@ -3243,7 +3335,7 @@ function resolveSpeakerNames(paragraphs,names){
 let history=[], pending='';
   return paragraphs.map(segs=>{
     const narration=segs.filter(s=>s.type==='narration').map(s=>s.text).join('');
-    if(!segs.some(s=>s.type==='dialogue')){
+if(!segs.some(s=>s.type==='dialogue')){
       pending=/[：:]$/.test(narration)?nameInTag(narration,names,false):'';
       history=[];
       return [];
@@ -3291,7 +3383,7 @@ function buildDialogEntries(chIdx){
 if(named){
           if(side === 'right') name = names.includes(name) ? name : names[0];
           else if(names.includes(name)) name = '';
-        }
+}
       }
       entries.push({...seg, side, name, ch:chIdx, pIndex, segmentIndex});
     });
@@ -3312,7 +3404,7 @@ function renderDialogEntry(entry){
 }
   const sideCls = entry.side === 'right' ? 'right' : 'left';
   const nameHtml=entry.name?`<span class="dialog-name">${esc(entry.name)}</span>`:'';
-  const avatar=`<div class="dialog-side">${nameHtml}<div class="dialog-avatar" aria-hidden="true">${getDialogAvatarHtml(sideCls,entry.name)}</div></div>`;
+const avatar=`<div class="dialog-side">${nameHtml}<div class="dialog-avatar" aria-hidden="true">${getDialogAvatarHtml(sideCls,entry.name)}</div></div>`;
   const message=`<div class="dialog-message-wrap"><div class="dialog-bubble">${esc(entry.text)}</div>${review}</div>`;
   return `<div class="dialog-item ${sideCls}${entry.name?' named':''}" data-dialog-ch="${entry.ch}" data-dialog-p="${entry.pIndex}" data-dialog-seg="${entry.segmentIndex}">${sideCls==='right'?message+avatar:avatar+message}</div>`;
 }
@@ -3326,7 +3418,7 @@ return Array.from(name)[0];
 }
 function getDialogAvatarHtml(side,name){
   const cast=name&&(current?.dialogCast||[]).find(c=>splitNames(c.names).includes(name));
-  let src='';
+let src='';
   if(side==='right') src=(!getRightSpeakerNames().length&&cast?.avatar)||current?.dialogAvatarRight||cast?.avatar||'';
   else src=cast?.avatar||'';
   if(src) return `<img src="${esc(src)}" alt="">`;
@@ -3345,7 +3437,7 @@ if(dialogMode){ captureDialogPosition(); jumpDialogToPosition(current.dialogPosi
 function renderRightAvatar(){
   const btn=$('setRightAvatar');
   if(!btn||!current) return;
-  const name=splitNames(current.rightSpeaker)[0];
+const name=splitNames(current.rightSpeaker)[0];
   btn.innerHTML=current.dialogAvatarRight?`<img src="${esc(current.dialogAvatarRight)}" alt="">`:(name?esc(surnameOf(name)):'＋');
 }
 function renderCastList(){
@@ -3361,7 +3453,7 @@ function renderCastList(){
   const save=()=>putBook(current).catch(()=>{});
   box.querySelectorAll('[data-cast-img]').forEach(b=>b.onclick=()=>{ pendingAvatarTarget=current.dialogCast[+b.dataset.castImg]; $('dialogAvatarInput').click(); });
 box.querySelectorAll('[data-cast-name]').forEach(inp=>inp.onchange=()=>{
-    current.dialogCast[+inp.dataset.castName].names=inp.value.trim();
+current.dialogCast[+inp.dataset.castName].names=inp.value.trim();
     save(); rebuildDialogView(); renderCastList();
   });
   box.querySelectorAll('[data-cast-del]').forEach(b=>b.onclick=()=>{
@@ -3414,7 +3506,7 @@ function captureNormalPosition(){
   if(block){
     ratio = Math.max(0, Math.min(1, (centerY - block.offsetTop) / Math.max(1, block.clientHeight)));
 const ps = [...block.querySelectorAll('p[data-p]')];
-    const found = ps.find(p => (block.offsetTop + p.offsetTop + p.offsetHeight) >= centerY);
+const found = ps.find(p => (block.offsetTop + p.offsetTop + p.offsetHeight) >= centerY);
     if(found) pIndex = Number(found.dataset.p) || 0;
     else if(ps.length) pIndex = ps.length - 1;
   }
@@ -3452,7 +3544,7 @@ function captureDialogPosition(){
   let ch = dialogChapter;
 let pIndex = 0;
   let segmentIndex = 0;
-  if(anchorItem){
+if(anchorItem){
     ch = Number(anchorItem.dataset.dialogCh) || 0;
     pIndex = Number(anchorItem.dataset.dialogP) || 0;
     segmentIndex = Number(anchorItem.dataset.dialogSeg) || 0;
@@ -3503,7 +3595,7 @@ function renderDialogHistory(){
   saveDialogReveal();
 }
 function replayDialogChapter(){
-  dialogCursor = Math.min(1, dialogEntries.length);
+dialogCursor = Math.min(1, dialogEntries.length);
   renderDialogHistory();
   $('reader').scrollTop = 0;
   captureDialogPosition();
@@ -3535,7 +3627,7 @@ function persistDialogState(){
 }
 
 function countUpTo(entries,p,seg){
-  return entries.filter(x => x.pIndex < p || (x.pIndex === p && x.segmentIndex <= seg)).length;
+return entries.filter(x => x.pIndex < p || (x.pIndex === p && x.segmentIndex <= seg)).length;
 }
 function jumpDialogToPosition(pos){
   if(!current || !chapters.length) return;
@@ -3559,7 +3651,7 @@ function jumpDialogToPosition(pos){
   let count = Number(current.dialogReveal[ch]) || 0;
   if(!restoring && targetP > 0){
 count = Math.max(count, dialogEntries.filter(x => x.pIndex < targetP).length + 1);
-  }
+}
   dialogCursor = Math.max(1, Math.min(dialogEntries.length, count));
   renderDialogHistory();
 
@@ -3587,7 +3679,7 @@ function enterDialogMode(preferSavedDialogPos=true){
 
   dialogMode = true;
   current.lastReadMode = 'dialog';
-  $('reader').classList.add('dialog-mode');
+$('reader').classList.add('dialog-mode');
   $('dialogModeBtn').classList.add('active');
   applyReaderWallpaperAndMask();
   applyDialogTheme();
@@ -3616,7 +3708,7 @@ function exitDialogMode(){
   const savedNorm = current.normalPosition;
   const ch = Math.max(0, Math.min(chapters.length - 1, savedNorm?.ch ?? current.activeChapter ?? 0));
 const ratio = Math.max(0, Math.min(1, Number(savedNorm?.ratio ?? current.chapterRatio ?? 0)));
-  const pIndex = Math.max(0, Number(savedNorm?.pIndex ?? 0));
+const pIndex = Math.max(0, Number(savedNorm?.pIndex ?? 0));
 
   renderInfiniteInitial(ch, ratio, pIndex);
   applyReaderWallpaperAndMask();
@@ -3649,7 +3741,7 @@ const d = variant?.dialog || {};
 
   const vars = {
     '--dialog-bg': d.bg || (light ? '#faf7f2' : '#16181a'),
-    '--dialog-text': d.text || (light ? '#26231f' : '#e8e2d7'),
+'--dialog-text': d.text || (light ? '#26231f' : '#e8e2d7'),
     '--dialog-muted': d.muted || (light ? '#8c8275' : '#8f8c84'),
     '--dialog-narration': d.narration || (light ? '#756b5e' : '#a69e90'),
     '--dialog-left-bubble': d.leftBubble || (light ? '#ffffff' : '#24282d'),
@@ -3662,7 +3754,7 @@ const d = variant?.dialog || {};
     '--dialog-narration-size': Math.max(11, (settings.dialogFontSize || 15) - 2) + 'px',
     '--dialog-bubble-max-w': (settings.dialogBubbleMaxW || 76) + '%',
 '--dialog-side-pad': (settings.dialogSidePad || 18) + 'px',
-    '--dialog-item-gap': (settings.dialogItemGap || 12) + 'px',
+'--dialog-item-gap': (settings.dialogItemGap || 12) + 'px',
     '--dialog-radius': (settings.dialogRadius || 20) + 'px'
   };
   Object.entries(vars).forEach(([k,val])=>root.style.setProperty(k,val));
@@ -3686,7 +3778,7 @@ function scopeDialogCss(css){
     if(!sel)return all;
     if(/^@(media|supports|container|layer)\b/i.test(sel))return `${sel}{${scopeDialogCss(body)}}`;
 if(/^@keyframes\b/i.test(sel))return all;
-    if(sel.startsWith('@'))return '';
+if(sel.startsWith('@'))return '';
     return sel.split(',').map(x=>{
       x=x.trim();
       return x===':root'||x==='body'?'.reader.dialog-mode':pre+x;
@@ -3716,7 +3808,7 @@ function saidHtml(raw, st){
 function buildChapterBlockHtml(chIdx){
   chIdx = Math.max(0, Math.min(chapters.length - 1, chIdx));
   let start = chapters[chIdx].start, end = chapters[chIdx+1]?.start ?? current.content.length;
-  let body = current.content.slice(start, end).trim();
+let body = current.content.slice(start, end).trim();
   let lines = body.split(/\r?\n/)
     .map(x => x.replace(/^[\s\u3000]+|[\s\u3000]+$/g, ''))
     .filter(x => x);
@@ -3741,7 +3833,7 @@ function buildChapterBlockHtml(chIdx){
   return `<div class="chapter-block" id="ch-block-${chIdx}" data-ch="${chIdx}">
     ${dividerHtml}
     <h1>${esc(title)}</h1>
-    ${contentHtml}
+${contentHtml}
   </div>`;
 }
 function pruneFarChapters(centerCh){
@@ -3772,7 +3864,7 @@ const temp = document.createElement('div');
 function prependChapter(chIdx){
   if(chIdx < 0 || chIdx >= chapters.length || renderedChapters.has(chIdx)) return;
   const container = $('reader');
-  const oldScrollHeight = container.scrollHeight;
+const oldScrollHeight = container.scrollHeight;
   const oldScrollTop = container.scrollTop;
   const temp = document.createElement('div');
   temp.innerHTML = buildChapterBlockHtml(chIdx);
@@ -3795,7 +3887,7 @@ appendChapter(targetIdx);
   if(block){
     if(targetIdx === 0 && ratio === 0 && (!targetPIndex || targetPIndex <= 0)){
       $('reader').scrollTop = 0;
-    }else if(typeof targetPIndex === 'number' && targetPIndex > 0){
+}else if(typeof targetPIndex === 'number' && targetPIndex > 0){
       const pEl = block.querySelector(`p[data-p="${targetPIndex}"]`);
       if(pEl){
         $('reader').scrollTop = Math.max(0, block.offsetTop + pEl.offsetTop - 64);
@@ -3822,7 +3914,7 @@ const scrollHeight = container.scrollHeight;
     const b = blocks[i];
     const top = b.offsetTop;
     const bot = top + b.clientHeight;
-    if(centerY >= top && centerY <= bot){
+if(centerY >= top && centerY <= bot){
       const chIdx = +b.dataset.ch;
       if(current.activeChapter !== chIdx){
         current.activeChapter = chIdx;
@@ -3852,7 +3944,7 @@ function scheduleScrollSettle(){
   settleTimer = setTimeout(onScrollSettled, 180);
 }
 function onScrollSettled(){
-  if(!current || dialogMode || readerTouching || $('reader').style.display !== 'block' || !renderedChapters.size) return;
+if(!current || dialogMode || readerTouching || $('reader').style.display !== 'block' || !renderedChapters.size) return;
   const container = $('reader');
   const active = currentChapterIndex();
   const minCh = Math.min(...renderedChapters);
@@ -3877,7 +3969,7 @@ function updateMarkBtn(){
   const btn = $('markBtn');
   if(settings.showBubbles){
     btn.style.color = 'var(--gold)';
-    $('articleStream').classList.remove('hide-bubbles');
+$('articleStream').classList.remove('hide-bubbles');
     $('dialogStream').classList.remove('hide-bubbles');
   }else{
     btn.style.color = '#9b9a94';
@@ -3908,7 +4000,7 @@ else $('nextBtn').click();
   openCommentSheet(+bubble.dataset.ch,+bubble.dataset.p);
 });
 $('progressTrack').addEventListener('click', e => {
-  markReadActive();
+markReadActive();
   vibrate(15);
   const r = e.currentTarget.getBoundingClientRect();
   const ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
@@ -3990,7 +4082,7 @@ const hidden=$('readerTop').classList.contains('hide');
 });
 $('backBtn').onclick=()=>{ vibrate(15); closeReader(); };
 $('prevBtn').onclick=()=>{
-  markReadActive();
+markReadActive();
   vibrate(15);
   let i = currentChapterIndex();
   if(i > 0){
@@ -4022,7 +4114,7 @@ e.stopPropagation();
 $('dialogModeBtn').onclick=async(e)=>{
   e.stopPropagation();
   markReadActive();
-  vibrate(15);
+vibrate(15);
   if(dialogMode){
     exitDialogMode();
     toast('已切回普通阅读（恢复普通阅读进度）');
@@ -4052,7 +4144,7 @@ let otherVoices = voices.filter(v => !zhVoices.includes(v));
     const opt = document.createElement('option');
     opt.value = v.name;
     let prettyName = v.name.replace(/^Microsoft\s+/i, '微软 ').replace(/^Google\s+/i, '谷歌 ').replace(/^Apple\s+/i, '苹果 ');
-    opt.textContent = `${prettyName} (${v.lang})`;
+opt.textContent = `${prettyName} (${v.lang})`;
     if(settings.ttsVoice && settings.ttsVoice === v.name) opt.selected = true;
     select.appendChild(opt);
   });
@@ -4082,7 +4174,7 @@ c.querySelectorAll('.para-bubble,.dialog-review,.dialog-name').forEach(n => n.re
     return;
   }
   const ps = document.querySelectorAll(`.chapter-block[data-ch="${chIdx}"] p[data-p]`);
-  ps.forEach(p => {
+ps.forEach(p => {
     const c = p.cloneNode(true); c.querySelectorAll('.para-bubble').forEach(n=>n.remove());
     let t = c.textContent.trim();
     if(t) ttsParas.push({ el: p, text: t, ch: chIdx });
@@ -4113,7 +4205,7 @@ function speakCurrent(){
   curItem.el.scrollIntoView({ behavior: 'smooth', block:'center' });
   if(synth.speaking) synth.cancel();
   currentUtter = new SpeechSynthesisUtterance(curItem.text);
-  currentUtter.rate = settings.ttsRate || 1.0;
+currentUtter.rate = settings.ttsRate || 1.0;
   if(settings.ttsVoice && cachedVoices.length){
     let matchedVoice = cachedVoices.find(v => v.name === settings.ttsVoice);
     if(matchedVoice) currentUtter.voice = matchedVoice;
@@ -4194,7 +4286,7 @@ function renderDir(){
   });
   setTimeout(() => {
     const curEl = $('chapterList').querySelector('.chapteritem.cur');
-    if(curEl) curEl.scrollIntoView({block:'center'});
+if(curEl) curEl.scrollIntoView({block:'center'});
   }, 50);
 }
 $('toolDir').onclick=()=>{ vibrate(15); openDir(); };
@@ -4265,8 +4357,7 @@ current.dialogPosition = {
   $('dialogStream').innerHTML='';
   $('reader').style.display='block';
   $('readerBookTitle').textContent=current.title;
-
-  applyReaderWallpaperAndMask();
+applyReaderWallpaperAndMask();
   applyTheme();
 
   const normPos = current.normalPosition;
@@ -4306,7 +4397,7 @@ function closeReader(){
   $('reader').classList.remove('dialog-mode');
   dialogMode=false;
   $('reader').style.display='none';
-  closeDir();
+closeDir();
   $('profileFloatBtn').style.display = 'flex';
   $('mainWatermark').style.display = 'block';
   applyHomeWallpaperAndMask();
@@ -4361,7 +4452,7 @@ const thumbCache=new Map();
 function fillWallpaperThumbs(list){
   list.forEach(w=>{
     const el=document.querySelector(`img[data-thumb="${w.id}"]`);
-    if(!el) return;
+if(!el) return;
     if(thumbCache.has(w.id)){ el.src=thumbCache.get(w.id); return; }
     const img=new Image();
     img.onload=()=>{
@@ -4390,7 +4481,7 @@ $('toolSetting').onclick=async()=>{
 
   let bgListHtml = allWallpapers.length ? `
     <div style="margin-top:8px;font-size:11.5px;color:var(--muted)">阅读背景壁纸库（仅普通阅读与对话阅读共用，与主页面壁纸独立）：</div>
-    <div class="gallery-list">
+<div class="gallery-list">
       ${allWallpapers.map(w=>`
         <div class="gallery-item ${activeReaderWpId===w.id?'act':''}" data-wbid="${w.id}">
           <img data-thumb="${w.id}" alt="">
@@ -4413,7 +4504,7 @@ $('toolSetting').onclick=async()=>{
   ` : '<div style="margin-top:6px;font-size:11px;color:var(--muted)">字体库空，导入字体后自动存入。</div>';
 
   let resetBgBtn = activeReaderWpId ? `<button id="resetBg" style="margin-left:6px">取消壁纸</button>` : '';
-  let resetFontBtn = settings.customFontName ? `<button id="resetFont" style="margin-left:6px">恢复默认字体</button>` : '';
+let resetFontBtn = settings.customFontName ? `<button id="resetFont" style="margin-left:6px">恢复默认字体</button>` : '';
   let opacityHtml = activeReaderWpId ? `
     <div class="field">阅读壁纸遮罩度 <input id="bgOpacity" type="range" min="0" max="1" step="0.05" value="${settings.readerBgOpacity}"><b id="bgOpacityVal">${Math.round(settings.readerBgOpacity*100)}%</b></div>
   ` : '';
@@ -4424,7 +4515,7 @@ $('toolSetting').onclick=async()=>{
  <div class="field">对话着色（“ ”里的话用不同颜色） <button id="saidToggle" class="${settings.saidColor!==false?'primary':''}">${settings.saidColor!==false?'已开启':'已关闭'}</button></div>
  <div style="margin:12px 0 4px;font-size:12px;font-weight:700;color:var(--gold)">对话模式与气泡布局</div>
  <div class="field">对话字号 <input id="dFontRange" type="range" min="12" max="24" value="${settings.dialogFontSize||15}"><b id="dFontVal">${settings.dialogFontSize||15}px</b></div>
- <div class="field">气泡最大宽度 <input id="dWidthRange" type="range" min="58" max="86" step="2" value="${settings.dialogBubbleMaxW||76}"><b id="dWidthVal">${settings.dialogBubbleMaxW||76}%</b></div>
+<div class="field">气泡最大宽度 <input id="dWidthRange" type="range" min="58" max="86" step="2" value="${settings.dialogBubbleMaxW||76}"><b id="dWidthVal">${settings.dialogBubbleMaxW||76}%</b></div>
  <div class="field">左右屏幕边距 <input id="dPadRange" type="range" min="14" max="32" step="2" value="${settings.dialogSidePad||18}"><b id="dPadVal">${settings.dialogSidePad||18}px</b></div>
  <div class="field">气泡上下间距 <input id="dGapRange" type="range" min="6" max="24" step="1" value="${settings.dialogItemGap||12}"><b id="dGapVal">${settings.dialogItemGap||12}px</b></div>
  <div class="field">气泡圆角弧度 <input id="dRadiusRange" type="range" min="8" max="26" step="1" value="${settings.dialogRadius||20}"><b id="dRadiusVal">${settings.dialogRadius||20}px</b></div>
@@ -4433,7 +4524,7 @@ $('toolSetting').onclick=async()=>{
    <div class="cast-row">
      <button id="clearRight">删除</button>
      <input id="dRightName" type="text" class="theme-name-input" style="text-align:right" value="${esc(current.rightSpeaker||'')}" placeholder="角色名，留空则左右交替">
-     <button class="cast-avatar" id="setRightAvatar" title="导入头像"></button>
+<button class="cast-avatar" id="setRightAvatar" title="导入头像"></button>
    </div>
  </div>
  <div class="field" style="display:block">
@@ -4457,7 +4548,7 @@ $('toolSetting').onclick=async()=>{
  </div>
  <div class="field">小说封面 <button id="setCover">更换封面</button></div>
  <div class="field">书籍管理 <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button id="renameBook">修改书名</button><button id="editAuthorBtn">修改作者</button><button id="deleteBook">删除本书</button></div></div>
- <p class="hint">普通模式与对话模式各自独立记忆进度；本书累计阅读：<b>${formatReadTime(current.readTime||0)}</b>${current.intro?'<br><br><b>简介：</b><br>'+esc(current.intro):''}</p>`);
+<p class="hint">普通模式与对话模式各自独立记忆进度；本书累计阅读：<b>${formatReadTime(current.readTime||0)}</b>${current.intro?'<br><br><b>简介：</b><br>'+esc(current.intro):''}</p>`);
 
  fillWallpaperThumbs(allWallpapers);
  $('fontRange').oninput=e=>{settings.font=+e.target.value;$('fontVal').textContent=settings.font+'px';applySettings();saveSettings()};
@@ -4474,7 +4565,7 @@ $('lineRange').oninput=e=>{settings.line=+e.target.value;$('lineVal').textConten
  };
  $('dFontRange').oninput=e=>{settings.dialogFontSize=+e.target.value;$('dFontVal').textContent=settings.dialogFontSize+'px';applyDialogTheme();saveSettings()};
  $('dWidthRange').oninput=e=>{settings.dialogBubbleMaxW=+e.target.value;$('dWidthVal').textContent=settings.dialogBubbleMaxW+'%';applyDialogTheme();saveSettings()};
- $('dPadRange').oninput=e=>{settings.dialogSidePad=+e.target.value;$('dPadVal').textContent=settings.dialogSidePad+'px';applyDialogTheme();saveSettings()};
+$('dPadRange').oninput=e=>{settings.dialogSidePad=+e.target.value;$('dPadVal').textContent=settings.dialogSidePad+'px';applyDialogTheme();saveSettings()};
  $('dGapRange').oninput=e=>{settings.dialogItemGap=+e.target.value;$('dGapVal').textContent=settings.dialogItemGap+'px';applyDialogTheme();saveSettings()};
  $('dRadiusRange').oninput=e=>{settings.dialogRadius=+e.target.value;$('dRadiusVal').textContent=settings.dialogRadius+'px';applyDialogTheme();saveSettings()};
 
@@ -4495,7 +4586,7 @@ renderRightAvatar();
    renderCastList();
  };
  renderCastList();
- $('dRightName').onchange=e=>{
+$('dRightName').onchange=e=>{
    if(!current) return;
    current.rightSpeaker=e.target.value.trim();
    renderRightAvatar();
@@ -4530,7 +4621,7 @@ toast(current.rightSpeaker?`「${current.rightSpeaker}」的话将显示在右�
  $('setBg').onclick=()=>$('readerBgInput').click();
  $('setCover').onclick=()=>$('coverInput').click();
  $('setFont').onclick=()=>$('fontInput').click();
- if($('resetFont')){
+if($('resetFont')){
    $('resetFont').onclick=async()=>{
      settings.customFontName='';
      document.documentElement.style.removeProperty('--custom-font');
@@ -4564,7 +4655,7 @@ document.querySelectorAll('[data-wbid]').forEach(el=>{
        settings.readerBgId = '';
        currentReaderBgData = '';
        applyReaderWallpaperAndMask();
-       saveSettings();
+saveSettings();
      }
      await deleteItem('wallpapers', id);
      $('toolSetting').click();
@@ -4598,7 +4689,7 @@ const id = el.dataset.fid;
        saveSettings();
      }
      await deleteItem('fonts', id);
-     $('toolSetting').click();
+$('toolSetting').click();
      toast('已删除字体');
    };
  });
@@ -4624,7 +4715,7 @@ try{await putBook(current);books=await allBooks();renderShelf()}catch(e){}
   $('drawer').classList.remove('show');
   $('reader').style.display='none';
   $('profileFloatBtn').style.display='flex';
-  $('mainWatermark').style.display='block';
+$('mainWatermark').style.display='block';
   if(readerHistoryPushed){ readerHistoryPushed=false; try{history.back()}catch(e){} }
   toast('已删除');
  };
@@ -4653,7 +4744,7 @@ $('homeBgInput').onchange=e=>{
   toast('正在处理主页面壁纸...');
   compressWallpaper(file, async dataUrl=>{
     if(!dataUrl) return toast('图片解析失败');
-    const newItem = { id: genId(), data: dataUrl, created: Date.now() };
+const newItem = { id: genId(), data: dataUrl, created: Date.now() };
     const saved = await saveItem('theme_wallpapers', newItem);
     if(!saved) return toast('主页面壁纸保存失败，浏览器存储可能不足');
     homeWpCfg.bgId = newItem.id;
@@ -4680,7 +4771,7 @@ $('readerBgInput').onchange=e=>{
     saveSettings();
     applyReaderWallpaperAndMask();
     toast('已应用阅读壁纸（普通 & 对话共用）');
-    if($('drawer').classList.contains('show') && $('sheetTitle').textContent === '阅读设置'){
+if($('drawer').classList.contains('show') && $('sheetTitle').textContent === '阅读设置'){
       $('toolSetting').click();
     }
   });
@@ -4705,7 +4796,7 @@ $('fontInput').onchange=async e=>{
   reader.onload=async ev=>{
     const dataUrl = ev.target.result;
     const rawName = f.name.replace(/\.[^.]+$/,'');
-    const newFont = { id: genId(), name: rawName, data: dataUrl, created: Date.now() };
+const newFont = { id: genId(), name: rawName, data: dataUrl, created: Date.now() };
     const saved = await saveItem('fonts', newFont);
     if(!saved) return toast('字体保存失败，浏览器存储可能不足');
     applyFontToDoc(dataUrl, rawName);
@@ -4732,7 +4823,7 @@ function applySettings(){
   document.documentElement.style.setProperty('--lineheight',settings.line);
   document.documentElement.style.setProperty('--para',settings.para);
   document.querySelectorAll('.tts-rates button').forEach(b => {
-    b.classList.toggle('act', +b.dataset.rate === settings.ttsRate);
+b.classList.toggle('act', +b.dataset.rate === settings.ttsRate);
   });
   updateMarkBtn();
   applyDialogTheme();
@@ -4757,7 +4848,7 @@ const activeTheme = getEffectiveThemeObj();
 
   let r=$('reader');
   r.style.backgroundColor = dialogMode ? (variant?.dialog?.bg || t.bg) : t.bg;
-  r.style.color = dialogMode ? (variant?.dialog?.text || t.text) : t.text;
+r.style.color = dialogMode ? (variant?.dialog?.text || t.text) : t.text;
 
   applyReaderWallpaperAndMask();
 
@@ -4871,7 +4962,7 @@ document.addEventListener('visibilitychange',()=>{
   }
 });
 window.addEventListener('pagehide',()=>{
-  if(current){
+if(current){
     if(dialogMode) captureDialogPosition();
     else captureNormalPosition();
   }
@@ -4879,7 +4970,644 @@ window.addEventListener('pagehide',()=>{
   stopTTS();
   releaseWakeLock();
 });
+/* ================================================================
+   账号 · 好友 · 聊天（Supabase）
+   ================================================================ */
+const SUPABASE_URL='https://xccsmpdtqerdlpdtdodv.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_1GB6fkATIBC-8cw4-IIVLA_8ul3T6oZ';
+const PENDING_SIGNUP_KEY='moye_pending_signup_v1';
+let sbClient=null, sbUser=null, socRefreshTimer=null, socBootStarted=false;
+const soc={
+  ready:false,booting:false,me:null,
+  friends:[],incoming:[],outgoing:[],
+  unread:{},lastMsg:{},
+  activePeer:null,activeMessages:null,
+  view:'friends',peerProfile:null,
+  chatChannel:null,friendsChannel:null,pushTimer:null,
+  searchQuery:'',searchResults:[],searchLoading:false
+};
+
+function socTime(ts){
+  if(!ts) return '';
+  const d=new Date(ts), n=new Date();
+  if(d.toDateString()===n.toDateString()) return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+return (d.getMonth()+1)+'月'+d.getDate()+'日';
+}
+function socDayLabel(ts){
+  if(!ts) return '';
+  const d=new Date(ts), n=new Date();
+  if(d.toDateString()===n.toDateString()) return '今天';
+  const y=new Date(Date.now()-86400000);
+  if(d.toDateString()===y.toDateString()) return '昨天';
+  return (d.getMonth()+1)+'月'+d.getDate()+'日';
+}
+function socAva(p,big){
+  const letter=String((p&&p.nickname)||'书').trim().charAt(0)||'书';
+  const cls='sp-ava'+(big?' sp-ava-lg':'');
+  if(p&&p.avatar) return `<div class="${cls}"><img src="${esc(p.avatar)}" alt=""></div>`;
+  return `<div class="${cls}"><span>${esc(letter)}</span></div>`;
+}
+function socTotalUnread(){
+  let n=soc.incoming.length;
+  Object.keys(soc.unread).forEach(k=>{ n+=(soc.unread[k]||0); });
+  return n;
+}
+function updateFriendsBadge(){
+  const n=socTotalUnread();
+  const b=$('pxFriendsBadge');
+  if(b){ b.textContent=n>99?'99+':String(n); b.style.display=n?'flex':'none'; }
+  const dot=$('profileFloatDot');
+  if(dot) dot.style.display=n?'block':'none';
+}
+
+/* ---------------- 登录 / 注册 ---------------- */
+function socAuthHtml(tab){
+  const login=tab==='login';
+  return `<div class="auth-wrap"><div class="auth-box">
+    <div class="auth-logo">末页</div>
+    <div class="auth-sub">MOYE · 书友账号</div>
+    <div class="auth-tabs">
+      <button type="button" data-auth="login" class="${login?'on':''}"><span>登录</span></button>
+      <button type="button" data-auth="signup" class="${!login?'on':''}"><span>注册</span></button>
+    </div>
+    <div class="auth-field"><label>邮箱</label><input id="auEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>
+    ${login?'':`<div class="auth-field"><label>昵称</label><input id="auNick" type="text" maxlength="20" placeholder="好友看到的名字"></div>
+    <div class="auth-field"><label>用户名（唯一，好友靠它找到你）</label><input id="auName" type="text" maxlength="20" placeholder="字母/数字/下划线，3-20 位" autocapitalize="off" spellcheck="false"></div>`}
+    <div class="auth-field"><label>密码</label><input id="auPass" type="password" autocomplete="${login?'current-password':'new-password'}" placeholder="至少 6 位"></div>
+${login?'':`<div class="auth-field"><label>确认密码</label><input id="auPass2" type="password" autocomplete="new-password" placeholder="再输一次"></div>`}
+    <button type="button" class="auth-btn" id="auSubmit">${login?'登录':'注册并登录'}</button>
+    <div class="auth-msg" id="auMsg"></div>
+    <div class="auth-foot">书架与阅读进度仍保存在本机，账号只用于好友与聊天<br><a href="javascript:;" id="auOffline" style="display:none">连接异常？先用离线模式进入</a></div>
+  </div></div>`;
+}
+function socAuthMsg(t,ok){
+  const el=$('auMsg'); if(!el) return;
+  el.textContent=t||''; el.className='auth-msg'+(ok?' ok':'');
+}
+function socAuthRevealOffline(){
+  const o=$('auOffline'); if(o) o.style.display='inline';
+}
+function socAuthRender(tab){
+  const gate=$('authGate'); if(!gate) return;
+  gate.innerHTML=socAuthHtml(tab);
+  gate.classList.add('show');
+  gate.querySelectorAll('[data-auth]').forEach(b=>{ b.onclick=()=>{ vibrate(8); socAuthRender(b.dataset.auth); }; });
+  const submit=$('auSubmit');
+  if(submit) submit.onclick=()=>{ if(tab==='login') socDoLogin(submit); else socDoSignup(submit); };
+gate.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); if(submit) submit.click(); } }));
+  const off=$('auOffline');
+  if(off) off.onclick=()=>{ gate.classList.remove('show'); toast('已进入离线模式，好友与聊天需登录后使用'); };
+}
+function socAuthErrText(error){
+  const m=String((error&&error.message)||error||'').toLowerCase();
+  if(m.includes('invalid login')) return '邮箱或密码不正确';
+  if(m.includes('email not confirmed')) return '邮箱还没验证：请先点邮件里的确认链接，或在 Supabase 后台关闭邮箱验证';
+  if(m.includes('rate limit')||m.includes('too many')) return '操作太频繁，请稍后再试';
+  if(m.includes('already registered')) return '该邮箱已注册，请直接登录';
+  if(m.includes('database error')) return '注册失败：用户名可能被占用，换一个再试';
+  if(m.includes('password')) return '密码不符合要求（至少 6 位）';
+  return '操作失败：'+((error&&error.message)||'请稍后再试');
+}
+async function socDoLogin(btn){
+  const email=($('auEmail').value||'').trim();
+  const pass=$('auPass').value||'';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ socAuthMsg('请输入正确的邮箱地址'); return; }
+if(pass.length<6){ socAuthMsg('密码至少 6 位'); return; }
+  if(btn) btn.disabled=true;
+  socAuthMsg('正在登录…',true);
+  const r=await sbClient.auth.signInWithPassword({email,password:pass});
+  if(btn) btn.disabled=false;
+  if(r.error){ socAuthMsg(socAuthErrText(r.error)); socAuthRevealOffline(); return; }
+  if(r.data&&r.data.session) socAfterLogin(r.data.session.user);
+}
+async function socDoSignup(btn){
+  const email=($('auEmail').value||'').trim();
+  const nick=($('auNick').value||'').trim()||'书友';
+  const uname=($('auName').value||'').trim();
+  const pass=$('auPass').value||'';
+  const pass2=$('auPass2').value||'';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ socAuthMsg('请输入正确的邮箱地址'); return; }
+  if(!/^[A-Za-z0-9_]{3,20}$/.test(uname)){ socAuthMsg('用户名只能包含字母、数字、下划线，3-20 位'); return; }
+  if(pass.length<6){ socAuthMsg('密码至少 6 位'); return; }
+  if(pass!==pass2){ socAuthMsg('两次输入的密码不一致'); return; }
+  if(btn) btn.disabled=true;
+  socAuthMsg('正在创建账号…',true);
+  try{
+    const chk=await sbClient.rpc('username_available',{uname});
+if(!chk.error && chk.data===false){ if(btn) btn.disabled=false; socAuthMsg('这个用户名已被占用，换一个吧'); return; }
+  }catch(e){}
+  const r=await sbClient.auth.signUp({email,password:pass,options:{data:{username:uname,nickname:nick}}});
+  if(btn) btn.disabled=false;
+  if(r.error){ socAuthMsg(socAuthErrText(r.error)); socAuthRevealOffline(); return; }
+  try{ localStorage.setItem(PENDING_SIGNUP_KEY,JSON.stringify({email,username:uname,nickname:nick})); }catch(e){}
+  if(r.data&&r.data.session){
+    toast('注册成功，欢迎来到末页');
+    socAfterLogin(r.data.session.user);
+  }else{
+    socAuthMsg('注册成功！请到邮箱点确认链接后回来登录。若一直收不到邮件，可在 Supabase 后台关闭邮箱验证。',true);
+  }
+}
+async function socAfterLogin(user){
+  if(!user) return;
+  sbUser=user;
+  const gate=$('authGate'); if(gate) gate.classList.remove('show');
+  if(!soc.ready) await socBootstrap();
+}
+
+/* ---------------- 初始化 ---------------- */
+function socCreateClient(){
+  if(!window.supabase||typeof window.supabase.createClient!=='function') return null;
+  try{
+    return window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:window.localStorage,storageKey:'moye_sb_session'}
+    });
+  }catch(e){ console.warn('[social]',e); return null; }
+}
+async function socAuthBoot(){
+  if(socBootStarted) return;
+  socBootStarted=true;
+  const gate=$('authGate'); if(!gate) return;
+  gate.innerHTML='<div class="auth-wrap"><div class="auth-box"><div class="auth-logo">末页</div><div class="auth-sub">正在恢复登录状态…</div></div></div>';
+  gate.classList.add('show');
+  sbClient=socCreateClient();
+  if(!sbClient){
+    socAuthRender('login');
+    socAuthMsg('Supabase SDK 未加载，请检查网络后刷新页面');
+    socAuthRevealOffline();
+    return;
+  }
+  try{
+    sbClient.auth.onAuthStateChange((evt,session)=>{
+      if(evt==='SIGNED_OUT'&&sbUser){
+        sbUser=null; soc.ready=false;
+        if($('socialPage').classList.contains('show')) closeSocialPage();
+        socAuthRender('login');
+      }
+    });
+  }catch(e){}
+  let session=null;
+  try{ const r=await sbClient.auth.getSession(); session=r&&r.data?r.data.session:null; }catch(e){ console.warn('[social]',e); }
+if(session&&session.user){ await socAfterLogin(session.user); return; }
+  socAuthRender('login');
+}
+async function socBootstrap(){
+  if(!sbClient||!sbUser) return;
+  soc.booting=true;
+  try{
+    await socEnsureProfile();
+    await Promise.all([socLoadFriends(),socLoadRequests()]);
+    socSubscribe();
+    soc.ready=true;
+    updateFriendsBadge();
+    try{ if($('profilePage').classList.contains('show')) renderProfilePage(); }catch(e){}
+  }catch(e){
+    console.warn('[social]',e);
+    toast('好友数据加载失败：'+((e&&e.message)||'请检查数据库是否已初始化'));
+  }
+  soc.booting=false;
+}
+async function socEnsureProfile(){
+  const uid=sbUser.id;
+  const r=await sbClient.from('profiles').select('id,username,nickname,avatar,sign,created_at').eq('id',uid).maybeSingle();
+  if(r.error) throw r.error;
+  let row=r.data;
+  if(!row){
+    let pend=null;
+    try{ pend=JSON.parse(localStorage.getItem(PENDING_SIGNUP_KEY)||'null'); }catch(e){}
+    let base=((pend&&pend.username)||userProfile.handle||'').replace(/^@+/,'').trim();
+if(!/^[A-Za-z0-9_]{3,20}$/.test(base)) base='reader'+Math.floor(10000+Math.random()*89999);
+    for(let i=0;i<5&&!row;i++){
+      const payload={id:uid,username:base,nickname:userProfile.nickname||'书友',avatar:userProfile.avatar||'',sign:userProfile.sign||''};
+      const ins=await sbClient.from('profiles').insert(payload).select('id,username,nickname,avatar,sign,created_at').maybeSingle();
+      if(!ins.error){
+        row=ins.data||Object.assign({created_at:new Date().toISOString()},payload);
+        break;
+      }
+      if(ins.error.code==='23505'){
+        base=base.replace(/[0-9]+$/,'')+Math.floor(1000+Math.random()*9000);
+        continue;
+      }
+      throw ins.error;
+    }
+  }
+  if(!row) throw new Error('无法建立云端资料');
+  soc.me=row;
+  let changed=false;
+  if(row.nickname&&row.nickname!==userProfile.nickname){ userProfile.nickname=row.nickname; changed=true; }
+  if(row.avatar&&row.avatar!==userProfile.avatar){ userProfile.avatar=row.avatar; changed=true; }
+  if(row.sign&&row.sign!==userProfile.sign){ userProfile.sign=row.sign; changed=true; }
+if(row.username&&userProfile.handle!==row.username){ userProfile.handle=row.username; changed=true; }
+  if(changed) saveUserProfile();
+  if(!soc.me.avatar&&userProfile.avatar) socPushProfile(true);
+  if(!soc.me.sign&&userProfile.sign) socPushProfile(true);
+}
+function socProfileChanged(){
+  if(!soc.ready||!sbUser) return;
+  clearTimeout(soc.pushTimer);
+  soc.pushTimer=setTimeout(()=>socPushProfile(false),900);
+}
+async function socPushProfile(force){
+  if(!sbClient||!sbUser) return;
+  const payload={nickname:userProfile.nickname||'书友',avatar:userProfile.avatar||'',sign:userProfile.sign||''};
+  const uname=String(userProfile.handle||'').replace(/^@+/,'').trim();
+  if(/^[A-Za-z0-9_]{3,20}$/.test(uname)) payload.username=uname;
+  if(!force&&soc.me){
+    const same=payload.nickname===soc.me.nickname&&payload.avatar===soc.me.avatar&&payload.sign===soc.me.sign&&(!payload.username||payload.username===soc.me.username);
+    if(same) return;
+  }
+  const r=await sbClient.from('profiles').update(payload).eq('id',sbUser.id);
+if(r.error){
+    if(r.error.code==='23505'){
+      delete payload.username;
+      await sbClient.from('profiles').update(payload).eq('id',sbUser.id);
+      if(soc.me&&soc.me.username){ userProfile.handle=soc.me.username; saveUserProfile(); }
+      toast('用户名已被占用，已保留原用户名');
+    }else{
+      console.warn('[social]',r.error);
+    }
+    return;
+  }
+  if(soc.me) Object.assign(soc.me,payload);
+}
+
+/* ---------------- 数据加载 ---------------- */
+function socFriend(peer){ return soc.friends.find(f=>f.peer===peer); }
+async function socLoadFriends(){
+  const uid=sbUser.id;
+  const r=await sbClient.from('friendships').select('id,requester,addressee,status').eq('status','accepted').or('requester.eq.'+uid+',addressee.eq.'+uid);
+  if(r.error) throw r.error;
+  const rows=r.data||[];
+  const peers=[];
+  rows.forEach(f=>{ const p=f.requester===uid?f.addressee:f.requester; if(peers.indexOf(p)<0) peers.push(p); });
+  let profs=[];
+  if(peers.length){
+    const pr=await sbClient.from('profiles').select('id,username,nickname,avatar,sign,created_at').in('id',peers);
+if(pr.error) throw pr.error;
+    profs=pr.data||[];
+  }
+  soc.friends=rows.map(f=>{
+    const peer=f.requester===uid?f.addressee:f.requester;
+    return {fid:f.id,peer,profile:profs.find(p=>p.id===peer)||{id:peer,username:'',nickname:'书友',avatar:'',sign:''}};
+  });
+  await socLoadLast();
+}
+async function socLoadLast(){
+  const uid=sbUser.id;
+  const r=await sbClient.from('messages').select('sender,receiver,content,created_at,read_at').or('sender.eq.'+uid+',receiver.eq.'+uid).order('created_at',{ascending:false}).limit(300);
+  soc.lastMsg={}; soc.unread={};
+  if(r.error){ console.warn('[social]',r.error); return; }
+  (r.data||[]).forEach(m=>{
+    const peer=m.sender===uid?m.receiver:m.sender;
+    if(!soc.lastMsg[peer]) soc.lastMsg[peer]={content:m.content,created_at:m.created_at,mine:m.sender===uid};
+    if(m.receiver===uid&&!m.read_at) soc.unread[peer]=(soc.unread[peer]||0)+1;
+  });
+}
+async function socLoadRequests(){
+  const uid=sbUser.id;
+  const [inc,out]=await Promise.all([
+    sbClient.from('friendships').select('id,requester,created_at').eq('addressee',uid).eq('status','pending'),
+sbClient.from('friendships').select('id,addressee,created_at').eq('requester',uid).eq('status','pending')
+  ]);
+  const ids=[];
+  (inc.data||[]).forEach(x=>{ if(ids.indexOf(x.requester)<0) ids.push(x.requester); });
+  (out.data||[]).forEach(x=>{ if(ids.indexOf(x.addressee)<0) ids.push(x.addressee); });
+  let profs=[];
+  if(ids.length){
+    const pr=await sbClient.from('profiles').select('id,username,nickname,avatar,sign').in('id',ids);
+    profs=pr.data||[];
+  }
+  const pf=id=>profs.find(p=>p.id===id)||{id,username:'',nickname:'书友',avatar:'',sign:''};
+  soc.incoming=(inc.data||[]).map(x=>({fid:x.id,created_at:x.created_at,profile:pf(x.requester)}));
+  soc.outgoing=(out.data||[]).map(x=>({fid:x.id,created_at:x.created_at,peer:x.addressee,profile:pf(x.addressee)}));
+  updateFriendsBadge();
+}
+function socSubscribe(){
+  if(!sbClient||!sbUser) return;
+  const uid=sbUser.id;
+  try{ if(soc.chatChannel) sbClient.removeChannel(soc.chatChannel); }catch(e){}
+  try{ if(soc.friendsChannel) sbClient.removeChannel(soc.friendsChannel); }catch(e){}
+try{
+    soc.chatChannel=sbClient.channel('moye-msg-'+uid)
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'receiver=eq.'+uid},p=>{ if(p&&p.new) socOnIncoming(p.new); })
+      .subscribe();
+    soc.friendsChannel=sbClient.channel('moye-fr-'+uid)
+      .on('postgres_changes',{event:'*',schema:'public',table:'friendships',filter:'addressee=eq.'+uid},()=>socScheduleRefresh())
+      .subscribe();
+  }catch(e){ console.warn('[social]',e); }
+}
+function socScheduleRefresh(){
+  if(socRefreshTimer) return;
+  socRefreshTimer=setTimeout(async()=>{
+    socRefreshTimer=null;
+    if(!soc.ready) return;
+    try{ await Promise.all([socLoadFriends(),socLoadRequests()]); }catch(e){}
+    if($('socialPage').classList.contains('show')&&soc.view!=='chat') renderSocial();
+    updateFriendsBadge();
+  },350);
+}
+function socOnIncoming(m){
+  if(!m||!m.sender) return;
+  const peer=m.sender;
+  soc.lastMsg[peer]={content:m.content,created_at:m.created_at,mine:false};
+  if(soc.view==='chat'&&soc.activePeer===peer&&$('socialPage').classList.contains('show')){
+if(!Array.isArray(soc.activeMessages)) soc.activeMessages=[];
+    soc.activeMessages.push(m);
+    paintMessages();
+    socMarkRead(peer);
+  }else{
+    soc.unread[peer]=(soc.unread[peer]||0)+1;
+  }
+  updateFriendsBadge();
+  if($('socialPage').classList.contains('show')&&soc.view!=='chat') renderSocial();
+}
+async function socMarkRead(peer){
+  if(!sbClient||!sbUser) return;
+  if(soc.unread[peer]){ delete soc.unread[peer]; updateFriendsBadge(); }
+  try{
+    await sbClient.from('messages').update({read_at:new Date().toISOString()}).eq('receiver',sbUser.id).eq('sender',peer).is('read_at',null);
+  }catch(e){}
+}
+
+/* ---------------- 界面 ---------------- */
+function socialTopbar(title,showAdd,showInfo){
+  const right=showAdd
+    ? '<button type="button" class="sp-plus" id="spAddBtn" aria-label="添加好友">＋</button>'
+    : (showInfo?'<button type="button" class="sp-ghost" id="spInfoBtn">资料</button>':'<span class="sp-ghost" style="visibility:hidden"></span>');
+  return `<div class="sp-top"><button type="button" class="sp-back" id="spBack" aria-label="返回">‹</button><div class="sp-title">${esc(title)}</div>${right}</div>`;
+}
+function socialFriendsHtml(){
+  const sorted=soc.friends.slice().sort((a,b)=>{
+    const ta=(soc.lastMsg[a.peer]||{}).created_at||'';
+    const tb=(soc.lastMsg[b.peer]||{}).created_at||'';
+    if(!ta&&!tb) return String(a.profile.nickname||'').localeCompare(String(b.profile.nickname||''));
+    if(!ta) return 1;
+    if(!tb) return -1;
+    return ta<tb?1:-1;
+  });
+  const items=sorted.map(f=>{
+    const p=f.profile||{};
+    const lm=soc.lastMsg[f.peer];
+    const un=soc.unread[f.peer]||0;
+    return `<div class="sp-item" data-peer="${esc(f.peer)}">${socAva(p)}
+      <div class="sp-main"><div class="sp-name">${esc(p.nickname||'书友')}<small>@${esc(p.username||'')}</small></div>
+      <div class="sp-sub">${lm?(lm.mine?'我：':'')+esc(lm.content):'还没有聊天，去打个招呼吧'}</div></div>
+      <div class="sp-right">${lm?`<span class="sp-time">${socTime(lm.created_at)}</span>`:''}${un?`<span class="sp-badge">${un>99?'99+':un}</span>`:''}</div>
+    </div>`;
+  }).join('');
+  return socialTopbar('好友',true)+`
+    <div class="sp-tabs">
+<button type="button" data-view="friends" class="on"><span>好友 ${soc.friends.length}</span></button>
+      <button type="button" data-view="requests"><span>好友请求${soc.incoming.length?' · '+soc.incoming.length:''}</span></button>
+    </div>
+    <div class="sp-list">${items||'<div class="sp-empty">还没有好友<br>点右上角 ＋ 搜索用户名添加好友</div>'}</div>`;
+}
+function socialRequestsHtml(){
+  const inc=soc.incoming.map(r=>{
+    const p=r.profile||{};
+    return `<div class="sp-item">${socAva(p)}
+      <div class="sp-main"><div class="sp-name">${esc(p.nickname||'书友')}<small>@${esc(p.username||'')}</small></div>
+      <div class="sp-sub">${esc(p.sign||'请求加你为好友')}</div></div>
+      <div class="sp-btns"><button type="button" class="mini gold" data-acc="${esc(r.fid)}">接受</button><button type="button" class="mini" data-rej="${esc(r.fid)}">拒绝</button></div>
+    </div>`;
+  }).join('');
+  const out=soc.outgoing.map(r=>`<div class="sp-item">
+      ${socAva(r.profile||{})}
+      <div class="sp-main"><div class="sp-name">${esc((r.profile&&r.profile.nickname)||'书友')}<small>@${esc((r.profile&&r.profile.username)||'')}</small></div>
+<div class="sp-sub">已发送请求 · ${socTime(r.created_at)}</div></div>
+      <button type="button" class="mini" data-cancel="${esc(r.fid)}">撤回</button>
+    </div>`).join('');
+  return socialTopbar('好友请求',false)+`
+    <div class="sp-tabs">
+      <button type="button" data-view="friends"><span>好友 ${soc.friends.length}</span></button>
+      <button type="button" data-view="requests" class="on"><span>好友请求${soc.incoming.length?' · '+soc.incoming.length:''}</span></button>
+    </div>
+    <div class="sp-list">${inc||'<div class="sp-empty">暂无新的好友请求</div>'}${out?'<div class="sp-sep">我发出的请求</div>'+out:''}</div>`;
+}
+function socRelation(id){
+  if(soc.friends.some(f=>f.peer===id)) return 'friend';
+  if(soc.outgoing.some(r=>r.peer===id)) return 'out';
+  if(soc.incoming.some(r=>r.profile.id===id)) return 'in';
+  return 'none';
+}
+function socialAddHtml(){
+  const rows=(soc.searchResults||[]).map(p=>{
+    const st=socRelation(p.id);
+    let btn='';
+    if(st==='friend') btn='<span class="sp-tag">已是好友</span>';
+else if(st==='out') btn='<span class="sp-tag">已申请</span>';
+    else if(st==='in') btn=`<button type="button" class="mini gold" data-acc2="${esc(p.id)}">接受</button>`;
+    else btn=`<button type="button" class="mini gold" data-add="${esc(p.id)}">加好友</button>`;
+    return `<div class="sp-item" data-user="${esc(p.id)}">${socAva(p)}
+      <div class="sp-main"><div class="sp-name">${esc(p.nickname||'书友')}<small>@${esc(p.username||'')}</small></div>
+      <div class="sp-sub">${esc(p.sign||'还没有签名')}</div></div>${btn}</div>`;
+  }).join('');
+  return socialTopbar('添加好友',false)+`
+    <div class="sp-search"><input id="spSearchInput" type="search" placeholder="搜索用户名，如 san" value="${esc(soc.searchQuery)}" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="spSearchBtn">搜索</button></div>
+    <div class="sp-list">${soc.searchLoading?'<div class="sp-empty">搜索中…</div>':(rows||`<div class="sp-empty">${soc.searchQuery?'没有找到这个用户名':'输入对方的用户名（@ 后面的那串）来添加好友'}</div>`)}</div>`;
+}
+function socialPeerHtml(){
+  const p=soc.peerProfile||{};
+  const isFriend=!!socFriend(p.id);
+  const joined=p.created_at?new Date(p.created_at):null;
+  return socialTopbar('个人主页',false)+`
+    <div class="sp-peer">
+      <div class="sp-peer-banner"></div>
+      <div class="sp-peer-body">${socAva(p,true)}
+        <div class="sp-peer-name">${esc(p.nickname||'书友')}</div>
+        <div class="sp-peer-handle">@${esc(p.username||'')}</div>
+        ${p.sign?`<div class="sp-peer-sign">${esc(p.sign)}</div>`:''}
+        <div class="sp-peer-meta">${joined?'加入于 '+joined.getFullYear()+' 年 '+(joined.getMonth()+1)+' 月':'—'}</div>
+        <div class="sp-peer-actions">
+          <button type="button" class="sp-btn gold" id="spPeerChat">发消息</button>
+          ${isFriend?'<button type="button" class="sp-btn danger" id="spPeerDel">删除好友</button>':''}
+        </div>
+      </div>
+    </div>`;
+}
+function socialChatHtml(){
+  const f=socFriend(soc.activePeer);
+  const p=f?f.profile:(soc.peerProfile||{});
+  return socialTopbar(p.nickname||'聊天',false,true)+`
+<div class="sp-chat">
+      <div class="sp-msgs" id="spMsgs"><div class="sp-empty">加载中…</div></div>
+      <div class="sp-inputbar"><input id="spInput" type="text" maxlength="500" placeholder="说点什么…" enterkeyhint="send"><button type="button" id="spSend">发送</button></div>
+    </div>`;
+}
+function paintMessages(){
+  const box=$('spMsgs'); if(!box) return;
+  const list=soc.activeMessages||[];
+  if(!list.length){ box.innerHTML='<div class="sp-empty">还没有消息<br>发一句打个招呼吧</div>'; return; }
+  let lastDay='', html='';
+  list.forEach(m=>{
+    const day=new Date(m.created_at||Date.now()).toDateString();
+    if(day!==lastDay){ html+='<div class="sp-day">'+esc(socDayLabel(m.created_at))+'</div>'; lastDay=day; }
+    html+='<div class="sp-msg '+(m.sender===sbUser.id?'me':'you')+'">'+esc(m.content)+'</div>';
+  });
+  box.innerHTML=html;
+  box.scrollTop=box.scrollHeight;
+}
+function renderSocial(){
+  const page=$('socialPage'); if(!page) return;
+  if(!sbUser){ page.innerHTML='<div class="sp-empty">请先登录账号</div>'; return; }
+let html='';
+  if(soc.view==='chat') html=socialChatHtml();
+  else if(soc.view==='peer') html=socialPeerHtml();
+  else if(soc.view==='requests') html=socialRequestsHtml();
+  else if(soc.view==='add') html=socialAddHtml();
+  else html=socialFriendsHtml();
+  page.innerHTML=html;
+  page.classList.add('show');
+  if(soc.view==='chat') paintMessages();
+  bindSocial();
+}
+function bindSocial(){
+  const page=$('socialPage'); if(!page) return;
+  const back=$('spBack');
+  if(back) back.onclick=()=>{
+    vibrate(10);
+    if(soc.view==='chat'||soc.view==='peer'||soc.view==='requests'||soc.view==='add'){
+      soc.view='friends'; soc.activePeer=null; renderSocial(); return;
+    }
+    closeSocialPage();
+  };
+  const addBtn=$('spAddBtn');
+  if(addBtn) addBtn.onclick=()=>{ soc.view='add'; soc.searchQuery=''; soc.searchResults=[]; renderSocial(); };
+  const info=$('spInfoBtn');
+  if(info) info.onclick=()=>{ if(soc.activePeer) openPeerProfile(soc.activePeer); };
+  page.querySelectorAll('[data-view]').forEach(b=>{ b.onclick=()=>{ soc.view=b.dataset.view; renderSocial(); }; });
+page.querySelectorAll('.sp-item[data-peer]').forEach(el=>{ el.onclick=e=>{ if(e.target.closest('button')) return; openChat(el.dataset.peer); }; });
+  page.querySelectorAll('.sp-item[data-user]').forEach(el=>{ el.onclick=e=>{ if(e.target.closest('button')) return; openPeerProfile(el.dataset.user); }; });
+  page.querySelectorAll('[data-acc]').forEach(b=>{ b.onclick=e=>{ e.stopPropagation(); const rec=soc.incoming.find(r=>String(r.fid)===b.dataset.acc); if(rec) socAccept(rec); }; });
+  page.querySelectorAll('[data-acc2]').forEach(b=>{ b.onclick=async e=>{ e.stopPropagation(); const rec=soc.incoming.find(r=>r.profile.id===b.dataset.acc2); if(rec) socAccept(rec); else toast('请求已失效，请刷新'); }; });
+  page.querySelectorAll('[data-rej]').forEach(b=>{ b.onclick=async e=>{ e.stopPropagation(); await socRemoveRelation(b.dataset.rej,'已拒绝该请求'); }; });
+  page.querySelectorAll('[data-cancel]').forEach(b=>{ b.onclick=async e=>{ e.stopPropagation(); await socRemoveRelation(b.dataset.cancel,'已撤回请求'); }; });
+page.querySelectorAll('[data-add]').forEach(b=>{ b.onclick=e=>{ e.stopPropagation(); socAddFriend(b.dataset.add); }; });
+  const sInput=$('spSearchInput');
+  if(sInput){
+    sInput.oninput=()=>{ soc.searchQuery=sInput.value; };
+    sInput.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); socSearch(); } };
+  }
+  const sBtn=$('spSearchBtn');
+  if(sBtn) sBtn.onclick=()=>{ if(sInput) soc.searchQuery=sInput.value; socSearch(); };
+  const peerChat=$('spPeerChat');
+  if(peerChat) peerChat.onclick=()=>{ const id=soc.peerProfile&&soc.peerProfile.id; if(!id) return; if(socFriend(id)) openChat(id); else toast('先加为好友才能聊天'); };
+  const peerDel=$('spPeerDel');
+  if(peerDel) peerDel.onclick=()=>{ const id=soc.peerProfile&&soc.peerProfile.id; const f=id&&socFriend(id); if(f) socDeleteFriend(f.fid,id); };
+  const sendBtn=$('spSend');
+  if(sendBtn) sendBtn.onclick=()=>socSend();
+  const chatInput=$('spInput');
+  if(chatInput) chatInput.onkeydown=e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); socSend(); } };
+}
+function openSocialPage(view){
+  if(!sbUser){ socAuthRender('login'); return; }
+  soc.view=(view&&view!=='chat')?view:'friends';
+  soc.searchQuery=''; soc.searchResults=[];
+  renderSocial();
+  updateFriendsBadge();
+  Promise.all([socLoadFriends(),socLoadRequests()]).then(()=>{
+    if($('socialPage').classList.contains('show')&&soc.view!=='chat') renderSocial();
+    updateFriendsBadge();
+  }).catch(e=>toast('好友列表刷新失败：'+((e&&e.message)||'网络异常')));
+}
+function closeSocialPage(){
+  $('socialPage').classList.remove('show');
+  soc.view='friends'; soc.activePeer=null;
+  updateFriendsBadge();
+}
+
+/* ---------------- 操作 ---------------- */
+async function socAddFriend(peer){
+  const inc=soc.incoming.find(r=>r.profile.id===peer);
+  if(inc) return socAccept(inc);
+  if(soc.friends.some(f=>f.peer===peer)) return toast('你们已经是好友了');
+  if(soc.outgoing.some(r=>r.peer===peer)) return toast('好友请求已发送，等对方通过');
+  const r=await sbClient.from('friendships').insert({requester:sbUser.id,addressee:peer});
+  if(r.error){ toast(r.error.code==='23505'?'已经发送过请求':'发送失败：'+r.error.message); return; }
+toast('好友请求已发送');
+  await socLoadRequests();
+  renderSocial();
+}
+async function socAccept(rec){
+  const r=await sbClient.from('friendships').update({status:'accepted',updated_at:new Date().toISOString()}).eq('id',rec.fid);
+  if(r.error) return toast('操作失败：'+r.error.message);
+  toast('已添加为好友');
+  await Promise.all([socLoadRequests(),socLoadFriends()]);
+  soc.view='friends';
+  renderSocial();
+}
+async function socRemoveRelation(fid,okText){
+  const r=await sbClient.from('friendships').delete().eq('id',fid);
+  if(r.error) return toast('操作失败：'+r.error.message);
+  if(okText) toast(okText);
+  await Promise.all([socLoadRequests(),socLoadFriends()]);
+  if(soc.view==='peer') soc.view='friends';
+  renderSocial();
+}
+async function socDeleteFriend(fid,peer){
+  if(!confirm('确定删除该好友吗？')) return;
+  await socRemoveRelation(fid,'已删除好友');
+}
+async function socSearch(){
+  if(!sbClient||!sbUser) return;
+  const q=String(soc.searchQuery||'').replace(/[^A-Za-z0-9_]/g,'').slice(0,20);
+  soc.searchQuery=q;
+  if(!q){ soc.searchResults=[]; renderSocial(); return; }
+soc.searchLoading=true; renderSocial();
+  const r=await sbClient.from('profiles').select('id,username,nickname,avatar,sign,created_at').ilike('username','%'+q+'%').neq('id',sbUser.id).limit(20);
+  soc.searchLoading=false;
+  if(r.error){ toast('搜索失败：'+r.error.message); soc.searchResults=[]; }
+  else soc.searchResults=r.data||[];
+  renderSocial();
+}
+function openPeerProfile(peer){
+  const f=socFriend(peer);
+  const p=f?f.profile:(soc.searchResults.find(x=>x.id===peer)||(soc.peerProfile&&soc.peerProfile.id===peer?soc.peerProfile:null));
+  if(!p){ toast('资料加载中，请稍后'); return; }
+  soc.peerProfile=p;
+  soc.view='peer';
+  renderSocial();
+}
+async function openChat(peer){
+  const f=socFriend(peer);
+  if(!f){ toast('先加为好友才能聊天'); return; }
+  soc.view='chat'; soc.activePeer=peer; soc.activeMessages=null;
+  renderSocial();
+  const uid=sbUser.id;
+  const r=await sbClient.from('messages').select('*').or('and(sender.eq.'+uid+',receiver.eq.'+peer+'),and(sender.eq.'+peer+',receiver.eq.'+uid+')').order('created_at',{ascending:true}).limit(300);
+if(r.error){ toast('聊天记录加载失败'); soc.activeMessages=[]; paintMessages(); return; }
+  soc.activeMessages=r.data||[];
+  if(soc.view==='chat'&&soc.activePeer===peer) paintMessages();
+  socMarkRead(peer);
+}
+async function socSend(){
+  const input=$('spInput');
+  if(!input||!soc.activePeer) return;
+  const text=input.value.trim();
+  if(!text) return;
+  input.value='';
+  const peer=soc.activePeer;
+  const payload={sender:sbUser.id,receiver:peer,content:text};
+  const r=await sbClient.from('messages').insert(payload).select().maybeSingle();
+  if(r.error){ toast('发送失败，请检查网络'); input.value=text; return; }
+  const row=r.data||Object.assign({},payload,{created_at:new Date().toISOString(),read_at:null});
+  if(!Array.isArray(soc.activeMessages)) soc.activeMessages=[];
+  soc.activeMessages.push(row);
+  soc.lastMsg[peer]={content:text,created_at:row.created_at,mine:true};
+  paintMessages();
+}
+async function socLogout(){
+  if(!confirm('退出后需要重新登录才能使用好友与聊天，确定退出吗？')) return;
+  try{ await sbClient.auth.signOut(); }catch(e){}
+  sbUser=null; soc.ready=false;
+  soc.friends=[]; soc.incoming=[]; soc.outgoing=[]; soc.unread={}; soc.lastMsg={};
+  if($('socialPage').classList.contains('show')) closeSocialPage();
+  $('drawer').classList.remove('show');
+  socAuthRender('login');
+}
+window.MoyeSocial={open:openSocialPage,profileChanged:socProfileChanged,badge:updateFriendsBadge,logout:socLogout};
+
 init();
+socAuthBoot();
 </script>
 </body>
 </html>
