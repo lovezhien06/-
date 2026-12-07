@@ -19,8 +19,15 @@
   var has=false;
   try{
     var raw=localStorage.getItem('moye-sb-auth');
-    if(raw){ var o=JSON.parse(raw); has=!!(o&&(o.access_token||(o.currentSession&&o.currentSession.access_token))); }
-}catch(e){}
+    if(raw){
+      var o=JSON.parse(raw)||{};
+      var se=o.currentSession||o.session||o;
+var tok=se&&(se.access_token||se.accessToken);
+      var exp=se&&(se.expires_at||se.expiresAt||0);
+      /* 有令牌且没过期（过期会走刷新，刷新失败就得回登录页，干脆按未登录先画登录页） */
+      has=!!(tok && (!exp || exp*1000 > Date.now()-30000));
+    }
+  }catch(e){}
   document.documentElement.setAttribute('data-mo-auth', has?'in':'out');
 })();
 </script>
@@ -52,13 +59,13 @@
   --dialog-item-gap:12px;
   --dialog-radius:20px;
   --dialog-left-bubble:#272b30;
-  --dialog-left-text:#ece7dd;
+--dialog-left-text:#ece7dd;
   --dialog-left-border:rgba(255,255,255,0.08);
   --dialog-right-bubble:#3a4a38;
   --dialog-right-text:#e7f3e4;
   --dialog-right-border:rgba(197,166,107,0.22);
   --dialog-narration:#a39d92;
---dialog-muted:#8f8c84;
+  --dialog-muted:#8f8c84;
   --dialog-text:#e8e2d7;
   --dialog-bg:#16181a;
 }
@@ -86,7 +93,7 @@ body.light-mode{
   --dialog-narration:#777067;
   --dialog-muted:#8a8278;
   --dialog-text:#26231f;
-  --dialog-bg:#f4efe6;
+--dialog-bg:#f4efe6;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* 切昼夜时一次性换色：禁用所有过渡，避免不同元素各自淡变导致“闪” */
@@ -106,7 +113,7 @@ button{
   background:var(--glass-bg);
   color:var(--text);
   border-radius:999px;
-padding:9px 14px;
+  padding:9px 14px;
   backdrop-filter:blur(12px) saturate(140%);
   -webkit-backdrop-filter:blur(12px) saturate(140%);
   box-shadow:var(--glass-shadow);
@@ -210,7 +217,7 @@ display:flex;
 .bookauthor{
   font-size:9.5px;
   line-height:1.25;
-margin:0 auto 2px;
+  margin:0 auto 2px;
   text-align:center;
   width:100%;
   color:color-mix(in srgb,var(--text) 52%,var(--muted));
@@ -5295,10 +5302,12 @@ init();
 </script>
 <style id="moye-social-style">
 /* ============ 末页 · 账号 / 锁屏 / 好友 / 聊天 ============ */
-.moye-ov{position:fixed;left:0;right:0;top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);z-index:90;display:none;background:var(--bg);color:var(--text);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+/* 未登录状态：主页彻底不参与布局，杜绝任何滑动露出 */
+html[data-mo-auth="out"] header,html[data-mo-auth="out"] main{display:none!important}
+.moye-ov{position:fixed;inset:0;z-index:90;display:none;background:var(--bg);color:var(--text);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .moye-ov.show{display:block}
 .moye-ov::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 62%);pointer-events:none}
-.moye-auth-wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:40px 26px calc(40px + env(safe-area-inset-bottom))}
+.moye-auth-wrap{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:40px 26px calc(40px + env(safe-area-inset-bottom))}
 .moye-auth-logo{font-size:30px;font-weight:800;letter-spacing:.3em;color:var(--gold);text-align:center}
 .moye-auth-sub{margin-top:10px;text-align:center;font-size:12.5px;color:var(--muted);letter-spacing:.08em}
 .moye-auth-card{width:100%;max-width:360px;margin:30px auto 0;padding:20px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--panel) 86%,transparent)}
@@ -5928,6 +5937,7 @@ async function afterLogin(sess,acc,nick){
 busy=false; el('authSubmit').disabled=false; el('authPwd').value=''; setPwdVisible(false);
   authMsg('');
   hide('authOverlay');
+  try{ document.documentElement.setAttribute('data-mo-auth','in'); }catch(e){}
 el('authAcc').value='';
   toast2('已登录');
 }
@@ -5954,7 +5964,7 @@ if(dbReady!==false){
     curNick=profileRow.nickname||curNick;
     curAvatar=profileRow.avatar||'';
     syncLocalFromRow(profileRow);
-  }else if(dbReady){
+}else if(dbReady){
     var un=String(meta.username||nameFromEmail(sess.user.email||'')||'').toLowerCase();
 if(!/^[a-z0-9_]{2,20}$/.test(un)) un='u'+String(uid).replace(/-/g,'').slice(0,12);
 syncLocalFromRow({username:un,nickname:curNick});
@@ -6002,7 +6012,7 @@ function bannerForSync(src){
         var w=img.width,h=img.height,s=Math.min(720/w,1);
         var c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w*s)); c.height=Math.max(1,Math.round(h*s));
         c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-        var out=c.toDataURL('image/jpeg',0.62);
+var out=c.toDataURL('image/jpeg',0.62);
         if(out.length>460000) out=c.toDataURL('image/jpeg',0.42);
 _bnSrc=src; _bnOut=out; res(out);
       }catch(e){ res(src); }
@@ -6025,7 +6035,7 @@ async function pushProfile(){
     if(r.error && /banner/i.test(r.error.message||'')){
       var r2=await client.from('profiles').upsert(base,{onConflict:'id'});
       if(r2.error) console.warn('[moye] profile sync',r2.error.message);
-      else if(!window.__bnHintShown){ window.__bnHintShown=1; toast2('云端还没有 banner 列：在 Supabase 执行 alter table public.profiles add column if not exists banner text; 后面的人就能看到你的主页背景','err'); }
+else if(!window.__bnHintShown){ window.__bnHintShown=1; toast2('云端还没有 banner 列：在 Supabase 执行 alter table public.profiles add column if not exists banner text; 后面的人就能看到你的主页背景','err'); }
 } else if(r.error){
       console.warn('[moye] profile sync',r.error.message);
     }
@@ -6033,6 +6043,9 @@ async function pushProfile(){
 }
 
 async function signOutAll(){
+  /* 先把本地令牌清掉，避免刷新时被判成“已登录”而闪一下书架 */
+  try{ localStorage.removeItem('moye-sb-auth'); }catch(e){}
+  try{ document.documentElement.setAttribute('data-mo-auth','out'); }catch(e){}
   try{ if(chan){ client.removeChannel(chan); chan=null; } }catch(e){}
   try{ if(frChan){ client.removeChannel(frChan); frChan=null; } }catch(e){}
   try{ await client.auth.signOut(); }catch(e){}
@@ -6073,7 +6086,7 @@ try{
     rows.forEach(function(f){
       if(f.status==='accepted') ids.push(f.requester===uid?f.addressee:f.requester);
       else if(f.addressee===uid) ids.push(f.requester);
-      else ids.push(f.addressee);
+else ids.push(f.addressee);
     });
     profMap = await profileMap(ids);
     rows.forEach(function(f){
@@ -6104,7 +6117,7 @@ async function profileMap(ids){
 
 function avaHtml(p){
   var inner = (p&&p.avatar) ? '<img src="'+esc2(p.avatar)+'" alt="">' : esc2(String((p&&(p.nickname||p.username))||'?').slice(0,1));
-  return '<div class="fr-ava">'+inner+'</div>';
+return '<div class="fr-ava">'+inner+'</div>';
 }
 
 function renderDbWarn(){
@@ -6129,7 +6142,7 @@ async function loadThreads(){
   try{
     var r=await client.from('messages').select('sender,receiver,content,created_at')
       .or('sender.eq.'+uid+',receiver.eq.'+uid).order('created_at',{ascending:false}).limit(200);
-    if(r.error) return;
+if(r.error) return;
     lastMsg={};
     (r.data||[]).forEach(function(m){
       var peer=m.sender===uid?m.receiver:m.sender;
@@ -6151,7 +6164,7 @@ var html='';
       return '<div class="fr-item" style="cursor:default">'+avaHtml(x.p)+
         '<div class="fr-main"><b>'+esc2(x.p.nickname||x.p.username||'书友')+'</b><span>@'+esc2(x.p.username||'')+' 想加你为好友</span></div>'+
         '<div class="fr-acts"><button class="ok" data-accept="'+x.fs+'">接受</button><button data-reject="'+x.fs+'">拒绝</button></div>'+
-      '</div>';
+'</div>';
     }).join('');
   }
   if(reqOut.length){
@@ -6185,7 +6198,7 @@ function renderFriends(){
   var html='';
   if(reqIn.length){
 html+='<div class="fr-item fr-reqrow" id="frReqRow"><div class="fr-ava fr-reqico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.5 3-5.6 6.5-5.6s6.5 2.1 6.5 5.6"/><path d="M18 8v6M15 11h6"/></svg></div>'+
-'<div class="fr-main"><b>好友申请</b><span>'+reqIn.length+' 个新请求，点按查看</span></div><div class="fr-side"><span class="fr-num">'+reqIn.length+'</span></div></div>';
+      '<div class="fr-main"><b>好友申请</b><span>'+reqIn.length+' 个新请求，点按查看</span></div><div class="fr-side"><span class="fr-num">'+reqIn.length+'</span></div></div>';
   }
   var arr=friendsL.slice().sort(function(a,b){
     var ta=lastMsg[a.fid]?new Date(lastMsg[a.fid].at).getTime():0, tb=lastMsg[b.fid]?new Date(lastMsg[b.fid].at).getTime():0;
@@ -6196,11 +6209,11 @@ html+='<div class="fr-item fr-reqrow" id="frReqRow"><div class="fr-ava fr-reqico
     html+=arr.map(function(x){
       var lm=lastMsg[x.fid], n=unreadMap[x.fid]||0;
       var pv=lm?((lm.out?'你：':'')+previewOf(lm.content)):'还没有聊过，打个招呼吧';
-      var tm=lm?relTime(lm.at):'';
+var tm=lm?relTime(lm.at):'';
       return '<div class="fr-item'+(n?' unread':'')+'" data-chat="'+x.fid+'">'+avaHtml(x.p)+
         '<div class="fr-main"><b>'+esc2(x.p.nickname||x.p.username||'书友')+'</b><span>'+esc2(pv)+'</span></div>'+
 '<div class="fr-side"><span>'+esc2(tm)+'</span><span class="fr-num" id="ub-'+x.fid+'" style="display:'+(n?'flex':'none')+'">'+(n>99?'99+':n)+'</span></div>'+
-'</div>';
+      '</div>';
     }).join('');
   }else if(!reqIn.length){
     html+= frFilter==='unread' ? '<div class="fr-empty"><b>没有未读消息</b>已经全部看完啦</div>'
@@ -6227,7 +6240,7 @@ var q=String(el('frMsgSearch').value||'').trim();
   if(!q){ renderFriends(); return; }
   if(!dbReady) return;
   el('frList').innerHTML='<div class="fr-empty" style="padding:24px">搜索中…</div>';
-try{
+  try{
     var r=await client.from('messages').select('sender,receiver,content,created_at')
       .or('sender.eq.'+uid+',receiver.eq.'+uid)
       .ilike('content','%'+q.replace(/[%_]/g,'\\$&')+'%')
@@ -6238,14 +6251,14 @@ var rows=r.data||[];
     var ids=[];
     rows.forEach(function(m){ ids.push(m.sender===uid?m.receiver:m.sender); });
     var extra=await profileMap(ids);
-    Object.keys(extra).forEach(function(k){ profMap[k]=extra[k]; });
+Object.keys(extra).forEach(function(k){ profMap[k]=extra[k]; });
     el('frList').innerHTML=rows.map(function(m){
       var mine=m.sender===uid;
       var peer=mine?m.receiver:m.sender;
 var p=profMap[peer]||{id:peer,username:'',nickname:'书友'};
       var nm=mine?'你':(p.nickname||p.username||'书友');
       var hi=esc2(m.content||'').replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<u>$1</u>');
-return '<div class="fr-item" data-chat="'+peer+'">'+avaHtml(p)+
+      return '<div class="fr-item" data-chat="'+peer+'">'+avaHtml(p)+
         '<div class="fr-main"><b>'+esc2(nm)+'</b><span>'+hi+'</span></div>'+
         '<div class="fr-side"><span>'+esc2(relTime(m.created_at))+'</span></div>'+
       '</div>';
@@ -6257,21 +6270,21 @@ async function searchUser(){
 var box=el('frSearchResult');
   if(!q) return;
   if(dbReady===false){ box.innerHTML='<div class="fr-dbwarn"><b>数据库尚未初始化</b><p>请联系管理员完成数据库初始化。</p><span>请联系管理员完成数据库初始化</span></div>'; return; }
-  box.innerHTML='<div class="fr-empty" style="padding:20px">搜索中…</div>';
+box.innerHTML='<div class="fr-empty" style="padding:20px">搜索中…</div>';
   try{
     var r=await client.from('profiles').select('id,username,nickname,avatar,sign').eq('username',q).maybeSingle();
 if(r.error){ if(isMissing(r.error)){ dbReady=false; } box.innerHTML='<div class="fr-empty" style="padding:20px">搜索失败：'+esc2(r.error.message)+'</div>'; return; }
     var p=r.data;
-if(!p){ box.innerHTML='<div class="fr-empty" style="padding:20px">没找到账号 @'+esc2(q)+'<br>对方要先注册过末页账号</div>'; return; }
+    if(!p){ box.innerHTML='<div class="fr-empty" style="padding:20px">没找到账号 @'+esc2(q)+'<br>对方要先注册过末页账号</div>'; return; }
     if(p.id===uid){ box.innerHTML='<div class="fr-empty" style="padding:20px">这是你自己呀</div>'; return; }
     var st='add', label='加好友';
 var ex=await client.from('friendships').select('id,requester,addressee,status').or('and(requester.eq.'+uid+',addressee.eq.'+p.id+'),and(requester.eq.'+p.id+',addressee.eq.'+uid+')').limit(1);
 var row=ex.data&&ex.data[0];
     if(row){ if(row.status==='accepted'){ st=''; label='已是好友'; } else if(row.requester===uid){ st=''; label='已发送请求'; } else { st='accept'; label='通过请求'; } }
-    box.innerHTML='<div class="fr-item" style="border:none;padding:8px 0">'+avaHtml(p)+
+box.innerHTML='<div class="fr-item" style="border:none;padding:8px 0">'+avaHtml(p)+
       '<div class="fr-main"><b>'+esc2(p.nickname||p.username)+'</b><span>@'+esc2(p.username)+(plainSign(p.sign)?' · '+esc2(plainSign(p.sign)):'')+'</span></div>'+
 '<div class="fr-acts"><button data-view="'+p.id+'">主页</button>'+(st?'<button class="ok" data-add="'+p.id+'" data-mode="'+st+'">'+label+'</button>':'<button disabled style="opacity:.6">'+label+'</button>')+'</div>'+
-'</div>';
+      '</div>';
     var vbtn=box.querySelector('[data-view]');
     if(vbtn) vbtn.onclick=function(){ openUserProfile(p.id); };
     var btn=box.querySelector('[data-add]');
@@ -6296,7 +6309,7 @@ if(r.error) return toast2('操作失败：'+r.error.message);
     await loadSocial();
     await loadThreads();
     renderFriends(); renderRequests(); paintReqDot(); refreshBadge();
-}catch(e){ toast2('操作失败'); }
+  }catch(e){ toast2('操作失败'); }
 }
 
 async function rejectReq(fid){
@@ -6313,7 +6326,7 @@ var _badgeAt=0,_badgeBusy=false;
 async function refreshBadge(){
   if(!dbReady||!uid){ badgeN=0; paintBadge(); return; }
   var now=Date.now();
-  if(_badgeBusy||now-_badgeAt<1500) return;
+if(_badgeBusy||now-_badgeAt<1500) return;
   _badgeAt=now; _badgeBusy=true;
   try{ await refreshBadgeNow(); }finally{ _badgeBusy=false; }
 }
@@ -6325,7 +6338,7 @@ n+=(p.count||0);
     if(!msgNoRead){
       var m=await client.from('messages').select('id',{count:'exact',head:true}).eq('receiver',uid).eq('is_read',false);
       if(m.error && isNoCol(m.error)) msgNoRead=true;
-else n+=(m.count||0);
+      else n+=(m.count||0);
     }
   }catch(e){}
   badgeN=n; paintBadge();
@@ -6343,7 +6356,7 @@ function syncSend(){ var b=el('chSend'),i=el('chInput'); if(b&&i) b.classList.to
 async function openChat(fid,p){
   cur={fid:fid,p:p||{}};
   el('chName').textContent=(p&&(p.nickname||p.username))||'好友';
-  if(el('chAva')) el('chAva').innerHTML=(p&&p.avatar)?('<img src="'+esc2(p.avatar)+'" alt="">'):upInitial((p&&(p.nickname||p.username))||'?');
+if(el('chAva')) el('chAva').innerHTML=(p&&p.avatar)?('<img src="'+esc2(p.avatar)+'" alt="">'):upInitial((p&&(p.nickname||p.username))||'?');
   el('chBody').innerHTML=msgCache[fid]||'<div class="ch-empty">正在加载聊天…</div>';
   show('chatPage');
   if(msgCache[fid]) scrollChat();
@@ -6358,7 +6371,7 @@ var chatOldest='';
 function olderHtml(rows){
   var html='',lastDay='';
   rows.forEach(function(m){
-var d=new Date(m.created_at), day=d.toDateString();
+    var d=new Date(m.created_at), day=d.toDateString();
     if(day!==lastDay){ lastDay=day; html+='<div class="ch-day">'+fmtDay(m.created_at)+'</div>'; }
     html+=bubbleHtml(m, m.sender===uid);
   });
@@ -6372,14 +6385,14 @@ try{
     var cols='id,sender,receiver,content,created_at,is_read';
     if(msgNoRead) cols='id,sender,receiver,content,created_at';
     var q=client.from('messages').select(cols)
-      .or('and(sender.eq.'+a+',receiver.eq.'+b+'),and(sender.eq.'+b+',receiver.eq.'+a+')')
+.or('and(sender.eq.'+a+',receiver.eq.'+b+'),and(sender.eq.'+b+',receiver.eq.'+a+')')
       .lt('created_at',chatOldest).order('created_at',{ascending:false}).limit(150);
     var r=await q;
     if(r.error && !msgNoRead && isNoCol(r.error)){ msgNoRead=true;
 var cols2='id,sender,receiver,content,created_at';
       r=await client.from('messages').select(cols2)
         .or('and(sender.eq.'+a+',receiver.eq.'+b+'),and(sender.eq.'+b+',receiver.eq.'+a+')')
-.lt('created_at',chatOldest).order('created_at',{ascending:false}).limit(150);
+        .lt('created_at',chatOldest).order('created_at',{ascending:false}).limit(150);
     }
     if(r.error||!btn){ if(btn){btn.textContent='查看更早的消息';btn.disabled=false;btn.addEventListener('click',loadOlder,{once:true});} return; }
     var rows=(r.data||[]).slice().reverse();
@@ -6389,7 +6402,7 @@ var prevH=body.scrollHeight, prevTop=body.scrollTop;
     var tmp=document.createElement('div'); tmp.innerHTML=olderHtml(rows);
     var firstOld=tmp.firstElementChild;
     var lastOldDay=null;
-    tmp.querySelectorAll('.ch-day').forEach(function(n){ lastOldDay=n; });
+tmp.querySelectorAll('.ch-day').forEach(function(n){ lastOldDay=n; });
     var firstCur=btn.nextElementSibling;
     if(lastOldDay && firstCur && firstCur.classList.contains('ch-day') && lastOldDay.textContent===firstCur.textContent) lastOldDay.remove();
 var frag=document.createDocumentFragment();
@@ -6398,7 +6411,7 @@ var frag=document.createDocumentFragment();
     chatOldest=rows[0].created_at;
     if(rows.length<150) btn.remove();
     else { btn.textContent='查看更早的消息'; btn.disabled=false; btn.addEventListener('click',loadOlder,{once:true}); }
-body.scrollTop=prevTop+(body.scrollHeight-prevH);
+    body.scrollTop=prevTop+(body.scrollHeight-prevH);
   }catch(e){ if(btn){btn.textContent='查看更早的消息';btn.disabled=false;} console.warn(e); }
 }
 
@@ -6418,7 +6431,7 @@ if(msgNoRead) cols='id,sender,receiver,content,created_at';
     }
     if(r.error){ el('chBody').innerHTML='<div class="ch-empty">聊天加载失败：'+esc2(r.error.message)+'</div>'; return; }
     var rows=(r.data||[]).slice().reverse();
-var html='';
+    var html='';
     if(!rows.length){ html='<div class="ch-empty">还没有消息<br>打个招呼开始聊天吧</div>'; }
     else{
       var lastDay='', lastMine=-1;
@@ -6428,7 +6441,7 @@ var html='';
         if(day!==lastDay){ lastDay=day; html+='<div class="ch-day">'+fmtDay(m.created_at)+'</div>'; }
 html+=bubbleHtml(m, m.sender===uid, i===lastMine && !!m.is_read);
       });
-    }
+}
     if(rows.length>=150) html='<button class="ch-older" id="chOlder">查看更早的消息</button>'+html;
     el('chBody').innerHTML=html;
     var oldBtn=el('chOlder');
@@ -6444,7 +6457,7 @@ function fmtDay(ts){
   var d=new Date(ts);
   if(isNaN(d.getTime())) return '';
   return (d.getMonth()+1)+'月'+d.getDate()+'日 '+'周'+'日一二三四五六'.charAt(d.getDay())+' '+
-('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+    ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
 }
 function bubbleHtml(m,mine,readTag){
   var h=bubbleHtml0(m,mine);
@@ -6456,7 +6469,7 @@ function bubbleHtml0(m,mine){
     var owned=bookOwned(String(bk.s));
     return '<div class="ch-row'+(mine?' me':'')+'"><div class="ch-book">'+
       '<div class="cb-t">'+esc2(bk.t||'未命名')+'</div>'+
-      '<div class="cb-s">'+esc2(bk.a||'佚名')+(bk.w?' · '+bk.w+' 字':'')+'</div>'+
+'<div class="cb-s">'+esc2(bk.a||'佚名')+(bk.w?' · '+bk.w+' 字':'')+'</div>'+
 '<div class="cb-f">'+(mine? '<span class="cb-s">我分享的书</span>' :
         '<button class="cb-btn" data-im="'+esc2(String(bk.s))+'"'+(owned?' disabled':'')+'>'+(owned?'已在书库':'导入书库')+'</button>')+
 '</div></div></div>';
@@ -6468,7 +6481,7 @@ var body=el('chBody');
   var empty=body.querySelector('.ch-empty'); if(empty) body.innerHTML='';
   var d=new Date(m.created_at);
   if(!body.querySelector('.ch-day')){
-var day=document.createElement('div'); day.className='ch-day'; day.textContent=fmtDay(m.created_at); body.appendChild(day);
+    var day=document.createElement('div'); day.className='ch-day'; day.textContent=fmtDay(m.created_at); body.appendChild(day);
   }
   if(mine) Array.prototype.forEach.call(body.querySelectorAll('.ch-read'),function(n){ n.remove(); });
   var wrap=document.createElement('div'); wrap.innerHTML=bubbleHtml0(m,mine);
@@ -6493,7 +6506,7 @@ async function deleteThread(){
   try{
     var a=uid,b=cur.fid;
     var r=await client.from('messages').delete()
-.or('and(sender.eq.'+a+',receiver.eq.'+b+'),and(sender.eq.'+b+',receiver.eq.'+a+')');
+      .or('and(sender.eq.'+a+',receiver.eq.'+b+'),and(sender.eq.'+b+',receiver.eq.'+a+')');
     if(r.error) return toast2('删除失败：'+r.error.message,'err');
     delete lastMsg[b];
     toast2('已删除聊天记录','ok');
@@ -6505,7 +6518,7 @@ async function deleteThread(){
 async function sendMsg(){
   var input=el('chInput'); var t=input.value.trim();
   if(!t||!cur) return;
-  if(!dbReady){ toast2('数据库未初始化，无法发送'); return; }
+if(!dbReady){ toast2('数据库未初始化，无法发送'); return; }
   input.value=''; syncSend();
   var now=new Date().toISOString();
   var row=appendBubble({content:t,created_at:now,sender:uid},true);
@@ -6517,7 +6530,7 @@ function pushMsg(t,row,fid){
   function bad(){ if(row){ row.classList.add('fail'); row._text=t; row._fid=fid; } toast2('发送失败，点按消息可重试'); }
   Promise.resolve(client.from('messages').insert({sender:uid,receiver:fid,content:t})).then(function(r){
     if(r&&r.error) bad(); else if(row) row.classList.remove('fail');
-}).catch(bad);
+  }).catch(bad);
 }
 
 /* ---------------- 分享书籍 ---------------- */
@@ -6554,7 +6567,6 @@ function countWords(b){
   try{ return (b.content||'').replace(/[\s\n\r]/g,'').length; }catch(e){ return 0; }
 }
 function bookOwned(id){ try{ return books.some(function(b){return b.id===id}); }catch(e){ return false; } }
-
 function renderShareSheet(){
   var body=el('shBody'); if(!body) return;
   var list=(typeof books!=='undefined'?books:[]).slice().sort(function(a,b){ return (b.lastRead||b.createdAt||0)-(a.lastRead||a.createdAt||0); });
@@ -6576,7 +6588,7 @@ function renderPlusPanel(){
   var g=el('ppGrid'); if(!g) return;
   var pages=Math.max(1,Math.ceil(PP_ITEMS.length/PP_PAGE));
   if(ppPage>=pages) ppPage=0;
-  var slice=PP_ITEMS.slice(ppPage*PP_PAGE,(ppPage+1)*PP_PAGE);
+var slice=PP_ITEMS.slice(ppPage*PP_PAGE,(ppPage+1)*PP_PAGE);
   g.innerHTML=slice.map(function(it){
     return '<button class="pp-item" data-pp="'+it.id+'"><span class="pp-ico"><svg viewBox="0 0 24 24">'+it.icon+'</svg></span>'+it.label+'</button>';
 }).join('');
@@ -6601,7 +6613,7 @@ function closePlusPanel(){
 function openShareSheet(){
   if(!cur||!cur.fid) return;
   if(!dbReady){ toast2('数据库未初始化，无法分享'); return; }
-  renderShareSheet();
+renderShareSheet();
   var l=el('bookShareLayer'); if(l) l.classList.add('show');
 }
 function closeShareSheet(){ var l=el('bookShareLayer'); if(l) l.classList.remove('show'); }
@@ -6623,7 +6635,7 @@ var meta={id:book.id,t:book.title||'',a:book.author||'',w:countWords(book)};
     var content=BS_MARK+b64enc(JSON.stringify(meta));
     var now=new Date().toISOString();
     appendBubble({content:content,created_at:now,sender:uid},true);
-    scrollChat();
+scrollChat();
     var r=await client.from('messages').insert({sender:uid,receiver:cur.fid,content:content});
     if(r.error) toast2('发送失败：'+r.error.message,'err');
     else toast2('已分享给好友','ok');
@@ -6634,14 +6646,14 @@ async function importShare(id,btn){
   if(!dbReady){ toast2('数据库未初始化'); return; }
   if(bookOwned(id)){ toast2('书库里已经有这本书了'); return; }
 if(btn){ btn.disabled=true; btn.textContent='导入中…'; }
-try{
+  try{
     var r=await client.from('book_shares').select('payload').eq('id',id).maybeSingle();
     if(r.error){ if(btn){btn.disabled=false;btn.textContent='导入书库';} toast2('获取失败：'+r.error.message,'err'); return; }
     if(!r.data){ if(btn){btn.disabled=false;btn.textContent='导入书库';} toast2('这份分享已经失效了','err'); return; }
     var bk=JSON.parse(await unpackBook(r.data.payload));
     if(!bk||!bk.content){ if(btn){btn.disabled=false;btn.textContent='导入书库';} toast2('分享内容损坏','err'); return; }
     var clash=(typeof books!=='undefined') && books.some(function(b){return b.id===bk.id});
-    if(clash) bk.id=String(Date.now())+Math.floor(Math.random()*1000);
+if(clash) bk.id=String(Date.now())+Math.floor(Math.random()*1000);
     if(typeof detectChapters==='function' && (!bk.chapters||!bk.chapters.length)){ try{ bk.chapters=detectChapters(bk.content); }catch(e){} }
 bk.createdAt=bk.createdAt||Date.now(); bk.lastRead=Date.now(); bk.readTime=bk.readTime||0;
     var ok=await putBook(bk);
@@ -6660,7 +6672,7 @@ function subscribe(){
   try{
     try{
       if(frChan){ client.removeChannel(frChan); frChan=null; }
-      frChan=client.channel('moye-fr-'+uid)
+frChan=client.channel('moye-fr-'+uid)
         .on('postgres_changes',{event:'*',schema:'public',table:'friendships',filter:'addressee=eq.'+uid},function(){
           refreshBadge();
           if(el('friendPage')&&el('friendPage').classList.contains('show')){
@@ -6668,7 +6680,7 @@ loadSocial().then(function(){ renderFriends(); if(el('frReqLayer').classList.con
 }
         })
         .subscribe();
-}catch(e){}
+    }catch(e){}
     chan=client.channel('moye-msg-'+uid)
       .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'receiver=eq.'+uid},function(payload){
         var m=payload&&payload.new; if(!m) return;
@@ -6676,7 +6688,7 @@ loadSocial().then(function(){ renderFriends(); if(el('frReqLayer').classList.con
         setTimeout(function(){ if(el('friendPage')&&el('friendPage').classList.contains('show')) renderFriends(); },0);
         var chatOpen = el('chatPage') && el('chatPage').classList.contains('show');
         if(chatOpen && cur && m.sender===cur.fid){
-          appendBubble(m,false); scrollChat(); markRead(cur.fid);
+appendBubble(m,false); scrollChat(); markRead(cur.fid);
         }else{
           unreadMap[m.sender]=(unreadMap[m.sender]||0)+1;
           paintUnread();
@@ -6689,7 +6701,7 @@ loadSocial().then(function(){ renderFriends(); if(el('frReqLayer').classList.con
 if(!pollTimer){
     pollTimer=setInterval(function(){
       var chatOpen = el('chatPage') && el('chatPage').classList.contains('show');
-if(!chatOpen || !cur || rtOk || !dbReady) return;
+      if(!chatOpen || !cur || rtOk || !dbReady) return;
       var a=uid,b=cur.fid;
       client.from('messages').select('id,sender,receiver,content,created_at')
 .or('and(sender.eq.'+a+',receiver.eq.'+b+'),and(sender.eq.'+b+',receiver.eq.'+a+')')
@@ -6698,7 +6710,7 @@ if(!chatOpen || !cur || rtOk || !dbReady) return;
         .then(function(r){
           var rows=r.data||[]; if(!rows.length) return;
           rows.forEach(function(m){ appendBubble(m, m.sender===uid); });
-          chatSince=rows[rows.length-1].created_at;
+chatSince=rows[rows.length-1].created_at;
           scrollChat(); markRead(cur.fid);
         }).catch(function(){});
     },5000);
@@ -6711,7 +6723,7 @@ function bind(){
 el('authSubmit').onclick=doAuth;
   el('authPwdEye').onclick=function(){ setPwdVisible(el('authPwd').type==='password'); };
   el('authPwd').addEventListener('keydown',function(e){ if(e.key==='Enter') doAuth(); });
-el('frBack').onclick=function(){ hide('friendPage'); };
+  el('frBack').onclick=function(){ hide('friendPage'); };
   el('frAddBtn').onclick=function(e){
 e.stopPropagation();
     paintReqDot();
@@ -6722,7 +6734,7 @@ e.stopPropagation();
     if(m && m.classList.contains('show') && !e.target.closest('#frMenu') && !e.target.closest('#frAddBtn')) m.classList.remove('show');
   });
   if(el('frMenuAdd')) el('frMenuAdd').onclick=function(){
-    el('frMenu').classList.remove('show');
+el('frMenu').classList.remove('show');
     if(dbReady===false){ toast2('云端数据表尚未初始化，请联系管理员'); return; }
     show('frAddLayer'); el('frSearchInput').value=''; el('frSearchResult').innerHTML='';
     setTimeout(function(){ el('frSearchInput').focus(); },80);
@@ -6735,13 +6747,13 @@ paintReqDot();
   };
   if(el('frReqClose')) el('frReqClose').onclick=function(){ hide('frReqLayer'); };
   if(el('frReqLayer')) el('frReqLayer').addEventListener('click',function(e){
-if(e.target===el('frReqLayer')) { hide('frReqLayer'); return; }
+    if(e.target===el('frReqLayer')) { hide('frReqLayer'); return; }
 var a=e.target.closest('[data-accept]'); if(a){ acceptReq(a.dataset.accept); return; }
     var r=e.target.closest('[data-reject]'); if(r){ rejectReq(r.dataset.reject); return; }
     var c=e.target.closest('[data-cancel]'); if(c){ rejectReq(c.dataset.cancel); }
   });
   el('frAddClose').onclick=function(){ hide('frAddLayer'); show('friendPage'); };
-  el('frSearchBtn').onclick=searchUser;
+el('frSearchBtn').onclick=searchUser;
   el('frSearchInput').addEventListener('keydown',function(e){ if(e.key==='Enter') searchUser(); });
   el('frAddLayer').addEventListener('click',function(e){ if(e.target===el('frAddLayer')) { hide('frAddLayer'); show('friendPage'); } });
   el('frList').addEventListener('click',function(e){
@@ -6749,14 +6761,14 @@ var a=e.target.closest('[data-accept]'); if(a){ acceptReq(a.dataset.accept); ret
     if(t.closest('#frReqRow')){ renderRequests(); show('frReqLayer'); return; }
 var vw=t.closest('[data-view]'); if(vw){ e.stopPropagation(); return openUserProfile(vw.dataset.view); }
     var a=t.closest('[data-accept]'); if(a) return acceptReq(a.dataset.accept);
-var r=t.closest('[data-reject]'); if(r) return rejectReq(r.dataset.reject);
+    var r=t.closest('[data-reject]'); if(r) return rejectReq(r.dataset.reject);
     var c=t.closest('[data-cancel]'); if(c) return rejectReq(c.dataset.cancel);
     var item=t.closest('[data-chat]');
     if(item){ var fid=item.dataset.chat; var f=friendsL.filter(function(x){return x.fid===fid;})[0]; openChat(fid,(f&&f.p)||profMap[fid]||{}); }
   });
   el('chBack').onclick=function(){
     closePlusPanel();
-    if(cur) msgCache[cur.fid]=el('chBody').innerHTML;
+if(cur) msgCache[cur.fid]=el('chBody').innerHTML;
     hide('chatPage'); cur=null;
     if(dbReady){ refreshBadge(); renderFriends(); loadThreads().then(function(){ renderFriends(); }); }
   };
@@ -6770,7 +6782,7 @@ var m=el('chMenu'); if(m) m.classList.remove('show');
   });
   if(el('chMenuProfile')) el('chMenuProfile').onclick=function(){
     el('chMenu').classList.remove('show');
-if(cur&&cur.fid) openUserProfile(cur.fid);
+    if(cur&&cur.fid) openUserProfile(cur.fid);
   };
   if(el('chMenuDelete')) el('chMenuDelete').onclick=function(){
     el('chMenu').classList.remove('show');
@@ -6781,7 +6793,7 @@ if(cur&&cur.fid) openUserProfile(cur.fid);
     msgSearchTimer=setTimeout(function(){ searchThreads(); },350);
   });
   if(el('frFilterBtn')) el('frFilterBtn').onclick=function(e){
-    e.stopPropagation();
+e.stopPropagation();
     var m=el('frFilterMenu'); el('frMenu').classList.remove('show'); m.classList.toggle('show');
     Array.prototype.forEach.call(m.querySelectorAll('[data-ff]'),function(b){ b.classList.toggle('on',b.dataset.ff===frFilter); });
   };
@@ -6791,14 +6803,14 @@ frFilter=b.dataset.ff; el('frFilterTxt').textContent=frFilter==='unread'?'未读
     el('frFilterMenu').classList.remove('show'); renderFriends();
   });
   document.addEventListener('click',function(e){
-var m=el('frFilterMenu');
+    var m=el('frFilterMenu');
     if(m&&m.classList.contains('show')&&!e.target.closest('#frFilterMenu')&&!e.target.closest('#frFilterBtn')) m.classList.remove('show');
   });
   el('chInput').addEventListener('input',syncSend);
   el('chSend').addEventListener('pointerdown',function(e){ e.preventDefault(); });
   el('chSend').onclick=sendMsg;
   if(el('chShareBook')) el('chShareBook').onclick=function(e){
-    e.stopPropagation();
+e.stopPropagation();
     if(el('chPlusPanel') && el('chPlusPanel').classList.contains('show')) closePlusPanel(); else openPlusPanel();
   };
   if(el('ppGrid')) el('ppGrid').addEventListener('click',function(e){
@@ -6810,7 +6822,7 @@ if(id==='shareBook'){ closePlusPanel(); openShareSheet(); }
 var d=e.target.closest('.pp-dot'); if(!d) return;
     var idx=Array.prototype.indexOf.call(el('ppDots').children,d);
     if(idx>=0){ ppPage=idx; renderPlusPanel(); }
-});
+  });
   if(el('shClose')) el('shClose').onclick=closeShareSheet;
   if(el('bookShareLayer')) el('bookShareLayer').addEventListener('click',function(e){
     if(e.target===el('bookShareLayer')){ closeShareSheet(); return; }
@@ -6818,7 +6830,7 @@ var d=e.target.closest('.pp-dot'); if(!d) return;
     if(row){
       var bid=row.getAttribute('data-bs');
       var bk=null; try{ bk=books.find(function(b){return String(b.id)===bid}); }catch(e){}
-      if(bk) shareBook(bk);
+if(bk) shareBook(bk);
     }
   });
   if(el('chBody')) el('chBody').addEventListener('click',function(e){
@@ -6832,7 +6844,7 @@ var d=e.target.closest('.pp-dot'); if(!d) return;
 
   /* 主页 / 个人主页上的入口（事件委托，兼容重渲染） */
   document.addEventListener('click',async function(e){
-var t=e.target;
+    var t=e.target;
     if(t.closest('#pxFriends')){ e.stopPropagation(); e.preventDefault(); openFriends(); return; }
     if(t.closest('#pxLogout')){ e.stopPropagation(); e.preventDefault(); if(await moyeConfirm('退出登录后需要重新输入邮箱和密码，确定吗？','退出登录',{danger:true})) signOutAll(); return; }
   },true);
@@ -6840,7 +6852,7 @@ var t=e.target;
   /* 个人主页渲染后刷新好友徽标 */
   try{
     if(typeof window.renderProfilePage==='function'){
-      var _r=window.renderProfilePage;
+var _r=window.renderProfilePage;
       window.renderProfilePage=function(){ _r.apply(this,arguments); paintBadge(); };
     }
   }catch(e){}
@@ -6861,7 +6873,7 @@ if(!document.hidden && uid && dbReady) refreshBadge();
 /* ---------------- 启动 ---------------- */
 var SB_SOURCES=[
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
-'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js',
+  'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js',
   'https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js'
 ];
 function sbLoadOne(src){
@@ -6869,7 +6881,7 @@ function sbLoadOne(src){
     var done=false, sc=document.createElement('script');
     sc.src=src; sc.crossOrigin='anonymous';
     sc.onload=function(){ done=true; res(!!(window.supabase&&window.supabase.createClient)); };
-    sc.onerror=function(){ done=true; res(false); };
+sc.onerror=function(){ done=true; res(false); };
     document.head.appendChild(sc);
     setTimeout(function(){ if(!done){ done=true; res(!!(window.supabase&&window.supabase.createClient)); } },5000);
   });
@@ -6886,7 +6898,7 @@ if(ok) return true;
 }
 function sbMakeClient(){
   var cfg={auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'moye-sb-auth'}};
-try{ return window.supabase.createClient(SB_URL,SB_KEY,cfg); }
+  try{ return window.supabase.createClient(SB_URL,SB_KEY,cfg); }
   catch(e){
     window.__moyeBootErr='createClient: '+(e&&e.message||e);
     try{ return window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}}); }
@@ -6894,7 +6906,7 @@ try{ return window.supabase.createClient(SB_URL,SB_KEY,cfg); }
   }
 }
 async function start(){
-  try{ inject(); bind(); }catch(e){ console.warn('[moye] ui',e); }
+try{ inject(); bind(); }catch(e){ console.warn('[moye] ui',e); }
   try{
     if(document.documentElement.getAttribute('data-mo-auth')!=='in'){ setAuthMode('login'); show('authOverlay'); }
   }catch(e){}
@@ -6912,13 +6924,17 @@ show('authOverlay');
 }
   var sess=null;
   try{ var r=await client.auth.getSession(); sess=r&&r.data&&r.data.session; }catch(e){}
-if(!sess){ setAuthMode('login'); show('authOverlay'); return; }
+  if(!sess){
+    try{ document.documentElement.setAttribute('data-mo-auth','out'); }catch(e){}
+    setAuthMode('login'); show('authOverlay'); return;
+  }
   try{
     await applySession(sess);
+    try{ document.documentElement.setAttribute('data-mo-auth','in'); }catch(e){}
     hide('authOverlay');
   }catch(e){
     console.warn('[moye] boot',e);
-    setAuthMode('login'); show('authOverlay');
+setAuthMode('login'); show('authOverlay');
   }
 }
 start();
@@ -6927,22 +6943,52 @@ window.__moyeSocial={openFriends:openFriends,openChat:openChat,signOutAll:signOu
 
 </script>
 <script>
-/* 可视窗口跟随：键盘弹出时不把整页顶上去 */
+/* 键盘处理：浮层跟着可视区收缩，并把浏览器的“整页上推”用 top 偏移抵消掉 */
 (function(){
   var vv=window.visualViewport;
   if(!vv) return;
-  var raf=null;
-  function sync(){
-    raf=null;
+  var root=document.documentElement;
+  var h0=null, t0=null, raf=null, settle=null;
+
+  function applyH(){
     var h=Math.max(120,Math.round(vv.height||window.innerHeight));
-    document.documentElement.style.setProperty('--vvh', h+'px');
-    document.documentElement.style.setProperty('--vvt', Math.round(vv.offsetTop||0)+'px');
+    if(h!==h0){ h0=h; root.style.setProperty('--vvh', h+'px'); }
   }
-  function queue(){ if(raf===null) raf=requestAnimationFrame(sync); }
-  vv.addEventListener('resize',queue);
-  vv.addEventListener('scroll',queue);
-  window.addEventListener('orientationchange',function(){ setTimeout(sync,320); });
-  sync();
+  function applyT(){
+    var t=Math.round(vv.offsetTop||0);
+    if(t!==t0){ t0=t; root.style.setProperty('--vvt', t+'px'); }
+  }
+  /* 高度只在键盘稳定后写一次：键盘弹起时立刻写一次，停稳后再校准一次 */
+  function syncH(){ applyH(); clearTimeout(settle); settle=setTimeout(applyH,150); }
+/* 位移要实时跟：安卓的“整页上推”表现为 offsetTop 变化，这里把浮层整体下移同样的距离抵消掉 */
+  function syncT(){
+    if(raf!==null) return;
+    raf=requestAnimationFrame(function(){ raf=null; applyT(); });
+  }
+
+  vv.addEventListener('resize', function(){ syncH(); syncT(); });
+  vv.addEventListener('scroll', syncT);
+  window.addEventListener('orientationchange', function(){ setTimeout(function(){ applyH(); applyT(); },320); });
+
+  /* 聚焦时不再主动滚动页面，只让浮层内部把自己露出来（避免整页跳动） */
+  document.addEventListener('focusin', function(e){
+    var el=e.target;
+    if(!el || !/^(INPUT|TEXTAREA)$/.test(el.tagName||'')) return;
+    var box=el.closest('.moye-ov, .moye-auth-wrap, .chs-layer, .drawer, .sheet, #composeLayer, #moyeAsk');
+    if(!box) return;
+    var sc=box.classList.contains('moye-auth-wrap')? box.parentElement : box;
+    setTimeout(function(){
+      try{
+        var r=el.getBoundingClientRect();
+        var vh=vv.height||window.innerHeight;
+        if(r.bottom>vh-10 && sc.scrollHeight>sc.clientHeight){
+          sc.scrollTop += (r.bottom-(vh-10));
+        }
+      }catch(err){}
+    },280);
+  },true);
+
+  applyH(); applyT();
 })();
 </script>
 </body>
